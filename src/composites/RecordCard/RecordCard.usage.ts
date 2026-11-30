@@ -14,6 +14,7 @@ const usage = {
     { case: 'A plain line shows or hides some text and nothing else.', use: 'Disclosure' },
   ],
   rules: [
+    'Pass groupHeader to head a group of fields in the open body; it is one overline line under the title, cut with an ellipsis, and the fields you pass as children follow it. Pass reserveMenu to keep the menu slot when there is no menu.',
     'Pass icon, code, content and menu to fill the header slots; they sit in that order after the chevron, and content sits at the end, next to the menu.',
     'The chevron shows only when there are children, and a click on the header row toggles the card, but never a click in the menu or a control.',
     'Folded, the title sits in the header and the body is not rendered; open, the title moves above the children, so it shows once.',

@@ -31,7 +31,7 @@
 }
 
 .record-header__slot--content {
-  flex: 0 1 auto;
+  flex: none;
   flex-wrap: nowrap;
   gap: inherit;
   justify-content: flex-end;
@@ -44,6 +44,10 @@
 
 .record-header__slot--menu {
   margin-inline-start: auto;
+}
+
+.record-header__slot--reserved {
+  min-inline-size: var(--record-header-slot-height);
 }
 
 .record-header__slot--code {

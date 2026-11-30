@@ -111,6 +111,7 @@ const Overview = overviewStory({
     'The chevron shows only when there are children, and a click on the header toggles it, not the menu.',
     'Folded, the title is in the header; open, it moves above the children. `open` with `onOpenChange` controls it.',
     '`density` is `card`, `row` for one line, or `compact` for two fixed lines with no body.',
+    '`groupHeader` heads the fields in the open body with one overline line; `reserveMenu` keeps the menu space.',
     '`tint` takes a tag colour and gives the card a subtle tinted surface on every density.',
     '`fill` stretches the card to its grid cell, so a row of cards shares one height.',
   ],
