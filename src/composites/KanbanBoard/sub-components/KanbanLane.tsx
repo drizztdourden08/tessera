@@ -2,8 +2,10 @@
 import { useId } from 'react';
 import { Box } from '../../../primitives/Box';
 import { useTesseraStrings } from '../../../primitives/TesseraProvider/behavior/useTesseraStrings';
-import { columnClass, listClass } from '../behavior/lane-class';
-import { isDropOnly, laneCards } from '../behavior/lane-cards';
+import { isDropOnly } from '../behavior/is-drop-only';
+import { columnClass } from '../behavior/lane-class';
+import { laneCards } from '../behavior/lane-cards';
+import { listClass } from '../behavior/list-class';
 import { sizesOf } from '../behavior/sizes-of';
 import { slotOf } from '../behavior/slot-of';
 import { NO_END } from '../KanbanBoard.constants';

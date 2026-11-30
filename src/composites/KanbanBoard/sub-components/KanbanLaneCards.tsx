@@ -3,18 +3,9 @@ import { Box } from '../../../primitives/Box';
 import { useTesseraStrings } from '../../../primitives/TesseraProvider/behavior/useTesseraStrings';
 import { framePart } from '../behavior/frame-part';
 import { groupRuns } from '../behavior/group-runs';
-import type { KanbanCardData, KanbanColumn, KanbanShared } from '../KanbanBoard.type';
+import type { KanbanCardData } from '../KanbanBoard.type';
 import { KanbanCard } from './KanbanCard';
-
-interface KanbanLaneCardsProps<Item extends KanbanCardData> {
-  column: KanbanColumn<Item>;
-  cards: readonly Item[];
-  listId: string;
-  start: number;
-  endMark: boolean;
-  dropOnly: boolean;
-  shared: KanbanShared<Item>;
-}
+import type { KanbanLaneCardsProps } from './KanbanLaneCards.type';
 
 const KanbanLaneCards = <Item extends KanbanCardData>({ column, cards, listId, start, endMark, dropOnly, shared }: KanbanLaneCardsProps<Item>) => {
   const { kanbanBoard } = useTesseraStrings();
