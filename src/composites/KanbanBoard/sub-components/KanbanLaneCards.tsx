@@ -15,10 +15,13 @@ const KanbanLaneCards = <Item extends KanbanCardData>({ column, cards, listId, s
   const ghost = ghostIndex(cards, column.id, shared.lift);
   const lifted = shared.lift ? cardOf(shared.columns, shared.lift.cardId) : undefined;
   const places = frameParts(cards, lifted, ghost);
-  const ghostNode = ghost !== undefined && lifted ? <KanbanGhost key={GHOST_ID} card={lifted} frame={places.get(GHOST_ID)} shared={shared} /> : null;
+  const framed = (id: string) => {
+    const place = places.get(id);
+    return place && { ...place, column, listId };
+  };
+  const ghostNode = ghost !== undefined && lifted ? <KanbanGhost key={GHOST_ID} card={lifted} frame={framed(GHOST_ID)} shared={shared} /> : null;
   const nodes = cards.flatMap((card, at) => {
-    const place = places.get(card.id);
-    const item = <KanbanCard key={card.id} card={card} frame={place && { ...place, column, listId }} slot={start + at} shared={shared} />;
+    const item = <KanbanCard key={card.id} card={card} frame={framed(card.id)} slot={start + at} shared={shared} />;
     return ghost === at && ghostNode ? [ghostNode, item] : [item];
   });
   if (ghost === cards.length && ghostNode) nodes.push(ghostNode);

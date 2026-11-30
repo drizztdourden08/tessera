@@ -84,13 +84,24 @@
 }
 
 .kanban__list .kanban__ghost .kanban__card {
-  background: var(--c-primary-soft);
+  box-sizing: border-box;
+  background: transparent;
   border: var(--border-width-thin) dashed var(--c-primary);
-  opacity: var(--opacity-faint);
+  box-shadow: none;
 }
 
 .kanban__ghost .kanban__card-row {
-  opacity: var(--opacity-disabled);
+  visibility: hidden;
+}
+
+.kanban__item[data-landing='yes'] {
+  opacity: 0;
+}
+
+.kanban__leaving {
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
 }
 
 .kanban__float {
@@ -115,7 +126,6 @@
 @keyframes kanban-ghost-in {
   from {
     opacity: 0;
-    transform: scaleY(var(--scale-swap));
   }
 }
 

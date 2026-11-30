@@ -7,6 +7,8 @@ import { placeOfSlot } from '../src/composites/KanbanBoard/behavior/place-of-slo
 import { sideMove } from '../src/composites/KanbanBoard/behavior/side-move';
 import { slotOf } from '../src/composites/KanbanBoard/behavior/slot-of';
 import { frameParts } from '../src/composites/KanbanBoard/behavior/frame-parts';
+import { flipFrames } from '../src/composites/KanbanBoard/behavior/flip-frames';
+import { outsideWindow } from '../src/composites/KanbanBoard/behavior/outside-window';
 import { finalIndex } from '../src/composites/reorder/final-index';
 
 const card = (id) => ({ id, title: id.toUpperCase() });
@@ -167,5 +169,26 @@ describe('K1 frameParts with a ghost', { tags: ['critical'] }, () => {
 
   it('keeps a card of no group outside the run frame', () => {
     expect(parts(frameParts(grouped, { id: 'x' }, 3))).toBe('a:first b:middle c:last');
+  });
+});
+
+describe('K1 KanbanBoard motion helpers', { tags: ['critical'] }, () => {
+  const box = (y, height) => ({ x: 0, y, width: 100, height });
+
+  it('slides a moved card from where it was', () => {
+    expect(flipFrames(box(40, 20), box(0, 20))).toEqual([{ transform: 'translate(0px, 40px)' }, { transform: 'translate(0px, 0px)' }]);
+  });
+
+  it('reveals a card that grew and ignores one that did not change', () => {
+    expect(flipFrames(box(0, 20), box(0, 50))?.[0]?.clipPath).toBe('inset(0px 0px 30px 0px)');
+    expect(flipFrames(box(0, 20), box(0, 20))).toBeNull();
+    expect(flipFrames(box(0, 50), box(0, 20))).toBeNull();
+  });
+
+  it('tells a point outside the window from one inside it', () => {
+    const view = { innerWidth: 800, innerHeight: 600 };
+    expect(outsideWindow(view, { clientX: 400, clientY: 300 })).toBe(false);
+    expect(outsideWindow(view, { clientX: -1, clientY: 300 })).toBe(true);
+    expect(outsideWindow(view, { clientX: 400, clientY: 600 })).toBe(true);
   });
 });

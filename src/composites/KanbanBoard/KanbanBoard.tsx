@@ -6,6 +6,7 @@ import { boardClass } from './behavior/board-class';
 import { useKanbanBoard } from './behavior/useKanbanBoard';
 import type { KanbanBoardProps, KanbanCardData } from './KanbanBoard.type';
 import { KanbanFloat } from './sub-components/KanbanFloat';
+import { KanbanLanding } from './sub-components/KanbanLanding';
 import { KanbanLane } from './sub-components/KanbanLane';
 import './KanbanBoard.css';
 
@@ -19,6 +20,7 @@ const KanbanBoard = <Item extends KanbanCardData>(props: KanbanBoardProps<Item>)
         <KanbanLane key={column.id} column={column} index={index} collapsed={collapsed.includes(column.id)} shared={shared} />
       ))}
       {shared.lift && <KanbanFloat lift={shared.lift} shared={shared} />}
+      {shared.landing && <KanbanLanding lift={shared.landing} board={boardRef} shared={shared} />}
       <Box className="visually-hidden" aria-live="polite">{message}</Box>
     </Box>
   );

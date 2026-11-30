@@ -21,6 +21,8 @@ import { useCardDrag } from './useCardDrag';
 import { useCardLift } from './useCardLift';
 import { useCardOpen } from './useCardOpen';
 import { useCollapsedColumns } from './useCollapsedColumns';
+import { useBoardMotion } from './useBoardMotion';
+import { useCardLanding } from './useCardLanding';
 import { useDragCancel } from './useDragCancel';
 import { useDragReport } from './useDragReport';
 import { useFoldedGroups } from './useFoldedGroups';
@@ -85,8 +87,10 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
   useDragReport(drag.dragging, columns, onDragStateChange);
   useDragCancel(drag.dragging !== null, drag.cancel, boardRef);
   const { lift, onGrab } = useCardLift(drag, columns, grabRef);
+  const { landing, onLanded } = useCardLanding(lift);
+  useBoardMotion(boardRef);
 
-  const shared: KanbanShared<Card> = { columns, renderCard, renderGroupHeader, cardLabel, cardEdgeTone, cardTint, groupAccent, cardFrame, grip, cardDrag: cardHandlers, foldable, drag, onCardKeyDown, onCardClick, onToggle: fold.toggle, foldedGroups: groups.folded, onGroupToggle: groups.toggle, lift, onGrab };
+  const shared: KanbanShared<Card> = { columns, renderCard, renderGroupHeader, cardLabel, cardEdgeTone, cardTint, groupAccent, cardFrame, grip, cardDrag: cardHandlers, foldable, drag, onCardKeyDown, onCardClick, onToggle: fold.toggle, foldedGroups: groups.folded, onGroupToggle: groups.toggle, lift, landing, onLanded, onGrab };
   return { boardRef, shared, collapsed: folded, message: focus.message, onPointerMove: boardPointerMove(drag, grabRef) };
 };
 

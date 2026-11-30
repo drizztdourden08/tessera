@@ -45,6 +45,8 @@
   margin-block-end: var(--space-xs);
   padding: var(--space-2xs) var(--space-sm);
   border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
   background: color-mix(in srgb, var(--lane-tint, var(--c-text-dim)) 10%, var(--c-glass-fill));
   color: var(--c-text-dim);
   font-size: var(--text-xs);
