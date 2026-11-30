@@ -60,6 +60,7 @@
   --record-header-gap-card: 8px;
   --record-header-title-min: 128px;
   --record-header-slot-height: 24px;
+  --drop-slot-card-inline-size: 224px;
   --p-primary: #8a8a96;
   --p-secondary: #6e6e7a;
   --p-tertiary: #9a9aa4;
