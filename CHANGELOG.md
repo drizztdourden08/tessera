@@ -1,5 +1,12 @@
 # @drizztdourden08/tessera
 
+## 0.139.0
+
+### Minor Changes
+
+- 83b6b9a: RecordCard gets groupHeader and reserveMenu, RecordHeader gets reserveMenu and a fixed-size content slot, and Text documents clamp 1 as the single-line ellipsis.
+- 55d94d0: DropSlot takes size="card", a fixed inline size with an auto block size, so a card placed in it sets the height.
+
 ## 0.138.0
 
 ### Minor Changes
