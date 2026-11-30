@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { DragEvent, ReactNode } from 'react';
 
-type DropSlotSize = 'sm' | 'md' | 'lg';
+type DropSlotSize = 'sm' | 'md' | 'lg' | 'card';
 
 interface DropSlotProps {
   label: string;

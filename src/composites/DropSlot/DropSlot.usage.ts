@@ -20,7 +20,7 @@ const usage = {
     'onClear shows a clear button on a filled slot; clearLabel names it.',
     'onPick is called on a click and on Enter, empty or filled, so a menu can choose instead of a drag.',
     'disabled stops drops, picks and the clear button.',
-    'size is sm, md or lg and sets the square the slot fills.',
+    'size is sm, md or lg and sets the square the slot fills; card gives a fixed inline size and an auto block size, so a card placed in it sets the height.',
   ],
   a11y: [
     'The slot is a focusable group named by label; Enter calls onPick.',
