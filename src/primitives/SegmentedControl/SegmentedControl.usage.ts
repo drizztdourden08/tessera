@@ -21,6 +21,8 @@ const usage = {
     'selectedTone neutral draws the chosen option on a grey fill; accent, the default, keeps the primary highlight.',
     'An option takes a tooltip with an optional description and shortcut, placed by tooltipPlacement; its name is the label or hint.',
     'A disabled option takes a string that says why.',
+    'An icon-only option is square at every size: its width equals the button height. A name icon is drawn at 12 px on sm, 14 px on sm-plus and 16 px on md; a node icon is drawn as given, so size it to the same numbers.',
+    'The indicator keeps one gap from the track edge on all four sides, set by the segment inset token.',
     'Set size sm-plus for a row a little taller and wider than sm, with a 14 px icon, where sm is too tight and md too large.',
   ],
   a11y: [
