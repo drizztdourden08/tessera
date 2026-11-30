@@ -153,14 +153,19 @@ describe('K1 frameParts with a ghost', { tags: ['critical'] }, () => {
   const parts = (map) => [...map].map(([id, place]) => `${id}:${place.part}`).join(' ');
 
   it('keeps the run whole with the ghost inside it', () => {
-    expect(parts(frameParts(grouped, undefined, 1))).toBe('a:first kanban-ghost:middle b:middle c:last');
+    expect(parts(frameParts(grouped, { id: 'x', group: 'g' }, 1))).toBe('a:first kanban-ghost:middle b:middle c:last');
   });
 
   it('does not count the lifted card as a frame part', () => {
-    expect(parts(frameParts(grouped, 'a', 2))).toBe('b:first kanban-ghost:middle c:last');
+    expect(parts(frameParts(grouped, grouped[0], 2))).toBe('b:first kanban-ghost:middle c:last');
   });
 
-  it('leaves the ghost outside the group at the run edge', () => {
-    expect(parts(frameParts(grouped, undefined, 3))).toBe('a:first b:middle c:last');
+  it('lets a card of the group sit at either end of its run', () => {
+    expect(parts(frameParts(grouped, { id: 'x', group: 'g' }, 0))).toBe('kanban-ghost:first a:middle b:middle c:last');
+    expect(parts(frameParts(grouped, { id: 'x', group: 'g' }, 3))).toBe('a:first b:middle c:middle kanban-ghost:last');
+  });
+
+  it('keeps a card of no group outside the run frame', () => {
+    expect(parts(frameParts(grouped, { id: 'x' }, 3))).toBe('a:first b:middle c:last');
   });
 });

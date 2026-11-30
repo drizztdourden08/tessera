@@ -13,8 +13,8 @@ import type { KanbanLaneCardsProps } from './KanbanLaneCards.type';
 const KanbanLaneCards = <Item extends KanbanCardData>({ column, cards, listId, start, dropOnly, shared }: KanbanLaneCardsProps<Item>) => {
   const { kanbanBoard } = useTesseraStrings();
   const ghost = ghostIndex(cards, column.id, shared.lift);
-  const places = frameParts(cards, shared.lift?.cardId, ghost);
-  const lifted = shared.lift && cardOf(shared.columns, shared.lift.cardId);
+  const lifted = shared.lift ? cardOf(shared.columns, shared.lift.cardId) : undefined;
+  const places = frameParts(cards, lifted, ghost);
   const ghostNode = ghost !== undefined && lifted ? <KanbanGhost key={GHOST_ID} card={lifted} frame={places.get(GHOST_ID)} shared={shared} /> : null;
   const nodes = cards.flatMap((card, at) => {
     const place = places.get(card.id);
