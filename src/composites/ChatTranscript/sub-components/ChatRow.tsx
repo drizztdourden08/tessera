@@ -10,19 +10,14 @@ const ChatRow = ({ row, fresh = false }: ChatRowProps) => {
   const mine = row.role === 'user';
   return (
     <Flex direction="column" gap="xs" className="chat-transcript__row" data-role={row.role} data-fresh={fresh ? 'true' : undefined}>
-      {!mine && (
-        <Flex align="baseline" gap="sm">
-          <Text variant="label" tone={CHAT_ROLE_TONES[row.role]}>{row.speaker}</Text>
-          {row.time != null && <Text variant="caption" tone="muted">{row.time}</Text>}
-        </Flex>
-      )}
       {row.messages.map((message) => (
         <Flex key={message.id} direction="column" gap="xs" className="chat-transcript__message">
+          {!mine && <Text variant="label" tone={CHAT_ROLE_TONES[row.role]}>{row.speaker}</Text>}
           {message.content != null && <Box className="chat-transcript__content">{message.content}</Box>}
           {message.tools && message.tools.length > 0 && <ChatMessageTools tools={message.tools} />}
+          {message.time != null && <Text variant="caption" tone="muted" className="chat-transcript__time">{message.time}</Text>}
         </Flex>
       ))}
-      {mine && row.time != null && <Text variant="caption" tone="muted" className="chat-transcript__time">{row.time}</Text>}
     </Flex>
   );
 };

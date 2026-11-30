@@ -13,8 +13,8 @@ const usage = {
   ],
   rules: [
     'Pass messages in order. Each has an id, a speaker and optional role, time, content and tools.',
-    'Consecutive messages from the same speaker form one row. The name and time show once at the top of the row.',
-    'role tints the speaker name: user, assistant or system. It defaults to assistant. A user row sits on the inline end in a bubble, with no name, and its time sits under the bubble.',
+    'Consecutive messages from the same speaker form one row. Every message shows its speaker name, and its own time sits below it.',
+    'role tints the speaker name: user, assistant or system. It defaults to assistant. A user row sits on the inline end in a bubble, with no name.',
     'Only the last rows render at first. Scroll near the top and the earlier rows load, and the reading position stays put. New rows slide up unless the reader prefers reduced motion.',
     'The tools of a message fold into one line that reads, for example, 3 tool calls. It shows a running state while any tool runs and a failed state when one failed.',
     'Open, each tool shows its name, summary and status. A tool with detail folds that detail under its own line.',
