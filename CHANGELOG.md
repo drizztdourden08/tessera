@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.140.0
+
+### Minor Changes
+
+- 3195673: KanbanBoard drag now lifts the card under the pointer and moves a ghost of it into the slot where it would land, and Escape or a right click cancels the drag.
+
 ## 0.139.1
 
 ### Patch Changes
