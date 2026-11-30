@@ -48,6 +48,8 @@ interface KanbanDemoProps {
   foldable?: boolean;
   stack?: boolean;
   heads?: boolean;
+  cardDrag?: boolean;
+  dropOnlyDone?: boolean;
 }
 
 export type { FoldedColumn, KanbanArgs, KanbanDemoProps, ParentHead, Task, TaskColumn, TaskTag };

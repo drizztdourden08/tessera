@@ -104,6 +104,16 @@ const NoGrip = {
   render: () => <KanbanDemo grip={false} />,
 } satisfies StoryLiteStoryDefinition<KanbanArgs>;
 
+const CardDrag = {
+  name: 'cardDrag with grip off: drag a card from anywhere once the pointer moves a few pixels; a click still opens it',
+  render: () => <KanbanDemo grip={false} cardDrag />,
+} satisfies StoryLiteStoryDefinition<KanbanArgs>;
+
+const DropOnly = {
+  name: 'dropOnly: Done shows no cards and is only a drop zone; onDragStateChange reports the card held',
+  render: () => <KanbanDemo grip={false} cardDrag dropOnlyDone />,
+} satisfies StoryLiteStoryDefinition<KanbanArgs>;
+
 const NoFold = {
   name: 'foldable off: no fold chevron on any column',
   render: () => <KanbanDemo foldable={false} />,
@@ -130,11 +140,11 @@ const Overview = overviewStory({
     'Each move is announced, and focus stays on the card, even in its new column.',
     'A head has the count, `badge`, `action`, a fold button and an optional `header` node in place of the title.',
     '`renderCard` draws a card; `cardEdgeTone` and `cardTint` colour it; `groupAccent` tints one group frame.',
-    'Opt-in looks: `columnWidth="fill"`, `columnHeight="fit"`, `grip={false}`, `foldable={false}` and `stack`.',
+    'Opt-in looks: `columnWidth="fill"`, `columnHeight="fit"`, `grip={false}` with `cardDrag`, `foldable={false}` and `stack`; `dropOnly` makes a column a drop zone.',
   ],
   instead: '[RowGrid] for one list edited in place, or [DataTable] for many records to sort and filter.',
   playground: Playground,
-  variants: [Live, Fill, FitHeight, NoGrip, NoFold, Stacked, HeaderSlots, NodeHeads, GroupFold, GroupAccent, GroupFoldControlled, AddForm, CardEdges, RecordCards, Folded, Narrow, Empty],
+  variants: [Live, Fill, FitHeight, NoGrip, CardDrag, DropOnly, NoFold, Stacked, HeaderSlots, NodeHeads, GroupFold, GroupAccent, GroupFoldControlled, AddForm, CardEdges, RecordCards, Folded, Narrow, Empty],
   states: {
     render: (props: StateProps) => <KanbanDemo folded={(props.folded as FoldedColumn | undefined) ?? 'none'} />,
     list: FOLDS.map((folded) => ({ name: folded === 'none' ? 'all open' : 'one folded', props: { folded } })),
@@ -143,4 +153,4 @@ const Overview = overviewStory({
 });
 
 export default meta;
-export { AddForm, CardEdges, Empty, Fill, FitHeight, Folded, GroupAccent, GroupFold, GroupFoldControlled, HeaderSlots, Live, Narrow, NoFold, NoGrip, NodeHeads, Overview, Playground, RecordCards, Stacked };
+export { AddForm, CardDrag, CardEdges, DropOnly, Empty, Fill, FitHeight, Folded, GroupAccent, GroupFold, GroupFoldControlled, HeaderSlots, Live, Narrow, NoFold, NoGrip, NodeHeads, Overview, Playground, RecordCards, Stacked };
