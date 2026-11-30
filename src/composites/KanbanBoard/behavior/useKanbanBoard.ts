@@ -37,7 +37,6 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
   const fold = useCollapsedColumns(boardRef, props);
   const groups = useFoldedGroups(props);
   const folded = foldable ? fold.shown : [];
-
   const commit = (move: KanbanMove, follow: boolean): void => {
     const target = columns.find((column) => column.id === move.to.columnId);
     const place = cardPlace(columns, move.cardId);

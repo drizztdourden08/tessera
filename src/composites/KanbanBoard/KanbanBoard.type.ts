@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode, RefObject } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode, Ref, RefObject } from 'react';
 import type { CardTone } from '../../primitives/Card';
 import type { TagCategoryColor } from '../../primitives/Tag';
 import type { ReorderDrag } from '../reorder/reorder.type';
@@ -170,6 +170,7 @@ interface KanbanGhostProps<Card extends KanbanCardData> {
 interface KanbanFloatProps<Card extends KanbanCardData> {
   lift: CardLift;
   shared: KanbanShared<Card>;
+  floatRef?: Ref<HTMLDivElement>;
 }
 
 interface KanbanLandingProps<Card extends KanbanCardData> {
