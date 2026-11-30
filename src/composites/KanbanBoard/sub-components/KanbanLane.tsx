@@ -19,7 +19,8 @@ import './KanbanLane.css';
 const KanbanLane = <Item extends KanbanCardData>({ column, index, collapsed, shared }: KanbanColumnProps<Item>) => {
   const { kanbanBoard } = useTesseraStrings();
   const listId = useId();
-  const { id, title, cards, badge, top, accent } = column;
+  const { id, title, badge, top, accent, dropOnly = false } = column;
+  const cards = dropOnly ? [] : column.cards;
   const start = slotOf(sizesOf(shared.columns), index, 0);
   const toggle = !shared.foldable ? null : <KanbanToggle columnId={id} title={title} collapsed={collapsed} controls={collapsed ? undefined : listId} onToggle={shared.onToggle} />;
   const name = kanbanBoard.column(title, cards.length);
@@ -38,7 +39,7 @@ const KanbanLane = <Item extends KanbanCardData>({ column, index, collapsed, sha
     <Box role="group" aria-label={name} surface="sunken" className={accent === undefined ? 'kanban__column' : `kanban__column ${tagHueClass(accent)}`}>
       <KanbanLaneHead column={column} toggle={toggle} />
       {top != null && <Box className="kanban__top">{top}</Box>}
-      <Box as="ul" id={listId} aria-label={title} className="kanban__list" data-board-list={id} data-drop={endMark && cards.length === 0 ? 'before' : undefined}>
+      <Box as="ul" id={listId} aria-label={title} className={dropOnly ? 'kanban__list kanban__list--drop-only' : 'kanban__list'} data-board-list={id} data-drop={endMark && cards.length === 0 ? 'before' : undefined}>
         {groupRuns(cards).flatMap(({ group, cards: run }) =>
           run.map(({ card, at }, place) => (
             <KanbanCard
@@ -51,7 +52,7 @@ const KanbanLane = <Item extends KanbanCardData>({ column, index, collapsed, sha
             />
           )),
         )}
-        {cards.length === 0 && <Box as="li" className="kanban__empty">{kanbanBoard.empty}</Box>}
+        {cards.length === 0 && !dropOnly && <Box as="li" className="kanban__empty">{kanbanBoard.empty}</Box>}
       </Box>
     </Box>
   );

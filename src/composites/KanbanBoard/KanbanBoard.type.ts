@@ -22,7 +22,21 @@ interface KanbanColumn<Card extends KanbanCardData = KanbanCardData> {
   action?: ReactNode;
   top?: ReactNode;
   accent?: TagCategoryColor;
+  dropOnly?: boolean;
 }
+
+interface KanbanDragState {
+  cardId: string;
+  from: string;
+}
+
+interface CardDragPending {
+  x: number;
+  y: number;
+  pointerId: number;
+}
+
+type CardDragHandlers = Partial<ReturnType<ReorderDrag['handlers']>>;
 
 interface KanbanPlace {
   columnId: string;
@@ -64,6 +78,8 @@ interface KanbanBoardProps<Card extends KanbanCardData = KanbanCardData> {
   columnWidth?: KanbanColumnWidth;
   columnHeight?: KanbanColumnHeight;
   grip?: boolean;
+  cardDrag?: boolean;
+  onDragStateChange?: (drag: KanbanDragState | null) => void;
   foldable?: boolean;
   stack?: boolean;
   label?: string;
@@ -85,6 +101,7 @@ interface KanbanShared<Card extends KanbanCardData> {
   groupAccent: ((groupId: string) => TagCategoryColor | undefined) | undefined;
   cardFrame: KanbanCardFrameMode;
   grip: boolean;
+  cardDrag: (slot: number) => CardDragHandlers;
   foldable: boolean;
   drag: ReorderDrag;
   onCardKeyDown: (event: KeyboardEvent<HTMLElement>, card: Card) => void;
@@ -148,6 +165,6 @@ interface CardPlace {
 }
 
 export type {
-  CardPlace, KanbanBoardProps, KanbanCardData, KanbanCardFaceProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
+  CardDragHandlers, CardDragPending, CardPlace, KanbanBoardProps, KanbanCardData, KanbanCardFaceProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanDragState, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
   KanbanToggleProps,
 };

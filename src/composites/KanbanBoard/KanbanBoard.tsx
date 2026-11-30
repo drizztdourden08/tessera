@@ -8,10 +8,10 @@ import { KanbanLane } from './sub-components/KanbanLane';
 import './KanbanBoard.css';
 
 const KanbanBoard = <Item extends KanbanCardData>(props: KanbanBoardProps<Item>) => {
-  const { columns, label, columnWidth = 'fixed', columnHeight = 'stretch', grip = true, stack = false, className } = props;
+  const { columns, label, columnWidth = 'fixed', columnHeight = 'stretch', grip = true, cardDrag = false, stack = false, className } = props;
   const { kanbanBoard } = useTesseraStrings();
   const { boardRef, shared, collapsed, message } = useKanbanBoard(props);
-  const classes = ['kanban', columnWidth === 'fill' && 'kanban--fill', columnHeight === 'fit' && 'kanban--fit', !grip && 'kanban--no-grip', className];
+  const classes = ['kanban', columnWidth === 'fill' && 'kanban--fill', columnHeight === 'fit' && 'kanban--fit', !grip && 'kanban--no-grip', cardDrag && 'kanban--card-drag', className];
   const board = (
     <Box ref={boardRef} role="group" aria-label={label ?? kanbanBoard.board} className={classes.filter(Boolean).join(' ')}>
       {columns.map((column, index) => (

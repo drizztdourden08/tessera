@@ -72,3 +72,12 @@
   outline: var(--border-width-thick) solid var(--c-focus);
   outline-offset: var(--border-width-thin);
 }
+
+.kanban--card-drag .kanban__card {
+  cursor: grab;
+}
+
+.kanban--card-drag .kanban__card[data-dragging='yes'] {
+  cursor: grabbing;
+  user-select: none;
+}

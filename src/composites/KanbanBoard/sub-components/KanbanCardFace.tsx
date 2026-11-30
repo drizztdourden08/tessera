@@ -15,7 +15,7 @@ const KanbanCardFace = <Item extends KanbanCardData>({ card, slot, shared }: Kan
   const edgeTone = cardEdgeTone?.(card);
   const tint = cardTint?.(card);
   const tinted = tint === undefined ? '' : ` ${tagHueClass(tint)}`;
-  const surface = { 'data-dragging': drag.dragging === slot ? 'yes' : undefined, onClick: (event: MouseEvent<HTMLElement>) => onCardClick(event, card) };
+  const surface = { 'data-dragging': drag.dragging === slot ? 'yes' : undefined, onClick: (event: MouseEvent<HTMLElement>) => onCardClick(event, card), ...shared.cardDrag(slot) };
   const row = (
     <Box className="kanban__card-row">
       <IconButton

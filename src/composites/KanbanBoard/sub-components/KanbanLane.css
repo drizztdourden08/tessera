@@ -104,3 +104,7 @@
   font-size: var(--text-xs);
   text-align: center;
 }
+
+.kanban__list--drop-only {
+  min-block-size: var(--size-64);
+}

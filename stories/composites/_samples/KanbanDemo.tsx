@@ -18,21 +18,25 @@ const withSlots = (column: TaskColumn): TaskColumn => {
   return column.id === 'doing' ? { ...column, action: <Button size="xs" variant="ghost">Add</Button> } : column;
 };
 
-const KanbanDemo = ({ width = 'full', columnWidth = 'fixed', folded = 'none', emptyReview = false, slots = false, addForm = false, edges, columnHeight, grip, foldable, stack, heads }: KanbanDemoProps) => {
+const KanbanDemo = ({ width = 'full', columnWidth = 'fixed', folded = 'none', emptyReview = false, slots = false, addForm = false, edges, columnHeight, grip, foldable, stack, heads, cardDrag, dropOnlyDone }: KanbanDemoProps) => {
+  const [dragged, setDragged] = useState<string | null>(null);
   const [columns, setColumns] = useState(() => TASK_COLUMNS.map((column) => (emptyReview && column.id === 'review' ? { ...column, cards: [] } : column)));
   const addCard = (title: string): void =>
     setColumns((now) => now.map((column) => (column.id === 'todo' ? { ...column, cards: [{ id: `new-${title}-${column.cards.length}`, title, tags: [] }, ...column.cards] } : column)));
   const withForm = (column: TaskColumn): TaskColumn => (column.id === 'todo' ? { ...column, top: <InlineCreateForm label="New card" placeholder="Add a card" onCreate={addCard} compact /> } : column);
   const headed = withHeads(columns, heads);
   const withHeader = slots ? headed.map(withSlots) : headed;
-  const shown = addForm ? withHeader.map(withForm) : withHeader;
+  const withDrop = dropOnlyDone ? withHeader.map((column) => (column.id === 'done' ? { ...column, cards: [], dropOnly: true } : column)) : withHeader;
+  const shown = addForm ? withDrop.map(withForm) : withDrop;
   return (
-    <Box className={`kanban-story__frame kanban-story__frame--${width}`}>
+    <Box className={`kanban-story__frame kanban-story__frame--${width}`} data-dragged={dragged ?? undefined}>
       <KanbanBoard<Task>
         label="Sprint 12"
         columnWidth={columnWidth}
         columnHeight={columnHeight}
         grip={grip}
+        cardDrag={cardDrag}
+        onDragStateChange={dropOnlyDone ? (drag) => setDragged(drag?.cardId ?? null) : undefined}
         foldable={foldable}
         stack={stack}
         columns={shown}
