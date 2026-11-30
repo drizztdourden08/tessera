@@ -9,6 +9,7 @@ import { useReorderDrag } from '../../reorder/useReorderDrag';
 import type { KanbanBoardProps, KanbanCardData, KanbanMove, KanbanShared } from '../KanbanBoard.type';
 import { boardMove } from './board-move';
 import type { CardGrab } from './card-lift.type';
+import { boardPointerMove } from './board-pointer-move';
 import { cardPlace } from './card-place';
 import { inColumnMove } from './in-column-move';
 import { listOfColumn } from './list-of-column';
@@ -86,7 +87,7 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
   const { lift, onGrab } = useCardLift(drag, columns, grabRef);
 
   const shared: KanbanShared<Card> = { columns, renderCard, renderGroupHeader, cardLabel, cardEdgeTone, cardTint, groupAccent, cardFrame, grip, cardDrag: cardHandlers, foldable, drag, onCardKeyDown, onCardClick, onToggle: fold.toggle, foldedGroups: groups.folded, onGroupToggle: groups.toggle, lift, onGrab };
-  return { boardRef, shared, collapsed: folded, message: focus.message };
+  return { boardRef, shared, collapsed: folded, message: focus.message, onPointerMove: boardPointerMove(drag, grabRef) };
 };
 
 export { useKanbanBoard };

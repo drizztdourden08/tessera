@@ -161,6 +161,7 @@ interface KanbanCardBodyProps<Card extends KanbanCardData> {
 
 interface KanbanGhostProps<Card extends KanbanCardData> {
   card: Card;
+  frame?: { group: string; part: KanbanFramePart } | undefined;
   shared: KanbanShared<Card>;
 }
 

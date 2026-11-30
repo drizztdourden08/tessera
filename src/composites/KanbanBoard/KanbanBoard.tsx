@@ -12,9 +12,9 @@ import './KanbanBoard.css';
 const KanbanBoard = <Item extends KanbanCardData>(props: KanbanBoardProps<Item>) => {
   const { columns, label, stack = false } = props;
   const { kanbanBoard } = useTesseraStrings();
-  const { boardRef, shared, collapsed, message } = useKanbanBoard(props);
+  const { boardRef, shared, collapsed, message, onPointerMove } = useKanbanBoard(props);
   const board = (
-    <Box ref={boardRef} role="group" aria-label={label ?? kanbanBoard.board} className={boardClass(props)}>
+    <Box ref={boardRef} role="group" aria-label={label ?? kanbanBoard.board} className={boardClass(props)} onPointerMove={onPointerMove}>
       {columns.map((column, index) => (
         <KanbanLane key={column.id} column={column} index={index} collapsed={collapsed.includes(column.id)} shared={shared} />
       ))}

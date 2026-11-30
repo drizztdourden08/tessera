@@ -6,6 +6,7 @@ import { moveCard } from '../src/composites/KanbanBoard/behavior/move-card';
 import { placeOfSlot } from '../src/composites/KanbanBoard/behavior/place-of-slot';
 import { sideMove } from '../src/composites/KanbanBoard/behavior/side-move';
 import { slotOf } from '../src/composites/KanbanBoard/behavior/slot-of';
+import { frameParts } from '../src/composites/KanbanBoard/behavior/frame-parts';
 import { finalIndex } from '../src/composites/reorder/final-index';
 
 const card = (id) => ({ id, title: id.toUpperCase() });
@@ -144,5 +145,22 @@ describe('K1 keyboard steps', { tags: ['critical'] }, () => {
     expect(sideMove(COLUMNS, [], 'a', key('ArrowDown'))).toBeUndefined();
     expect(sideMove(COLUMNS, [], 'a', key('ArrowRight', { altKey: true }))).toBeUndefined();
     expect(sideMove(COLUMNS, [], 'zz', key('ArrowRight'))).toBeUndefined();
+  });
+});
+
+describe('K1 frameParts with a ghost', { tags: ['critical'] }, () => {
+  const grouped = ['a', 'b', 'c'].map((id) => ({ id, group: 'g' }));
+  const parts = (map) => [...map].map(([id, place]) => `${id}:${place.part}`).join(' ');
+
+  it('keeps the run whole with the ghost inside it', () => {
+    expect(parts(frameParts(grouped, undefined, 1))).toBe('a:first kanban-ghost:middle b:middle c:last');
+  });
+
+  it('does not count the lifted card as a frame part', () => {
+    expect(parts(frameParts(grouped, 'a', 2))).toBe('b:first kanban-ghost:middle c:last');
+  });
+
+  it('leaves the ghost outside the group at the run edge', () => {
+    expect(parts(frameParts(grouped, undefined, 3))).toBe('a:first b:middle c:last');
   });
 });

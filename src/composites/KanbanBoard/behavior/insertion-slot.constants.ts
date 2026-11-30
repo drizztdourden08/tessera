@@ -3,4 +3,6 @@ import { ITEM_SELECTOR } from '../../reorder/reorder-item.constants';
 
 const RESTING = `${ITEM_SELECTOR}:not([data-lifted='yes'])`;
 
-export { RESTING };
+const CARD_FACE = '.kanban__card';
+
+export { CARD_FACE, RESTING };

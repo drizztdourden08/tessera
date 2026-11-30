@@ -1,9 +1,12 @@
 /* @layer renderer-components @kind util */
-import { insertionAt } from '../../reorder/insertion-at';
+import { faceBox } from './face-box';
 import { RESTING } from './insertion-slot.constants';
 
 const insertionSlot = (list: HTMLElement, y: number, end: number): number => {
-  const next = list.querySelectorAll<HTMLElement>(RESTING)[insertionAt(list, RESTING, 'vertical', y)];
+  const next = [...list.querySelectorAll<HTMLElement>(RESTING)].find((item) => {
+    const box = faceBox(item);
+    return y < box.top + box.height / 2;
+  });
   return next ? Number(next.dataset.reorderIndex) : end;
 };
 
