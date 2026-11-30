@@ -4,6 +4,7 @@
   flex: 1 1 auto;
   flex-wrap: nowrap;
   align-items: center;
+  position: relative;
   min-inline-size: 0;
   overflow: hidden;
 }
@@ -15,10 +16,6 @@
 .record-header--card {
   flex: none;
   gap: var(--record-header-gap-card);
-}
-
-.record-header--toggle {
-  cursor: pointer;
 }
 
 .record-header__slot {
@@ -101,12 +98,12 @@
 }
 
 .record-header:hover .record-header__swap-icon,
-.record-header:focus-within .record-header__swap-icon {
+.record-header:has(:focus-visible) .record-header__swap-icon {
   opacity: 0;
 }
 
 .record-header:hover .record-header__swap-chevron,
-.record-header:focus-within .record-header__swap-chevron {
+.record-header:has(:focus-visible) .record-header__swap-chevron {
   opacity: 1;
 }
 
@@ -122,7 +119,12 @@
 }
 
 .record-header--menu-hover .record-header__slot--menu {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  margin-block: auto;
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--duration-fast);
 }
 
@@ -131,11 +133,15 @@
 .record-card:hover .record-header--menu-hover .record-header__slot--menu,
 .record-card:focus-within .record-header--menu-hover .record-header__slot--menu {
   opacity: 1;
+  pointer-events: auto;
 }
 
 @media (hover: none) {
   .record-header--menu-hover .record-header__slot--menu {
+    position: static;
+    margin-block: 0;
     opacity: 1;
+    pointer-events: auto;
   }
 }
 
