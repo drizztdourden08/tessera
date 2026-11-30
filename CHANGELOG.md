@@ -1,5 +1,14 @@
 # @drizztdourden08/tessera
 
+## 0.138.0
+
+### Minor Changes
+
+- f672765: ChatTranscript shows the speaker on every assistant message, puts the time below the bubble and pads the user bubble more.
+- 1b30192: KanbanBoard: cardDrag drags a card from anywhere on it, onDragStateChange reports a drag, and a dropOnly column is a drop zone.
+- 54ece21: SegmentedControl: the indicator keeps one even gap on all four sides, and icon-only options are square at every size.
+- 262fd86: The thread commands now come from @drizztdourden08/standards; Tessera no longer depends on Brock.
+
 ## 0.137.1
 
 ### Patch Changes
