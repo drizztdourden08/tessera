@@ -11,3 +11,7 @@
   padding-block: var(--space-sm) var(--space-2xs);
   padding-inline: var(--space-md) var(--composer-send-room);
 }
+
+.composer__leading {
+  padding: var(--space-sm) var(--space-md) 0;
+}

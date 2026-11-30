@@ -19,6 +19,7 @@ const usage = {
     'busy shows a spinner on the default send button and stops Enter and the button from sending. The input stays editable.',
     'The send button floats at the bottom right inside the box, over the end of the input, which keeps room for it. The box starts as one row.',
     'bar sits on the left of a foot row under the input: attachments, a model picker, a hint. The row shows, and slides in, only when bar is set.',
+    'leadingSlot renders before the input, inside the box: chips, attachments or a reply quote.',
     'Give the composer an aria-label when no visible label names it.',
   ],
   a11y: [

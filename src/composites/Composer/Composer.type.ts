@@ -11,6 +11,7 @@ interface ComposerProps {
   busy?: boolean;
   sendSlot?: ReactNode;
   bar?: ReactNode;
+  leadingSlot?: ReactNode;
   className?: string;
   'aria-label'?: string;
 }
