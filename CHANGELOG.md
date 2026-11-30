@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.139.1
+
+### Patch Changes
+
+- 084c8a2: The SegmentedControl indicator and the FloatingSwitch thumb keep the exact fractional offset and width of the active button, so every gap is equal.
+
 ## 0.139.0
 
 ### Minor Changes
