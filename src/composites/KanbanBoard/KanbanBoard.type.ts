@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode, RefObject } from 'react';
 import type { CardTone } from '../../primitives/Card';
 import type { TagCategoryColor } from '../../primitives/Tag';
 import type { ReorderDrag } from '../reorder/reorder.type';
@@ -111,6 +111,8 @@ interface KanbanShared<Card extends KanbanCardData> {
   foldedGroups: readonly string[];
   onGroupToggle: (group: string) => void;
   lift: CardLift | null;
+  landing: CardLift | null;
+  onLanded: () => void;
   onGrab: (event: PointerEvent<HTMLElement>, slot: number) => void;
 }
 
@@ -161,12 +163,18 @@ interface KanbanCardBodyProps<Card extends KanbanCardData> {
 
 interface KanbanGhostProps<Card extends KanbanCardData> {
   card: Card;
-  frame?: { group: string; part: KanbanFramePart } | undefined;
+  frame?: { group: string; part: KanbanFramePart; column: KanbanColumn<Card>; listId: string } | undefined;
   shared: KanbanShared<Card>;
 }
 
 interface KanbanFloatProps<Card extends KanbanCardData> {
   lift: CardLift;
+  shared: KanbanShared<Card>;
+}
+
+interface KanbanLandingProps<Card extends KanbanCardData> {
+  lift: CardLift;
+  board: RefObject<HTMLElement | null>;
   shared: KanbanShared<Card>;
 }
 
@@ -184,6 +192,6 @@ interface CardPlace {
 }
 
 export type {
-  CardDragHandlers, CardDragPending, CardPlace, KanbanBoardProps, KanbanCardBodyProps, KanbanCardData, KanbanCardFaceProps, KanbanFloatProps, KanbanGhostProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanDragState, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
+  CardDragHandlers, CardDragPending, CardPlace, KanbanBoardProps, KanbanCardBodyProps, KanbanCardData, KanbanCardFaceProps, KanbanFloatProps, KanbanGhostProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanDragState, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanLandingProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
   KanbanToggleProps,
 };

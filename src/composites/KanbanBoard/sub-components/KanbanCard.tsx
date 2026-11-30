@@ -20,6 +20,8 @@ const KanbanCard = <Item extends KanbanCardData>({ card, frame, slot, shared }: 
       data-group={frame?.part}
       data-folded={folded ? 'yes' : undefined}
       data-lifted={shared.lift?.cardId === card.id ? 'yes' : undefined}
+      data-landing={shared.landing?.cardId === card.id ? 'yes' : undefined}
+      data-flip={shared.lift?.cardId === card.id ? undefined : card.id}
       onPointerDownCapture={(event) => shared.onGrab(event, slot)}
     >
       {head && <KanbanGroupFrame group={head.group} column={head.column} listId={head.listId} shared={shared} />}
