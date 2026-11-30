@@ -69,7 +69,7 @@ const LayerList = ({ layers, onMove }: { layers: Layer[]; onMove: (from: number,
   );
 };
 `,
-  propsHash: '4efd9bedb16cbfb7',
+  propsHash: '458e72441c45483d',
 } satisfies HookUsage;
 
 export { usage };

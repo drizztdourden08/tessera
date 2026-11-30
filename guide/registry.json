@@ -13627,6 +13627,8 @@
         "Pass columnHeight=\"fit\" to size each column to its cards instead of the board height; a column taller than the board still scrolls its cards.",
         "Pass grip={false} to hide the drag grip: the cards no longer drag by pointer unless cardDrag is set, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.",
         "Pass cardDrag with grip={false} to drag a card from anywhere on it: a press that moves a few pixels starts the drag, a plain click stays a click and opens the card, and a press on a link, button or input inside the card never drags. The arrow keys still move a card.",
+        "A pointer drag lifts the card: a copy floats under the pointer where it was grabbed, and a faded dashed ghost of the card sits in the slot where it would land, the other cards moving aside to make room. Both the grip and cardDrag look this way.",
+        "Drop turns the ghost into the card and reports onMove. Release outside the board, press Escape or press the right mouse button to cancel: the card returns to its start and onMove stays silent.",
         "Pass onDragStateChange to learn when a drag starts and ends: it gets { cardId, from } with the column id on a pointer drag start and null on drop or cancel, such as to show a drop zone only while a card is held.",
         "Give a column dropOnly (with cards left empty) to draw it as a drop zone with no cards: a card dropped on it is reported through onMove like any other, such as a Done target while Done is hidden.",
         "Pass foldable={false} to remove the fold chevron from every column; a column listed in collapsed or defaultCollapsed then stays open.",
@@ -13802,18 +13804,26 @@
         "--c-glass-border",
         "--c-glass-fill",
         "--c-glass-solid",
+        "--c-primary",
         "--c-primary-bright",
         "--c-primary-soft",
+        "--c-surface",
         "--c-text-dim",
         "--c-text-muted",
+        "--duration-normal",
+        "--ease-out",
         "--hue-fill",
         "--hue-ink",
-        "--opacity-muted",
+        "--opacity-disabled",
+        "--opacity-faint",
         "--radius-lg",
         "--radius-md",
+        "--scale-swap",
+        "--shadow-lg",
         "--size-1",
         "--size-2",
         "--size-224",
+        "--size-24",
         "--size-288",
         "--size-48",
         "--size-64",
@@ -25784,7 +25794,7 @@
         "Focus lands on the first button of the moved item that is outside a data-reorder-toggles group, so the user keeps their place."
       ],
       "example": "import { useRef } from 'react';\nimport { Box, Pressable, REORDER_ITEM_SELECTOR, reorderStep, useMoveFocus, useReorderDrag } from '@drizztdourden08/tessera';\n\ntype Layer = { id: string; name: string };\n\nconst LayerList = ({ layers, onMove }: { layers: Layer[]; onMove: (from: number, to: number) => void }) => {\n  const listRef = useRef<HTMLElement>(null);\n  const focus = useMoveFocus(listRef);\n  const commit = (from: number, to: number) => {\n    focus.announce(`${layers[from]?.name} moved to ${to + 1} of ${layers.length}`);\n    onMove(from, to);\n  };\n  const drag = useReorderDrag({ listRef, selector: REORDER_ITEM_SELECTOR, axis: 'vertical', onDrop: commit });\n  return (\n    <>\n      <Box ref={listRef} role=\"list\">\n        {layers.map((layer, index) => (\n          <Box key={layer.id} role=\"listitem\" data-reorder-index={index} data-reorder-key={layer.id} data-drop={drag.dropMark(index, layers.length)}>\n            <Pressable\n              {...drag.handlers(index)}\n              onKeyDown={(event) => {\n                const to = reorderStep(event, { axis: 'vertical', chord: 'alt', index, total: layers.length });\n                if (to === undefined) return;\n                event.preventDefault();\n                focus.expect(layer.id);\n                commit(index, to);\n              }}\n            >\n              {layer.name}\n            </Pressable>\n          </Box>\n        ))}\n      </Box>\n      <Box aria-live=\"polite\">{focus.message}</Box>\n    </>\n  );\n};\n",
-      "propsHash": "4efd9bedb16cbfb7",
+      "propsHash": "458e72441c45483d",
       "exports": [
         {
           "name": "columnsOf",
@@ -25819,7 +25829,7 @@
         {
           "name": "ReorderDrag",
           "kind": "type",
-          "text": "interface ReorderDrag {\n  dragging: number | null;\n  dragKeys: readonly string[];\n  point: ReorderPoint | null;\n  handlers: (index: number) => ReorderHandlers;\n  cancel: () => void;\n  dropMark: (index: number, total: number) => ReorderDrop | undefined;\n}"
+          "text": "interface ReorderDrag {\n  dragging: number | null;\n  dragKeys: readonly string[];\n  point: ReorderPoint | null;\n  target: number | null;\n  handlers: (index: number) => ReorderHandlers;\n  cancel: () => void;\n  dropMark: (index: number, total: number) => ReorderDrop | undefined;\n}"
         },
         {
           "name": "ReorderDragOptions",
