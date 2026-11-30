@@ -29,6 +29,7 @@
 
 .drop-slot--card {
   --drop-slot-size: var(--drop-slot-card-inline-size);
+
   block-size: auto;
 }
 
