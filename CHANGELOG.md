@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.141.1
+
+### Patch Changes
+
+- ff45521: KanbanBoard renders where ResizeObserver is missing, such as jsdom, and skips its motion there.
+
 ## 0.141.0
 
 ### Minor Changes
