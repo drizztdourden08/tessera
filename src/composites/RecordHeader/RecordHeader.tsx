@@ -10,7 +10,7 @@ import { RecordHeaderSlot } from './sub-components/RecordHeaderSlot';
 import './RecordHeader.css';
 
 const RecordHeader = (props: RecordHeaderProps) => {
-  const { title, icon, code, content, menu, chevron, chevronOnIcon, menuOnHover, density, className } = props;
+  const { title, icon, code, content, menu, chevron, chevronOnIcon, menuOnHover, reserveMenu, density, className } = props;
   const toggle = chevron?.onToggle;
   const swap = chevronOnIcon === true && chevron != null && icon != null;
   return (
@@ -24,7 +24,7 @@ const RecordHeader = (props: RecordHeaderProps) => {
         <Text variant="label" className="record-header__title">{title}</Text>
       </RecordHeaderSlot>
       <RecordHeaderSlot when={content != null} content>{content}</RecordHeaderSlot>
-      <RecordHeaderSlot when={menu != null} menu>{menu}</RecordHeaderSlot>
+      <RecordHeaderSlot when={menu != null || reserveMenu === true} menu reserved={menu == null}>{menu}</RecordHeaderSlot>
     </Box>
   );
 };

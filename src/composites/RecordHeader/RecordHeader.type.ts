@@ -19,6 +19,7 @@ interface RecordHeaderProps {
   chevron?: RecordHeaderChevron;
   chevronOnIcon?: boolean;
   menuOnHover?: boolean;
+  reserveMenu?: boolean;
   density?: RecordHeaderDensity;
   className?: string;
 }

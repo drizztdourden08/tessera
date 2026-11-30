@@ -7,6 +7,7 @@ interface RecordHeaderSlotProps {
   content?: boolean;
   code?: boolean;
   menu?: boolean;
+  reserved?: boolean;
   children?: ReactNode;
 }
 

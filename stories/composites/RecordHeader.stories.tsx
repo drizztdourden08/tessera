@@ -79,6 +79,7 @@ const Overview = overviewStory({
     'Every slot is a centred box, so a tall icon and a text line sit on the same centre line.',
     '`chevron` shows a bare fold button, and a click on the row toggles; a tree row has no chevron.',
     'It has no padding and no surface; the card, bar or row around it gives them.',
+    '`reserveMenu` keeps an empty menu slot so headers line up; `content` never grows or shrinks.',
     '`density` is `row` or `card` and only changes the gap between the slots.',
   ],
   instead: '[RecordCard] for an item with a frame and a body, or [Text] for a plain line.',

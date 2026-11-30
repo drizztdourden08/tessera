@@ -13,6 +13,8 @@ interface RecordCardProps {
   content?: ReactNode;
   end?: ReactNode;
   menu?: ReactNode;
+  groupHeader?: ReactNode;
+  reserveMenu?: boolean;
   children?: ReactNode;
   open?: boolean;
   defaultOpen?: boolean;
