@@ -13712,8 +13712,7 @@
             "literals": [
               "'fixed'",
               "'fill'"
-            ],
-            "default": "'fixed'"
+            ]
           },
           {
             "name": "columnHeight",
@@ -13722,20 +13721,17 @@
             "literals": [
               "'stretch'",
               "'fit'"
-            ],
-            "default": "'stretch'"
+            ]
           },
           {
             "name": "grip",
             "optional": true,
-            "text": "boolean",
-            "default": "true"
+            "text": "boolean"
           },
           {
             "name": "cardDrag",
             "optional": true,
-            "text": "boolean",
-            "default": "false"
+            "text": "boolean"
           },
           {
             "name": "onDragStateChange",

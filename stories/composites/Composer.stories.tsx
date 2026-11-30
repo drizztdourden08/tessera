@@ -57,13 +57,13 @@ const [text, setText] = useState('');
 
 const Overview = overviewStory({
   component: 'Composer',
-  description: 'A chat box: one rounded box with a text area that grows with the text, a send button floating at the bottom right and an optional bar under the text.',
+  description: 'A chat box: a rounded box with a growing text area, a send button at the bottom right and an optional bar under the text.',
   points: [
     'The text is controlled with `value` and `onChange`; Enter calls `onSubmit`, Shift+Enter adds a line.',
     '`maxRows` caps the growth; past it the text scrolls.',
     '`busy` puts a spinner on the send button and stops Enter from sending.',
     'It starts as one row; the send button floats inside the box and the text keeps room for it.',
-    '`bar` fills a foot row that slides in under the text; `sendSlot` replaces the default send button.',
+    '`leadingSlot` sits before the text; `bar` fills a foot row under it; `sendSlot` replaces the send button.',
     'The box shows the focus ring, not the text area.',
   ],
   instead: '[MarkdownEditor] when the text needs a toolbar and a preview, or [Textarea] for a plain field in a form.',

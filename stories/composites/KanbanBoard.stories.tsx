@@ -140,7 +140,7 @@ const Overview = overviewStory({
     'Each move is announced, and focus stays on the card, even in its new column.',
     'A head has the count, `badge`, `action`, a fold button and an optional `header` node in place of the title.',
     '`renderCard` draws a card; `cardEdgeTone` and `cardTint` colour it; `groupAccent` tints one group frame.',
-    'Opt-in looks: `columnWidth="fill"`, `columnHeight="fit"`, `grip={false}` with `cardDrag`, `foldable={false}` and `stack`; `dropOnly` makes a column a drop zone.',
+    'Opt-in: `columnWidth="fill"`, `columnHeight="fit"`, `cardDrag`, `foldable={false}`, `stack`, `dropOnly` columns.',
   ],
   instead: '[RowGrid] for one list edited in place, or [DataTable] for many records to sort and filter.',
   playground: Playground,

@@ -128,10 +128,10 @@ const Tasks = () => {
 - `cardTint` (optional): `(card: Card) => TagCategoryColor | undefined`.
 - `groupAccent` (optional): `(groupId: string) => TagCategoryColor | undefined`.
 - `cardFrame` (optional): `KanbanCardFrameMode`, one of `'card'`, `'none'`.
-- `columnWidth` (optional): `KanbanColumnWidth`, one of `'fixed'`, `'fill'`. Default `'fixed'`.
-- `columnHeight` (optional): `KanbanColumnHeight`, one of `'stretch'`, `'fit'`. Default `'stretch'`.
-- `grip` (optional): `boolean`. Default `true`.
-- `cardDrag` (optional): `boolean`. Default `false`.
+- `columnWidth` (optional): `KanbanColumnWidth`, one of `'fixed'`, `'fill'`.
+- `columnHeight` (optional): `KanbanColumnHeight`, one of `'stretch'`, `'fit'`.
+- `grip` (optional): `boolean`.
+- `cardDrag` (optional): `boolean`.
 - `onDragStateChange` (optional): `(drag: KanbanDragState | null) => void`.
 - `foldable` (optional): `boolean`.
 - `stack` (optional): `boolean`. Default `false`.
