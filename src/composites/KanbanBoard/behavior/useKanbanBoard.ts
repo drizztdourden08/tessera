@@ -8,15 +8,19 @@ import { useMoveFocus } from '../../reorder/useMoveFocus';
 import { useReorderDrag } from '../../reorder/useReorderDrag';
 import type { KanbanBoardProps, KanbanCardData, KanbanMove, KanbanShared } from '../KanbanBoard.type';
 import { boardMove } from './board-move';
+import type { CardGrab } from './card-lift.type';
 import { cardPlace } from './card-place';
 import { inColumnMove } from './in-column-move';
 import { listOfColumn } from './list-of-column';
 import { moveNeighbours } from './move-neighbours';
+import { pointInBoard } from './point-in-board';
 import { sideMove } from './side-move';
 import { slotAt } from './slot-at';
 import { useCardDrag } from './useCardDrag';
+import { useCardLift } from './useCardLift';
 import { useCardOpen } from './useCardOpen';
 import { useCollapsedColumns } from './useCollapsedColumns';
+import { useDragCancel } from './useDragCancel';
 import { useDragReport } from './useDragReport';
 import { useFoldedGroups } from './useFoldedGroups';
 
@@ -25,6 +29,7 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
   const { kanbanBoard } = useTesseraStrings();
   const boardRef = useRef<HTMLElement>(null);
   const landingRef = useRef<HTMLElement | null>(null);
+  const grabRef = useRef<CardGrab | null>(null);
   const focus = useMoveFocus(landingRef);
   const fold = useCollapsedColumns(boardRef, props);
   const groups = useFoldedGroups(props);
@@ -48,7 +53,7 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
     listRef: boardRef,
     selector: ITEM_SELECTOR,
     axis: 'vertical',
-    locate: (point) => slotAt(boardRef.current, columns, point),
+    locate: (point) => (pointInBoard(boardRef.current, point) ? slotAt(boardRef.current, columns, point) : (grabRef.current?.slot ?? 0)),
     onDrop: (from, to) => {
       const move = boardMove(columns, from, to);
       if (move) commit(move, move.from.columnId !== move.to.columnId);
@@ -77,8 +82,10 @@ const useKanbanBoard = <Card extends KanbanCardData>(props: KanbanBoardProps<Car
   const onCardClick = useCardOpen<Card>(drag.dragging, onCardOpen);
   const cardHandlers = useCardDrag(drag, cardDrag);
   useDragReport(drag.dragging, columns, onDragStateChange);
+  useDragCancel(drag.dragging !== null, drag.cancel, boardRef);
+  const { lift, onGrab } = useCardLift(drag, columns, grabRef);
 
-  const shared: KanbanShared<Card> = { columns, renderCard, renderGroupHeader, cardLabel, cardEdgeTone, cardTint, groupAccent, cardFrame, grip, cardDrag: cardHandlers, foldable, drag, onCardKeyDown, onCardClick, onToggle: fold.toggle, foldedGroups: groups.folded, onGroupToggle: groups.toggle };
+  const shared: KanbanShared<Card> = { columns, renderCard, renderGroupHeader, cardLabel, cardEdgeTone, cardTint, groupAccent, cardFrame, grip, cardDrag: cardHandlers, foldable, drag, onCardKeyDown, onCardClick, onToggle: fold.toggle, foldedGroups: groups.folded, onGroupToggle: groups.toggle, lift, onGrab };
   return { boardRef, shared, collapsed: folded, message: focus.message };
 };
 

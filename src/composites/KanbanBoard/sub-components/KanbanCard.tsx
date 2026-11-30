@@ -2,13 +2,12 @@
 import { Box } from '../../../primitives/Box';
 import { frameHead } from '../behavior/frame-head';
 import { kanbanItemClass } from '../behavior/kanban-item-class';
-import { NO_END } from '../KanbanBoard.constants';
 import type { KanbanCardData, KanbanCardProps } from '../KanbanBoard.type';
 import { KanbanCardFace } from './KanbanCardFace';
 import { KanbanGroupFrame } from './KanbanGroupFrame';
 import './KanbanCard.css';
 
-const KanbanCard = <Item extends KanbanCardData>({ card, frame, slot, last, shared }: KanbanCardProps<Item>) => {
+const KanbanCard = <Item extends KanbanCardData>({ card, frame, slot, shared }: KanbanCardProps<Item>) => {
   const folded = frame !== undefined && shared.foldedGroups.includes(frame.group);
   const head = frameHead(frame);
   return (
@@ -20,7 +19,8 @@ const KanbanCard = <Item extends KanbanCardData>({ card, frame, slot, last, shar
       data-reorder-key={card.id}
       data-group={frame?.part}
       data-folded={folded ? 'yes' : undefined}
-      data-drop={last ? 'after' : shared.drag.dropMark(slot, NO_END)}
+      data-lifted={shared.lift?.cardId === card.id ? 'yes' : undefined}
+      onPointerDownCapture={(event) => shared.onGrab(event, slot)}
     >
       {head && <KanbanGroupFrame group={head.group} column={head.column} listId={head.listId} shared={shared} />}
       <KanbanCardFace card={card} slot={slot} shared={shared} />

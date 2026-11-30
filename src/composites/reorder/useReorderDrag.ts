@@ -48,6 +48,7 @@ const useReorderDrag = ({ listRef, selector, axis = 'vertical', locate, keys, sc
     dragging: drag?.from ?? null,
     dragKeys: drag?.keys ?? NO_KEYS,
     point: drag?.point ?? null,
+    target: drag ? finalIndex(drag) : null,
     handlers,
     cancel: () => setDrag(null),
     dropMark: (index, total) => dropMarkOf(drag, index, total),

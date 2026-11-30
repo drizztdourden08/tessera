@@ -39,6 +39,8 @@ const usage = {
     'Pass columnHeight="fit" to size each column to its cards instead of the board height; a column taller than the board still scrolls its cards.',
     'Pass grip={false} to hide the drag grip: the cards no longer drag by pointer unless cardDrag is set, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.',
     'Pass cardDrag with grip={false} to drag a card from anywhere on it: a press that moves a few pixels starts the drag, a plain click stays a click and opens the card, and a press on a link, button or input inside the card never drags. The arrow keys still move a card.',
+    'A pointer drag lifts the card: a copy floats under the pointer where it was grabbed, and a faded dashed ghost of the card sits in the slot where it would land, the other cards moving aside to make room. Both the grip and cardDrag look this way.',
+    'Drop turns the ghost into the card and reports onMove. Release outside the board, press Escape or press the right mouse button to cancel: the card returns to its start and onMove stays silent.',
     'Pass onDragStateChange to learn when a drag starts and ends: it gets { cardId, from } with the column id on a pointer drag start and null on drop or cancel, such as to show a drop zone only while a card is held.',
     'Give a column dropOnly (with cards left empty) to draw it as a drop zone with no cards: a card dropped on it is reported through onMove like any other, such as a Done target while Done is hidden.',
     'Pass foldable={false} to remove the fold chevron from every column; a column listed in collapsed or defaultCollapsed then stays open.',

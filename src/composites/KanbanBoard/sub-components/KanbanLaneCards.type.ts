@@ -6,7 +6,6 @@ interface KanbanLaneCardsProps<Item extends KanbanCardData> {
   cards: readonly Item[];
   listId: string;
   start: number;
-  endMark: boolean;
   dropOnly: boolean;
   shared: KanbanShared<Item>;
 }

@@ -137,7 +137,7 @@ const Overview = overviewStory({
   points: [
     'The app names the columns and owns the cards; `onMove` reports the card, where it was and where it went.',
     'Drag the grip, or press [[Up]] and [[Down]] to move within a column and [[Left]] and [[Right]] to change column.',
-    'Each move is announced, and focus stays on the card, even in its new column.',
+    'A drag lifts the card and a ghost shows its slot; [[Esc]] or a right click cancels; each move is announced.',
     'A head has the count, `badge`, `action`, a fold button and an optional `header` node in place of the title.',
     '`renderCard` draws a card; `cardEdgeTone` and `cardTint` colour it; `groupAccent` tints one group frame.',
     'Opt-in: `columnWidth="fill"`, `columnHeight="fit"`, `cardDrag`, `foldable={false}`, `stack`, `dropOnly` columns.',

@@ -8,7 +8,6 @@ import { laneCards } from '../behavior/lane-cards';
 import { listClass } from '../behavior/list-class';
 import { sizesOf } from '../behavior/sizes-of';
 import { slotOf } from '../behavior/slot-of';
-import { NO_END } from '../KanbanBoard.constants';
 import type { KanbanCardData, KanbanColumnProps } from '../KanbanBoard.type';
 import { KanbanLaneCards } from './KanbanLaneCards';
 import { KanbanLaneHead } from './KanbanLaneHead';
@@ -26,13 +25,12 @@ const KanbanLane = <Item extends KanbanCardData>({ column, index, collapsed, sha
   const toggle = !shared.foldable ? null : <KanbanToggle columnId={id} title={title} collapsed={collapsed} controls={collapsed ? undefined : listId} onToggle={shared.onToggle} />;
   const name = kanbanBoard.column(title, cards.length);
   if (collapsed) return <KanbanRail column={column} count={cards.length} name={name} toggle={toggle} />;
-  const endMark = shared.drag.dropMark(start + cards.length, NO_END) === 'before';
   return (
     <Box role="group" aria-label={name} surface="sunken" className={columnClass(accent)}>
       <KanbanLaneHead column={column} toggle={toggle} />
       {top != null && <Box className="kanban__top">{top}</Box>}
-      <Box as="ul" id={listId} aria-label={title} className={listClass(dropOnly)} data-board-list={id} data-drop={endMark && cards.length === 0 ? 'before' : undefined}>
-        <KanbanLaneCards column={column} cards={cards} listId={listId} start={start} endMark={endMark} dropOnly={dropOnly} shared={shared} />
+      <Box as="ul" id={listId} aria-label={title} className={listClass(dropOnly)} data-board-list={id}>
+        <KanbanLaneCards column={column} cards={cards} listId={listId} start={start} dropOnly={dropOnly} shared={shared} />
       </Box>
     </Box>
   );

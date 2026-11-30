@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind types */
-import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
 import type { CardTone } from '../../primitives/Card';
 import type { TagCategoryColor } from '../../primitives/Tag';
 import type { ReorderDrag } from '../reorder/reorder.type';
+import type { CardLift } from './behavior/card-lift.type';
 
 type KanbanColumnWidth = 'fixed' | 'fill';
 
@@ -109,6 +110,8 @@ interface KanbanShared<Card extends KanbanCardData> {
   onToggle: (columnId: string) => void;
   foldedGroups: readonly string[];
   onGroupToggle: (group: string) => void;
+  lift: CardLift | null;
+  onGrab: (event: PointerEvent<HTMLElement>, slot: number) => void;
 }
 
 interface KanbanColumnProps<Card extends KanbanCardData> {
@@ -141,13 +144,28 @@ interface KanbanCardProps<Card extends KanbanCardData> {
   card: Card;
   frame?: { group: string; part: KanbanFramePart; column: KanbanColumn<Card>; listId: string } | undefined;
   slot: number;
-  last: boolean;
   shared: KanbanShared<Card>;
 }
 
 interface KanbanCardFaceProps<Card extends KanbanCardData> {
   card: Card;
   slot: number;
+  shared: KanbanShared<Card>;
+}
+
+interface KanbanCardBodyProps<Card extends KanbanCardData> {
+  card: Card;
+  shared: KanbanShared<Card>;
+  className: string;
+}
+
+interface KanbanGhostProps<Card extends KanbanCardData> {
+  card: Card;
+  shared: KanbanShared<Card>;
+}
+
+interface KanbanFloatProps<Card extends KanbanCardData> {
+  lift: CardLift;
   shared: KanbanShared<Card>;
 }
 
@@ -165,6 +183,6 @@ interface CardPlace {
 }
 
 export type {
-  CardDragHandlers, CardDragPending, CardPlace, KanbanBoardProps, KanbanCardData, KanbanCardFaceProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanDragState, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
+  CardDragHandlers, CardDragPending, CardPlace, KanbanBoardProps, KanbanCardBodyProps, KanbanCardData, KanbanCardFaceProps, KanbanFloatProps, KanbanGhostProps, KanbanCardFrame, KanbanCardFrameMode, KanbanCardProps, KanbanColumn, KanbanColumnHeight, KanbanColumnProps, KanbanColumnWidth, KanbanDragState, KanbanFramePart, KanbanGroupFold, KanbanGroupFrameProps, KanbanLaneHeadProps, KanbanMove, KanbanPlace, KanbanRun, KanbanShared,
   KanbanToggleProps,
 };

@@ -41,6 +41,7 @@ interface ReorderDrag {
   dragging: number | null;
   dragKeys: readonly string[];
   point: ReorderPoint | null;
+  target: number | null;
   handlers: (index: number) => ReorderHandlers;
   cancel: () => void;
   dropMark: (index: number, total: number) => ReorderDrop | undefined;
