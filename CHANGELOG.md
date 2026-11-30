@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.140.1
+
+### Patch Changes
+
+- 9e6a08b: KanbanBoard keeps a group frame whole while a card is dragged inside it, and the drag target keeps following the pointer over the frame.
+
 ## 0.140.0
 
 ### Minor Changes
