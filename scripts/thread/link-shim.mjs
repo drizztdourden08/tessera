@@ -11,7 +11,7 @@ const WIN_ENTRY = ENTRY.replace(/\//g, '\\');
 
 const say = (line) => process.stderr.write(`${line}\n`);
 
-const globalPrefix = () => process.env.BROCK_GLOBAL_PREFIX
+const globalPrefix = () => process.env.THREAD_GLOBAL_PREFIX
   || execSync('npm prefix -g', { encoding: 'utf8', windowsHide: true }).trim();
 
 const binDir = (prefix) => (IS_WINDOWS ? prefix : join(prefix, 'bin'));

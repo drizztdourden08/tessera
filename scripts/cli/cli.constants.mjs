@@ -5,9 +5,9 @@ const COMMANDS = {
   guide: () => import('./guide-command.mjs'),
 };
 
-const THREAD_VERBS = ['worktree', 'launch', 'pr', 'mobile', 'linux', 'release', 'upgrade'];
+const THREAD_VERBS = ['worktree', 'launch', 'pr', 'release', 'ci', 'replay'];
 
-const MISSING_THREAD = 'tessera: worktree, launch, pr, mobile, linux, release and upgrade are the thread commands. They run in the Tessera repo, where @drizztdourden08/brock-thread is installed. Run pnpm install there, then pnpm tessera <command>.';
+const MISSING_THREAD = 'tessera: worktree, launch, pr, release, ci and replay are the thread commands. They run in the Tessera repo, where @drizztdourden08/standards is installed. Run pnpm install there, then pnpm tessera <command>.';
 
 const USAGE = `tessera <command>
 
@@ -22,8 +22,8 @@ Thread commands (the Tessera repo only, run as pnpm tessera <command>):
                       start the Storylite catalogue (main is on port 4400,
                       a worktree prints its own URL)
   worktree            create, launch, refresh, commit, finish or remove a worktree
-  pr, mobile, linux, release, upgrade
-                      the other Brock thread verbs (each takes no arguments to show its usage)
+  pr, release, ci, replay
+                      the other thread verbs (each takes no arguments to show its usage)
 
 Options:
   -h, --help          this text

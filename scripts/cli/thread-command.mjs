@@ -3,7 +3,7 @@ import { MISSING_THREAD } from './cli.constants.mjs';
 
 const loadThread = async () => {
   try {
-    return await import('@drizztdourden08/brock-thread/cli');
+    return await import('@drizztdourden08/standards/thread/cli');
   } catch (error) {
     if (error?.code === 'ERR_MODULE_NOT_FOUND') return null;
     throw error;

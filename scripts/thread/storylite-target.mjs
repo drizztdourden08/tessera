@@ -1,6 +1,6 @@
 /* @layer tooling-scripts @kind logic */
-import { serveTarget } from '@drizztdourden08/brock-thread';
-import { portFor, portSlotOf } from '@drizztdourden08/brock-thread/ports';
+import { serveTarget } from '@drizztdourden08/standards/thread';
+import { portFor, portSlotOf } from '@drizztdourden08/standards/thread/ports';
 import { STORYLITE_COMMAND, STORYLITE_PORT_BASE } from './storylite-target.constants.mjs';
 
 const storyliteTarget = () => {
