@@ -4,14 +4,20 @@ import { activeBoxOf } from '../src/primitives/dom/active-box-of';
 import { sameActiveBox } from '../src/primitives/dom/same-active-box';
 import { toggleValue } from '../src/primitives/field-control/toggle-value';
 
-const trackIn = (direction, clientWidth) => ({ clientWidth, ownerDocument: { defaultView: { getComputedStyle: () => ({ direction }) } } });
-const item = { offsetLeft: 30, offsetWidth: 50 };
+const trackIn = (direction) => ({
+  clientLeft: 1,
+  clientWidth: 200,
+  offsetWidth: 202,
+  getBoundingClientRect: () => ({ left: 10, right: 212 }),
+  ownerDocument: { defaultView: { getComputedStyle: () => ({ direction }) } },
+});
+const item = { getBoundingClientRect: () => ({ left: 41.5, right: 91.75, width: 50.25 }) };
 
 describe('K1 the sliding marker of SegmentedControl and FloatingSwitch', { tags: ['critical'] }, () => {
-  it('measures the chosen item from the left and from the start of the track', () => {
-    expect(activeBoxOf(trackIn('ltr', 200), item)).toEqual({ left: 30, start: 30, size: 50 });
-    expect(activeBoxOf(trackIn('rtl', 200), item)).toEqual({ left: 30, start: 120, size: 50 });
-    expect(activeBoxOf(trackIn('ltr', 200), null)).toBeNull();
+  it('measures the chosen item from the left and from the start of the track, keeping fractions', () => {
+    expect(activeBoxOf(trackIn('ltr'), item)).toEqual({ left: 30.5, start: 30.5, size: 50.25 });
+    expect(activeBoxOf(trackIn('rtl'), item)).toEqual({ left: 30.5, start: 119.25, size: 50.25 });
+    expect(activeBoxOf(trackIn('ltr'), null)).toBeNull();
   });
 
   it('keeps the same box when nothing moved', () => {
