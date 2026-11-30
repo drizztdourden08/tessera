@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.137.1
+
+### Patch Changes
+
+- tokens.css and splash-tokens.css carry the 15 tokens 0.137.0 left out, so the Composer send room and the chat bubble width work again.
+
 ## 0.137.0
 
 ### Minor Changes
