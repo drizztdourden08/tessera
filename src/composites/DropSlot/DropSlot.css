@@ -27,6 +27,11 @@
   --drop-slot-size: var(--size-128);
 }
 
+.drop-slot--card {
+  --drop-slot-size: var(--drop-slot-card-inline-size);
+  block-size: auto;
+}
+
 .drop-slot:hover:not([aria-disabled='true']) {
   background: var(--c-hover);
 }

@@ -62,5 +62,6 @@
   --record-header-gap-card: var(--space-sm);
   --record-header-title-min: var(--size-128);
   --record-header-slot-height: var(--size-24);
+  --drop-slot-card-inline-size: var(--size-224);
 }
 }

@@ -7,14 +7,14 @@ import { DropSlotSample } from './_samples/DropSlotSample';
 import './DropSlot.stories.css';
 
 type DropSlotArgs = {
-  size: 'sm' | 'md' | 'lg';
+  size: 'sm' | 'md' | 'lg' | 'card';
   disabled: boolean;
 };
 
 const ARGS: Partial<DropSlotArgs> = { size: 'md', disabled: false };
 
 const ARG_TYPES: PlaygroundArgTypes<DropSlotArgs> = {
-  size: { group: 'Layout', control: 'select', options: ['sm', 'md', 'lg'], description: 'The square the slot fills.' },
+  size: { group: 'Layout', control: 'select', options: ['sm', 'md', 'lg', 'card'], description: 'The square the slot fills, or card for a fixed width that grows with its card.' },
   disabled: { group: 'State', control: 'boolean', description: 'Takes no drop, no click and no key.' },
 };
 
@@ -40,6 +40,11 @@ const Filled = {
   render: () => <DropSlotSample startFilled />,
 } satisfies StoryLiteStoryDefinition<DropSlotArgs>;
 
+const Card = {
+  name: 'Card: fixed width, the card sets the height',
+  render: () => <DropSlotSample size="card" startFilled />,
+} satisfies StoryLiteStoryDefinition<DropSlotArgs>;
+
 const CODE = `import { DropSlot } from '@drizztdourden08/tessera';
 
 <Button draggable onDragStart={(event) => event.dataTransfer.setData('application/x-account', id)}>Account</Button>
@@ -55,13 +60,13 @@ const Overview = overviewStory({
     '`label` shows while the slot is empty and names the group.',
     '`children` is the filled node; `filled` says the slot is full without children.',
     '`onDrop` gives the payload of the drag, read with `accept` as the data type.',
-    '`onClear` shows a clear button on a filled slot.',
     '`onPick` runs on a click and on Enter, so a menu can choose instead of a drag.',
-    'The slot highlights while a matching drag is over it.',
+    '`onClear` shows a clear button on a filled slot.',
+    '`size="card"` fixes the width and lets a placed card set the height.',
   ],
   instead: '[DragGhost] for the picture that follows the pointer while dragging.',
   playground: Playground,
-  variants: [Empty, Filled],
+  variants: [Empty, Filled, Card],
   states: {
     render: (props: StateProps) => <DropSlotSample {...props} />,
     list: [
@@ -74,4 +79,4 @@ const Overview = overviewStory({
 });
 
 export default meta;
-export { Empty, Filled, Overview, Playground };
+export { Card, Empty, Filled, Overview, Playground };
