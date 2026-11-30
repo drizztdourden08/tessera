@@ -23,12 +23,12 @@ const useCardDrag = (drag: ReorderDrag, enabled: boolean) => {
           return;
         }
         const start = pending.current;
-        if (!start || start.pointerId !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) < DRAG_THRESHOLD) return;
+        if (start?.pointerId !== event.pointerId ||Math.hypot(event.clientX - start.x, event.clientY - start.y) < DRAG_THRESHOLD) return;
         pending.current = null;
         const { clientX, clientY, altKey, ctrlKey, metaKey, shiftKey, pointerId, currentTarget } = event;
         raw.onPointerDown({ button: 0, clientX, clientY, altKey, ctrlKey, metaKey, shiftKey, pointerId, currentTarget } as PointerEvent<HTMLElement>);
       },
-      onPointerUp: (event: PointerEvent<HTMLElement>) => {
+      onPointerUp: (event?: PointerEvent<HTMLElement>) => {
         pending.current = null;
         if (drag.dragging !== null) raw.onPointerUp(event);
       },
