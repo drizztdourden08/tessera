@@ -1,10 +1,8 @@
 /* @layer renderer-components @kind component */
-import { Button } from '../../../primitives/Button';
-import { Icon } from '../../../primitives/Icon';
 import { useTesseraStrings } from '../../../primitives/TesseraProvider/behavior/useTesseraStrings';
-import { DropdownMenu } from '../../DropdownMenu';
 import type { MenuNode } from '../../DropdownMenu';
 import { useAnchorMenu } from '../../FilterBar/behavior/useAnchorMenu';
+import { AddMenuButton } from '../../FilterBar/sub-components/AddMenuButton';
 import type { AddGroupButtonProps } from './AddGroupButton.type';
 
 const AddGroupButton = (props: AddGroupButtonProps) => {
@@ -20,27 +18,7 @@ const AddGroupButton = (props: AddGroupButtonProps) => {
     },
   }));
 
-  return (
-    <>
-      <Button
-        ref={menu.anchorRef}
-        variant="tertiary"
-        size="sm"
-        className="filter-bar__add"
-        icon={<Icon name="plus" />}
-        aria-haspopup="menu"
-        aria-expanded={menu.open}
-        aria-label={filters.addGroup}
-        title={filters.addGroup}
-        onClick={menu.toggle}
-      >
-        {hasChips ? null : filters.addGroup}
-      </Button>
-      {menu.open && (
-        <DropdownMenu groups={[{ id: 'fields', label: filters.groupBy, items }]} anchorRef={menu.anchorRef} onClose={menu.close} />
-      )}
-    </>
-  );
+  return <AddMenuButton menu={menu} label={filters.addGroup} showLabel={!hasChips} menuLabel={filters.groupBy} items={items} />;
 };
 
 export { AddGroupButton };

@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind test */
 import { describe, expect, it, vi } from 'vitest';
 import { followScrollTop } from '../src/composites/LogPanel/behavior/follow-scroll-top';
-import { isAtBottom } from '../src/composites/LogPanel/behavior/is-at-bottom';
+import { isAtBottom } from '../src/primitives/ScrollArea/behavior/is-at-bottom';
 import { isAtFollowEdge } from '../src/composites/LogPanel/behavior/is-at-follow-edge';
 import { isFollowing } from '../src/composites/LogPanel/behavior/is-following';
 import { shownRows } from '../src/composites/LogPanel/behavior/shown-rows';

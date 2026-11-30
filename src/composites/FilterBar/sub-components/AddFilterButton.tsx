@@ -1,13 +1,11 @@
 /* @layer renderer-components @kind component */
 import { useMemo } from 'react';
-import { Button } from '../../../primitives/Button';
-import { Icon } from '../../../primitives/Icon';
 import { useTesseraStrings } from '../../../primitives/TesseraProvider/behavior/useTesseraStrings';
 import { toSchemaIndex } from '../../../data/schema/build-schema';
-import { DropdownMenu } from '../../DropdownMenu';
 import { addFilterItems } from '../behavior/add-filter-items';
 import { createClauseForField } from '../behavior/filter-clause-defaults';
 import { useAnchorMenu } from '../behavior/useAnchorMenu';
+import { AddMenuButton } from './AddMenuButton';
 import { FieldKindIcon } from './FieldKindIcon';
 import type { AddFilterButtonProps } from './AddFilterButton.type';
 
@@ -26,27 +24,7 @@ const AddFilterButton = (props: AddFilterButtonProps) => {
     look: (field) => ({ icon: <FieldKindIcon kind={field.kind} />, description: fieldKinds[field.kind] }),
   });
 
-  return (
-    <>
-      <Button
-        ref={menu.anchorRef}
-        variant="tertiary"
-        size="sm"
-        className="filter-bar__add"
-        icon={<Icon name="plus" />}
-        aria-haspopup="menu"
-        aria-expanded={menu.open}
-        aria-label={filters.addFilter}
-        title={filters.addFilter}
-        onClick={menu.toggle}
-      >
-        {excludePaths.length === 0 ? filters.addFilter : null}
-      </Button>
-      {menu.open && items.length > 0 && (
-        <DropdownMenu groups={[{ id: 'fields', label: filters.filterBy, items }]} anchorRef={menu.anchorRef} onClose={menu.close} />
-      )}
-    </>
-  );
+  return <AddMenuButton menu={menu} label={filters.addFilter} showLabel={excludePaths.length === 0} menuLabel={filters.filterBy} items={items} />;
 };
 
 export { AddFilterButton };

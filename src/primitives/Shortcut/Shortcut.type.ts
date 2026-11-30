@@ -90,6 +90,6 @@ interface ShortcutRow {
 }
 
 export type {
-  CapWidth, FunctionKey, KeyFace, KeyName, KeySpec, KeysStrings, KeyStringId, LabelledKeyName, LabelledShortcut, MouseButton, PrintableKey, ShortcutClassParams, ShortcutKey,
+  CapWidth, FunctionKey, KeyFace, KeyName, KeySpec, KeysStrings, LabelledShortcut, MouseButton, PrintableKey, ShortcutClassParams, ShortcutKey,
   ShortcutKeys, ShortcutLegend, ShortcutProps, ShortcutRow, ShortcutSize, ShortcutSpec, ShortcutState,
 };
