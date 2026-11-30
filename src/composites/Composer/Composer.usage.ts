@@ -46,7 +46,7 @@ const ChatInput = () => {
   );
 };
 `,
-  propsHash: '0e0822f8e7df0e37',
+  propsHash: 'fc978f19bc30e6d6',
 } satisfies ComponentUsage;
 
 export { usage };

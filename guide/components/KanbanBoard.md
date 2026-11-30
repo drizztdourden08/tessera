@@ -53,7 +53,10 @@ KanbanBoard keeps the move, the keys, the counts and the fold the same in every 
 - A link or button in header works as it does anywhere: only the card grip starts a drag, so a press on the header never moves a column or a card.
 - Put a form or a control above the cards, such as an inline add form, with top on the column; it is not a card, so it takes no drag slot, and a folded column hides it.
 - Pass columnHeight="fit" to size each column to its cards instead of the board height; a column taller than the board still scrolls its cards.
-- Pass grip={false} to hide the drag grip: the cards no longer drag by pointer, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.
+- Pass grip={false} to hide the drag grip: the cards no longer drag by pointer unless cardDrag is set, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.
+- Pass cardDrag with grip={false} to drag a card from anywhere on it: a press that moves a few pixels starts the drag, a plain click stays a click and opens the card, and a press on a link, button or input inside the card never drags. The arrow keys still move a card.
+- Pass onDragStateChange to learn when a drag starts and ends: it gets { cardId, from } with the column id on a pointer drag start and null on drop or cancel, such as to show a drop zone only while a card is held.
+- Give a column dropOnly (with cards left empty) to draw it as a drop zone with no cards: a card dropped on it is reported through onMove like any other, such as a Done target while Done is hidden.
 - Pass foldable={false} to remove the fold chevron from every column; a column listed in collapsed or defaultCollapsed then stays open.
 - Pass stack to stack the columns top to bottom when the board is under 420 px wide, through a container query on a wrapper; the default board scrolls sideways at any width.
 - Fold columns with collapsed and onCollapsedChange, or let defaultCollapsed start them folded; both take column ids.
@@ -128,6 +131,8 @@ const Tasks = () => {
 - `columnWidth` (optional): `KanbanColumnWidth`, one of `'fixed'`, `'fill'`. Default `'fixed'`.
 - `columnHeight` (optional): `KanbanColumnHeight`, one of `'stretch'`, `'fit'`. Default `'stretch'`.
 - `grip` (optional): `boolean`. Default `true`.
+- `cardDrag` (optional): `boolean`. Default `false`.
+- `onDragStateChange` (optional): `(drag: KanbanDragState | null) => void`.
 - `foldable` (optional): `boolean`.
 - `stack` (optional): `boolean`. Default `false`.
 - `label` (optional): `string`.
@@ -140,7 +145,7 @@ const Tasks = () => {
 
 ## Tokens
 
-It draws on `--border-width-thick`, `--border-width-thin`, `--c-border-strong`, `--c-focus`, `--c-glass-border`, `--c-glass-fill`, `--c-glass-solid`, `--c-primary-bright`, `--c-primary-soft`, `--c-text-dim`, `--c-text-muted`, `--hue-fill`, `--hue-ink`, `--opacity-muted`, `--radius-lg`, `--radius-md`, `--size-1`, `--size-2`, `--size-224`, `--size-288`, `--size-48`, `--space-2xs`, `--space-md`, `--space-sm`, `--space-xs`, `--text-xs`, `--weight-semi`.
+It draws on `--border-width-thick`, `--border-width-thin`, `--c-border-strong`, `--c-focus`, `--c-glass-border`, `--c-glass-fill`, `--c-glass-solid`, `--c-primary-bright`, `--c-primary-soft`, `--c-text-dim`, `--c-text-muted`, `--hue-fill`, `--hue-ink`, `--opacity-muted`, `--radius-lg`, `--radius-md`, `--size-1`, `--size-2`, `--size-224`, `--size-288`, `--size-48`, `--size-64`, `--space-2xs`, `--space-md`, `--space-sm`, `--space-xs`, `--text-xs`, `--weight-semi`.
 
 ## Also exported from this folder
 

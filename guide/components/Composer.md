@@ -35,6 +35,7 @@ Composer writes and sends one chat message in a rounded box.
 - Busy shows a spinner on the default send button and stops Enter and the button from sending. The input stays editable.
 - The send button floats at the bottom right inside the box, over the end of the input, which keeps room for it. The box starts as one row.
 - Bar sits on the left of a foot row under the input: attachments, a model picker, a hint. The row shows, and slides in, only when bar is set.
+- LeadingSlot renders before the input, inside the box: chips, attachments or a reply quote.
 - Give the composer an aria-label when no visible label names it.
 
 ## Accessibility
@@ -73,6 +74,7 @@ const ChatInput = () => {
 - `busy` (optional): `boolean`. Default `false`.
 - `sendSlot` (optional): `ReactNode`.
 - `bar` (optional): `ReactNode`.
+- `leadingSlot` (optional): `ReactNode`.
 - `className` (optional): `string`.
 - `aria-label` (optional): `string`.
 

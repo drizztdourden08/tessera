@@ -99,7 +99,7 @@ const Tasks = () => {
   );
 };
 `,
-  propsHash: '76ec6ecfbca6e995',
+  propsHash: '69673e2df5b2237e',
 } satisfies ComponentUsage;
 
 export { usage };

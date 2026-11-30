@@ -4331,6 +4331,8 @@
         "selectedTone neutral draws the chosen option on a grey fill; accent, the default, keeps the primary highlight.",
         "An option takes a tooltip with an optional description and shortcut, placed by tooltipPlacement; its name is the label or hint.",
         "A disabled option takes a string that says why.",
+        "An icon-only option is square at every size: its width equals the button height. A name icon is drawn at 12 px on sm, 14 px on sm-plus and 16 px on md; a node icon is drawn as given, so size it to the same numbers.",
+        "The indicator keeps one gap from the track edge on all four sides, set by the segment inset token.",
         "Set size sm-plus for a row a little taller and wider than sm, with a 14 px icon, where sm is too tight and md too large."
       ],
       "a11y": [
@@ -4472,10 +4474,10 @@
         "--opacity-disabled",
         "--radius-md",
         "--radius-sm",
+        "--segment-inset",
         "--size-24",
         "--size-4",
         "--size-8",
-        "--space-2xs",
         "--space-lg",
         "--space-md",
         "--space-sm",
@@ -7754,8 +7756,8 @@
       ],
       "rules": [
         "Pass messages in order. Each has an id, a speaker and optional role, time, content and tools.",
-        "Consecutive messages from the same speaker form one row. The name and time show once at the top of the row.",
-        "role tints the speaker name: user, assistant or system. It defaults to assistant. A user row sits on the inline end in a bubble, with no name, and its time sits under the bubble.",
+        "Consecutive messages from the same speaker form one row. Every message shows its speaker name, and its own time sits below it.",
+        "role tints the speaker name: user, assistant or system. It defaults to assistant. A user row sits on the inline end in a bubble, with no name.",
         "Only the last rows render at first. Scroll near the top and the earlier rows load, and the reading position stays put. New rows slide up unless the reader prefers reduced motion.",
         "The tools of a message fold into one line that reads, for example, 3 tool calls. It shows a running state while any tool runs and a failed state when one failed.",
         "Open, each tool shows its name, summary and status. A tool with detail folds that detail under its own line.",
@@ -8655,6 +8657,7 @@
         "busy shows a spinner on the default send button and stops Enter and the button from sending. The input stays editable.",
         "The send button floats at the bottom right inside the box, over the end of the input, which keeps room for it. The box starts as one row.",
         "bar sits on the left of a foot row under the input: attachments, a model picker, a hint. The row shows, and slides in, only when bar is set.",
+        "leadingSlot renders before the input, inside the box: chips, attachments or a reply quote.",
         "Give the composer an aria-label when no visible label names it."
       ],
       "a11y": [
@@ -8670,7 +8673,7 @@
         "rule": "Composer writes and sends one chat message in a rounded box."
       },
       "example": "import { useState } from 'react';\nimport { Composer } from '@drizztdourden08/tessera';\n\nconst ChatInput = () => {\n  const [text, setText] = useState('');\n  return (\n    <Composer\n      value={text}\n      onChange={setText}\n      onSubmit={() => setText('')}\n      placeholder=\"Write a message\"\n      aria-label=\"Message\"\n    />\n  );\n};\n",
-      "propsHash": "0e0822f8e7df0e37",
+      "propsHash": "fc978f19bc30e6d6",
       "props": {
         "own": [
           {
@@ -8718,6 +8721,11 @@
           },
           {
             "name": "bar",
+            "optional": true,
+            "text": "ReactNode"
+          },
+          {
+            "name": "leadingSlot",
             "optional": true,
             "text": "ReactNode"
           },
@@ -13614,7 +13622,10 @@
         "A link or button in header works as it does anywhere: only the card grip starts a drag, so a press on the header never moves a column or a card.",
         "Put a form or a control above the cards, such as an inline add form, with top on the column; it is not a card, so it takes no drag slot, and a folded column hides it.",
         "Pass columnHeight=\"fit\" to size each column to its cards instead of the board height; a column taller than the board still scrolls its cards.",
-        "Pass grip={false} to hide the drag grip: the cards no longer drag by pointer, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.",
+        "Pass grip={false} to hide the drag grip: the cards no longer drag by pointer unless cardDrag is set, and the arrow keys still move a card from a hidden grip button that shows a focus ring on the card.",
+        "Pass cardDrag with grip={false} to drag a card from anywhere on it: a press that moves a few pixels starts the drag, a plain click stays a click and opens the card, and a press on a link, button or input inside the card never drags. The arrow keys still move a card.",
+        "Pass onDragStateChange to learn when a drag starts and ends: it gets { cardId, from } with the column id on a pointer drag start and null on drop or cancel, such as to show a drop zone only while a card is held.",
+        "Give a column dropOnly (with cards left empty) to draw it as a drop zone with no cards: a card dropped on it is reported through onMove like any other, such as a Done target while Done is hidden.",
         "Pass foldable={false} to remove the fold chevron from every column; a column listed in collapsed or defaultCollapsed then stays open.",
         "Pass stack to stack the columns top to bottom when the board is under 420 px wide, through a container query on a wrapper; the default board scrolls sideways at any width.",
         "Fold columns with collapsed and onCollapsedChange, or let defaultCollapsed start them folded; both take column ids.",
@@ -13637,7 +13648,7 @@
         "rule": "KanbanBoard keeps the move, the keys, the counts and the fold the same in every board, so an app only draws its cards."
       },
       "example": "import { useState } from 'react';\nimport { Badge, KanbanBoard, Text, moveCard } from '@drizztdourden08/tessera';\nimport type { KanbanColumn } from '@drizztdourden08/tessera';\n\ninterface Task {\n  id: string;\n  title: string;\n  tag: string;\n  group?: string;\n}\n\nconst START: KanbanColumn<Task>[] = [\n  { id: 'todo', title: 'To do', cards: [\n    { id: 't1', title: 'Fix login', tag: 'bug', group: 'auth' },\n    { id: 't2', title: 'Add reset link', tag: 'feature', group: 'auth' },\n    { id: 't3', title: 'Update docs', tag: 'chore' },\n  ] },\n  { id: 'doing', title: 'Doing', cards: [] },\n  { id: 'done', title: 'Done', cards: [] },\n];\n\nconst Tasks = () => {\n  const [columns, setColumns] = useState(START);\n  return (\n    <KanbanBoard\n      label=\"Sprint\"\n      columns={columns}\n      cardLabel={(task) => task.title}\n      renderGroupHeader={(group) => group}\n      renderCard={(task) => (\n        <>\n          <Text>{task.title}</Text>\n          <Badge variant=\"inline\" value={task.tag} color=\"info\" />\n        </>\n      )}\n      onMove={(move) => setColumns((now) => moveCard(now, move))}\n    />\n  );\n};\n",
-      "propsHash": "76ec6ecfbca6e995",
+      "propsHash": "69673e2df5b2237e",
       "props": {
         "own": [
           {
@@ -13721,6 +13732,17 @@
             "default": "true"
           },
           {
+            "name": "cardDrag",
+            "optional": true,
+            "text": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onDragStateChange",
+            "optional": true,
+            "text": "(drag: KanbanDragState | null) => void"
+          },
+          {
             "name": "foldable",
             "optional": true,
             "text": "boolean"
@@ -13795,6 +13817,7 @@
         "--size-224",
         "--size-288",
         "--size-48",
+        "--size-64",
         "--space-2xs",
         "--space-md",
         "--space-sm",
