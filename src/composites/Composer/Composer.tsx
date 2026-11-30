@@ -10,11 +10,12 @@ import '../../theme/composer-box.css';
 import './Composer.css';
 
 const Composer = (props: ComposerProps) => {
-  const { value, onChange, onSubmit, placeholder, maxRows = COMPOSER_MAX_ROWS, disabled = false, busy = false, sendSlot, bar, className, 'aria-label': ariaLabel } = props;
+  const { value, onChange, onSubmit, placeholder, maxRows = COMPOSER_MAX_ROWS, disabled = false, busy = false, sendSlot, bar, leadingSlot, className, 'aria-label': ariaLabel } = props;
   const onKeyDown = useComposerKeys({ value, disabled, busy, onSubmit });
 
   return (
     <Box className={['composer', 'composer-box', className].filter(Boolean).join(' ')}>
+      {leadingSlot != null && <Flex className="composer__leading" gap="xs" align="center">{leadingSlot}</Flex>}
       <Textarea
         look="bare"
         autoGrow
