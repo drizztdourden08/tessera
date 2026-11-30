@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind style */
 .segmented__indicator {
   position: absolute;
-  top: var(--space-2xs);
-  left: var(--space-2xs);
-  height: calc(100% - var(--space-xs));
+  top: var(--segment-inset);
+  left: 0;
+  height: calc(100% - 2 * var(--segment-inset));
   border-radius: var(--radius-sm);
   background: var(--c-primary-soft);
   border: var(--border-width-thin) solid var(--c-primary);
@@ -28,8 +28,14 @@
   cursor: not-allowed;
 }
 
-.segmented.control-size--sm .segmented__track {
-  padding: var(--space-2xs);
+.segmented .segmented__track {
+  padding: var(--segment-inset);
+}
+
+.segmented .segmented__btn--icon {
+  aspect-ratio: 1;
+  min-inline-size: 0;
+  padding: 0;
 }
 
 .segmented.control-size--sm .segmented__btn {

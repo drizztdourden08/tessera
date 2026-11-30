@@ -26,7 +26,7 @@ const SegmentButton = <T extends string>(props: SegmentButtonProps<T>) => {
         aria-description={reason ?? (mixed ? fields.mixed : undefined)}
         title={option.tooltip === undefined ? option.title : undefined}
         tabIndex={stop ? 0 : -1}
-        className={segmentButtonClass(active, mixed)}
+        className={segmentButtonClass(active, mixed, option.icon !== undefined)}
         onClick={onSelect}
         onKeyDown={onKeyDown}
         disabled={disabled}
