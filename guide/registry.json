@@ -5782,6 +5782,7 @@
         "Set font title to draw the text in the title face at weight 600 without changing its size, such as a 14 px name in a list; weight still overrides the 600.",
         "Set smartTimes to draw a multiplication sign for an x between two digits, as in a size written 1920x1080; only text children change, and a nested element is left as it is.",
         "Set clamp to a line count to cut longer text with an ellipsis; the full text shows in a tooltip only when it is cut.",
+        "Set clamp to 1 to keep one line and end it with an ellipsis; there is no separate truncate prop.",
         "Set dots to end the text with an ellipsis that fills one dot at a time, for a busy label such as Thinking. Write the text without the dots. With reduced motion the three dots stay still.",
         "Set indent to a depth from 0 to 8 to pad the start of a tree row by that many indent steps; a depth above 8 counts as 8. A span has no box of its own, so pair indent with as=\"div\" or put it inside a cell.",
         "Set mono for file names, seeds and addresses, and numeric for times and counts that line up."
@@ -11211,7 +11212,7 @@
         "onClear shows a clear button on a filled slot; clearLabel names it.",
         "onPick is called on a click and on Enter, empty or filled, so a menu can choose instead of a drag.",
         "disabled stops drops, picks and the clear button.",
-        "size is sm, md or lg and sets the square the slot fills."
+        "size is sm, md or lg and sets the square the slot fills; card gives a fixed inline size and an auto block size, so a card placed in it sets the height."
       ],
       "a11y": [
         "The slot is a focusable group named by label; Enter calls onPick.",
@@ -11220,7 +11221,7 @@
       ],
       "buildingBlock": true,
       "example": "import { DropSlot } from '@drizztdourden08/tessera';\nimport { useState } from 'react';\n\nconst Source = () => {\n  const [account, setAccount] = useState<string | undefined>();\n  return (\n    <DropSlot\n      label=\"From\"\n      accept=\"application/x-account\"\n      onDrop={setAccount}\n      onClear={() => setAccount(undefined)}\n      onPick={() => undefined}\n    >\n      {account}\n    </DropSlot>\n  );\n};\n",
-      "propsHash": "348f1a3b4a5f74bb",
+      "propsHash": "159d21da3b07d578",
       "props": {
         "own": [
           {
@@ -11245,7 +11246,8 @@
             "literals": [
               "'sm'",
               "'md'",
-              "'lg'"
+              "'lg'",
+              "'card'"
             ],
             "default": "'md'"
           },
@@ -11301,6 +11303,7 @@
         "--c-primary",
         "--c-primary-soft",
         "--c-surface",
+        "--drop-slot-card-inline-size",
         "--opacity-disabled",
         "--radius-md",
         "--size-128",
@@ -17742,6 +17745,7 @@
         }
       ],
       "rules": [
+        "Pass groupHeader to head a group of fields in the open body; it is one overline line under the title, cut with an ellipsis, and the fields you pass as children follow it. Pass reserveMenu to keep the menu slot when there is no menu.",
         "Pass icon, code, content and menu to fill the header slots; they sit in that order after the chevron, and content sits at the end, next to the menu.",
         "The chevron shows only when there are children, and a click on the header row toggles the card, but never a click in the menu or a control.",
         "Folded, the title sits in the header and the body is not rendered; open, the title moves above the children, so it shows once.",
@@ -17768,7 +17772,7 @@
         "rule": "RecordCard is the shared card of every list item: header slots in a fixed order, a body that folds away."
       },
       "example": "import { Badge, Icon, IconButton, RecordCard, Text } from '@drizztdourden08/tessera';\n\nconst TaskCard = () => (\n  <RecordCard\n    title=\"Fix the login redirect\"\n    code=\"ARG-12\"\n    content={<Badge variant=\"inline\" value=\"Open\" color=\"info\" />}\n    menu={<IconButton variant=\"ghost\" size=\"sm\" label=\"Actions\"><Icon name=\"ellipsis\" /></IconButton>}\n  >\n    <Text>The redirect drops the return path after sign in.</Text>\n  </RecordCard>\n);\n",
-      "propsHash": "fe4d0a1c95978f52",
+      "propsHash": "cf58fe8f7c78f042",
       "props": {
         "own": [
           {
@@ -17800,6 +17804,16 @@
             "name": "menu",
             "optional": true,
             "text": "ReactNode"
+          },
+          {
+            "name": "groupHeader",
+            "optional": true,
+            "text": "ReactNode"
+          },
+          {
+            "name": "reserveMenu",
+            "optional": true,
+            "text": "boolean"
           },
           {
             "name": "children",
@@ -17978,6 +17992,7 @@
         "Pass icon, code, title, content and menu to fill the slots; they sit in that order after the chevron, and content sits at the end, next to the menu.",
         "Pass chevron with expanded and onToggle to show the fold button; leave it out and no button shows. A click anywhere on the row also toggles, except a click on a button, link or field inside it. That row counts as a control, so its click never opens a Kanban card or a clickable Card around it. controls names the folded element and label replaces the default name.",
         "Pass menuOnHover to hide the menu slot until the header is hovered or has focus inside; it keeps its space so the row does not shift, and it always shows on touch screens.",
+        "Pass reserveMenu to keep the menu slot, one 24 px square, when no menu is passed, so the content of headers in a list lines up. The content slot never grows or shrinks.",
         "Pass chevronOnIcon with an icon to drop the separate chevron slot: the icon shows the fold chevron, open or closed, on hover and focus, and a click there folds.",
         "Every slot is --record-header-slot-height tall (24px) and centred, with the header gap between slots and between the children of the content slot. Pass an icon, an avatar and a menu button no taller than that: icon 16px, avatar size xs (16px), menu button size xs (20px).",
         "The header has no padding and no surface, so the parent gives them: a card, a Kanban group bar or a tree row.",
@@ -17997,7 +18012,7 @@
         "rule": "RecordHeader is the shared title line of every item: slots in a fixed order, centred, with no frame of its own."
       },
       "example": "import { useState } from 'react';\nimport { Badge, RecordHeader, TypeMark } from '@drizztdourden08/tessera';\n\nconst TaskLine = () => {\n  const [open, setOpen] = useState(true);\n  return (\n    <RecordHeader\n      icon={<TypeMark icon=\"bug\" label=\"Bug\" color=\"violet\" variant=\"outline\" />}\n      code=\"ARG-12\"\n      title=\"Fix the login redirect\"\n      content={<Badge variant=\"inline\" value=\"Open\" color=\"info\" />}\n      chevron={{ expanded: open, onToggle: () => setOpen(!open), controls: 'task-body' }}\n    />\n  );\n};\n",
-      "propsHash": "5fda03b7858f9848",
+      "propsHash": "201a639313b24754",
       "props": {
         "own": [
           {
@@ -18037,6 +18052,11 @@
           },
           {
             "name": "menuOnHover",
+            "optional": true,
+            "text": "boolean"
+          },
+          {
+            "name": "reserveMenu",
             "optional": true,
             "text": "boolean"
           },

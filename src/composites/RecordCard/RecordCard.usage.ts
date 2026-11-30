@@ -50,7 +50,7 @@ const TaskCard = () => (
   </RecordCard>
 );
 `,
-  propsHash: 'fe4d0a1c95978f52',
+  propsHash: 'cf58fe8f7c78f042',
 } satisfies ComponentUsage;
 
 export { usage };

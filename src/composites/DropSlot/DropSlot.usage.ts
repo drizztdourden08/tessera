@@ -46,7 +46,7 @@ const Source = () => {
   );
 };
 `,
-  propsHash: '348f1a3b4a5f74bb',
+  propsHash: '159d21da3b07d578',
 } satisfies ComponentUsage;
 
 export { usage };

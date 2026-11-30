@@ -48,7 +48,7 @@ const TaskLine = () => {
   );
 };
 `,
-  propsHash: '5fda03b7858f9848',
+  propsHash: '201a639313b24754',
 } satisfies ComponentUsage;
 
 export { usage };

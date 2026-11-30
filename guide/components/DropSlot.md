@@ -34,7 +34,7 @@ No question in [decide.md](../decide.md) leads here. Other components are built 
 - OnClear shows a clear button on a filled slot; clearLabel names it.
 - OnPick is called on a click and on Enter, empty or filled, so a menu can choose instead of a drag.
 - Disabled stops drops, picks and the clear button.
-- Size is sm, md or lg and sets the square the slot fills.
+- Size is sm, md or lg and sets the square the slot fills; card gives a fixed inline size and an auto block size, so a card placed in it sets the height.
 
 ## Accessibility
 
@@ -69,7 +69,7 @@ const Source = () => {
 - `label`: `string`.
 - `children` (optional): `ReactNode`.
 - `filled` (optional): `boolean`.
-- `size` (optional): `DropSlotSize`, one of `'sm'`, `'md'`, `'lg'`. Default `'md'`.
+- `size` (optional): `DropSlotSize`, one of `'sm'`, `'md'`, `'lg'`, `'card'`. Default `'md'`.
 - `accept` (optional): `string`.
 - `clearLabel` (optional): `string`. Default `DEFAULT_CLEAR_LABEL`.
 - `disabled` (optional): `boolean`.
@@ -80,4 +80,4 @@ const Source = () => {
 
 ## Tokens
 
-It draws on `--border-width-thin`, `--c-border`, `--c-border-strong`, `--c-focus`, `--c-hover`, `--c-primary`, `--c-primary-soft`, `--c-surface`, `--opacity-disabled`, `--radius-md`, `--size-128`, `--size-64`, `--size-96`, `--space-sm`, `--space-xs`, `--transition-fast`.
+It draws on `--border-width-thin`, `--c-border`, `--c-border-strong`, `--c-focus`, `--c-hover`, `--c-primary`, `--c-primary-soft`, `--c-surface`, `--drop-slot-card-inline-size`, `--opacity-disabled`, `--radius-md`, `--size-128`, `--size-64`, `--size-96`, `--space-sm`, `--space-xs`, `--transition-fast`.
