@@ -1,6 +1,6 @@
 # MediaViewer
 
-Opens a picture or a video large over the page in a dialog, with zoom by steps, a Fit and actual size switch, dragging to look around, and arrows through a set.
+Opens a picture or a video large over the page in a dialog, with zoom by wheel or by steps, a Fit and actual size switch, dragging to look around, and arrows through a set.
 
 Import it from `@drizztdourden08/tessera`. It is also exported from `@drizztdourden08/tessera/composites`.
 
@@ -32,6 +32,8 @@ MediaViewer opens a picture or a video large in a dialog, with zoom, dragging an
 - Pass items as id, kind image or video, src and name; the name is the title of the dialog.
 - Pass index and onIndexChange, or defaultIndex, to open on the item the user pressed.
 - Draw the small picture with Expand as a recipe: an Image in a Pressable and a Button that set open.
+- The mouse wheel over a picture zooms around the cursor, in smooth steps between Fit and 1600%; Ctrl with the wheel and a trackpad pinch zoom too. The zoom buttons show the exact percent.
+- Dragging moves the picture whenever it is larger than the dialog, at any zoom; a double click swaps Fit and actual size.
 - Pass startAt in seconds when a small video preview was playing, so the large one starts where it stopped.
 - Leave pixelated on auto: pictures of 256 pixels or less on their longest side stay sharp; pass true or false to force it.
 - The small picture takes the same pixelated on Image, so a sprite looks the same before and after it opens.
