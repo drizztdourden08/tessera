@@ -5,11 +5,14 @@ import { Image } from '../../../primitives/Image';
 import { Video } from '../../Video';
 import { shownSize } from '../behavior/shown-size';
 import { usePan } from '../behavior/usePan';
+import { useWheelZoom } from '../behavior/useWheelZoom';
 import type { MediaViewerStageProps } from '../MediaViewer.type';
 
 const MediaViewerStage = (props: MediaViewerStageProps) => {
   const { item, zoom, startAt, pixelated, natural, onNatural, stageRef } = props;
-  const pan = usePan(item.kind === 'image' && zoom.zoom !== 'fit');
+  const isImage = item.kind === 'image';
+  const pan = usePan(isImage);
+  useWheelZoom(stageRef, zoom, isImage);
 
   const measure = (event: SyntheticEvent<HTMLImageElement>) => {
     onNatural({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight });

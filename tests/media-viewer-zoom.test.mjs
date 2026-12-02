@@ -1,6 +1,9 @@
 /* @layer tooling-scripts @kind test */
 import { describe, expect, it, vi } from 'vitest';
+import { anchorOf } from '../src/composites/MediaViewer/behavior/anchor-of';
+import { scrollFor } from '../src/composites/MediaViewer/behavior/scroll-for';
 import { useZoom } from '../src/composites/MediaViewer/behavior/useZoom';
+import { wheelFactor } from '../src/composites/MediaViewer/behavior/wheel-factor';
 import { mountHook } from './hook-harness.mjs';
 
 vi.mock('react', async (importOriginal) => ({ ...(await importOriginal()), ...(await import('./hook-harness.mjs')).hooks }));
@@ -52,6 +55,33 @@ describe('K1 zoom in a viewer', { tags: ['critical'] }, () => {
     expect(zoom.current.zoom).toBe(2);
     expect(ref.current.scrollLeft).toBe(800);
     expect(ref.current.scrollTop).toBe(400);
+  });
+
+  it('turns a wheel notch into a smooth factor, bigger for a pinch', () => {
+    expect(wheelFactor(0, 0, false)).toBe(1);
+    expect(wheelFactor(-100, 0, false)).toBeGreaterThan(1);
+    expect(wheelFactor(100, 0, false)).toBeLessThan(1);
+    expect(wheelFactor(-10, 0, true)).toBeGreaterThan(wheelFactor(-10, 0, false));
+    expect(wheelFactor(-1, 1, false)).toBeCloseTo(wheelFactor(-16, 0, false));
+  });
+
+  it('keeps the point under the cursor in place', () => {
+    const before = { scrollLeft: 300, scrollTop: 100, scrollWidth: 1600, scrollHeight: 800 };
+    const anchor = anchorOf(before, 250, 120);
+    const { left, top } = scrollFor(anchor, { width: 3200, height: 1600 });
+    expect(left + 250).toBe((300 + 250) * 2);
+    expect(top + 120).toBe((100 + 120) * 2);
+  });
+
+  it('zooms by a free factor, clamps at the ends and snaps to Fit', () => {
+    const zoom = mountHook(() => useZoom(stage(), 0.5, 'a'));
+    expect(zoom.current.zoomBy(0.5, 10, 10)).toBe(false);
+    zoom.act((z) => z.zoomBy(1.5, 10, 10));
+    expect(zoom.current).toMatchObject({ zoom: 0.75, scale: 0.75, canIn: true, canOut: true });
+    zoom.act((z) => z.zoomIn());
+    expect(zoom.current.zoom).toBe(1);
+    zoom.act((z) => z.zoomBy(100, 10, 10));
+    expect(zoom.current.zoom).toBe(16);
   });
 
   it('goes back to Fit for the next item', () => {

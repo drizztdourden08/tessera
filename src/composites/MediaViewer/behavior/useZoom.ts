@@ -1,8 +1,12 @@
 /* @layer renderer-components @kind hook */
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import { NEAR_FIT, ZOOM_STEPS } from '../MediaViewer.constants';
 import type { MediaViewerZoom, StageCentre, ZoomState } from '../MediaViewer.type';
+import { anchorOf } from './anchor-of';
 import { centreOf } from './centre-of';
+import { scrollFor } from './scroll-for';
+import { stepLevel } from './step-level';
 import { zoomLevels } from './zoom-levels';
 
 const useZoom = (stageRef: RefObject<HTMLElement | null>, fitScale: number | null, resetKey: string): ZoomState => {
@@ -14,14 +18,17 @@ const useZoom = (stageRef: RefObject<HTMLElement | null>, fitScale: number | nul
     setZoom('fit');
   }
   const levels = zoomLevels(fitScale);
-  const at = Math.max(0, levels.indexOf(zoom));
+  const scale = zoom === 'fit' ? fitScale : zoom;
+  const lower = stepLevel(levels, fitScale, scale, false);
+  const higher = stepLevel(levels, fitScale, scale, true);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
     const keep = centre.current;
     if (!stage || !keep) return;
-    stage.scrollLeft = keep.x * stage.scrollWidth - stage.clientWidth / 2;
-    stage.scrollTop = keep.y * stage.scrollHeight - stage.clientHeight / 2;
+    const { left, top } = scrollFor(keep, { width: stage.scrollWidth, height: stage.scrollHeight });
+    stage.scrollLeft = left;
+    stage.scrollTop = top;
     centre.current = null;
   }, [zoom, stageRef]);
 
@@ -31,15 +38,27 @@ const useZoom = (stageRef: RefObject<HTMLElement | null>, fitScale: number | nul
     setZoom(next);
   };
 
+  const zoomBy = (factor: number, dx: number, dy: number): boolean => {
+    if (scale === null || fitScale === null) return false;
+    const smallest = Math.min(fitScale, ZOOM_STEPS[0]);
+    const largest = Math.max(fitScale, ZOOM_STEPS.at(-1) ?? 1);
+    const target = Math.min(Math.max(scale * factor, smallest), largest);
+    if (Math.abs(target - scale) < NEAR_FIT / 1000) return false;
+    centre.current = anchorOf(stageRef.current, dx, dy);
+    setZoom(Math.abs(target - fitScale) < NEAR_FIT ? 'fit' : target);
+    return true;
+  };
+
   return {
     zoom,
-    scale: zoom === 'fit' ? fitScale : zoom,
-    zoomIn: () => change(levels[at + 1]),
-    zoomOut: () => change(levels[at - 1]),
+    scale,
+    zoomIn: () => change(higher),
+    zoomOut: () => change(lower),
+    zoomBy,
     toggle: () => change(zoom === 'fit' ? 1 : 'fit'),
     fit: () => change('fit'),
-    canIn: at < levels.length - 1,
-    canOut: at > 0,
+    canIn: higher !== undefined,
+    canOut: lower !== undefined,
   };
 };
 

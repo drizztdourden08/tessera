@@ -34,6 +34,8 @@ interface NaturalSize {
 interface StageCentre {
   x: number;
   y: number;
+  dx: number;
+  dy: number;
 }
 
 interface ZoomState {
@@ -41,6 +43,7 @@ interface ZoomState {
   scale: number | null;
   zoomIn: () => void;
   zoomOut: () => void;
+  zoomBy: (factor: number, dx: number, dy: number) => boolean;
   toggle: () => void;
   fit: () => void;
   canIn: boolean;
