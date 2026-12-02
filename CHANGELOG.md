@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.142.0
+
+### Minor Changes
+
+- 04afac6: MediaViewer zooms an image with the mouse wheel, Ctrl with the wheel and a trackpad pinch, around the cursor, and dragging pans at any zoom once the image is larger than the dialog.
+
 ## 0.141.1
 
 ### Patch Changes
