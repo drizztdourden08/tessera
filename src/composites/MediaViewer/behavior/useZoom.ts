@@ -40,7 +40,7 @@ const useZoom = (stageRef: RefObject<HTMLElement | null>, fitScale: number | nul
 
   const zoomBy = (factor: number, dx: number, dy: number): boolean => {
     if (scale === null || fitScale === null) return false;
-    const smallest = Math.min(fitScale, ZOOM_STEPS[0]);
+    const smallest = Math.min(fitScale, ZOOM_STEPS[0] ?? 1);
     const largest = Math.max(fitScale, ZOOM_STEPS.at(-1) ?? 1);
     const target = Math.min(Math.max(scale * factor, smallest), largest);
     if (Math.abs(target - scale) < NEAR_FIT / 1000) return false;

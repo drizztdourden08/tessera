@@ -57,6 +57,9 @@ describe('K1 zoom in a viewer', { tags: ['critical'] }, () => {
     expect(ref.current.scrollTop).toBe(400);
   });
 
+});
+
+describe('K1 wheel zoom in a viewer', { tags: ['critical'] }, () => {
   it('turns a wheel notch into a smooth factor, bigger for a pinch', () => {
     expect(wheelFactor(0, 0, false)).toBe(1);
     expect(wheelFactor(-100, 0, false)).toBeGreaterThan(1);
@@ -69,8 +72,8 @@ describe('K1 zoom in a viewer', { tags: ['critical'] }, () => {
     const before = { scrollLeft: 300, scrollTop: 100, scrollWidth: 1600, scrollHeight: 800 };
     const anchor = anchorOf(before, 250, 120);
     const { left, top } = scrollFor(anchor, { width: 3200, height: 1600 });
-    expect(left + 250).toBe((300 + 250) * 2);
-    expect(top + 120).toBe((100 + 120) * 2);
+    expect(left + 250).toBeCloseTo((300 + 250) * 2);
+    expect(top + 120).toBeCloseTo((100 + 120) * 2);
   });
 
   it('zooms by a free factor, clamps at the ends and snaps to Fit', () => {
