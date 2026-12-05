@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.142.1
+
+### Patch Changes
+
+- fb82e96: Tessera is now under the MIT License. The package carries a LICENSE file and its license field reads MIT.
+
 ## 0.142.0
 
 ### Minor Changes
