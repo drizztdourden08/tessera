@@ -39,12 +39,9 @@ importers:
       '@changesets/cli':
         specifier: ^2.31.1
         version: 2.31.1(@types/node@24.19.0)
-      '@drizztdourden08/brock-thread':
-        specifier: ^0.87.1
-        version: 0.87.1(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
       '@drizztdourden08/standards':
-        specifier: ^0.15.0
-        version: 0.15.0(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
+        specifier: ^0.18.0
+        version: 0.18.2(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -281,13 +278,8 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@drizztdourden08/brock-thread@0.87.1':
-    resolution: {integrity: sha512-knS2ZJIkrJFaXQ5Y8UiVxZR7P7a5s5E+rlTEik5FGGbiSG7kEbW83TQo2k6YCMP3768dv2soQ6Y+nSJnEU5TEQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-thread/0.87.1/641b0f5e0be774042fb33ed55d9c9fc6c0031338}
-    engines: {node: '>=24'}
-    hasBin: true
-
-  '@drizztdourden08/standards@0.15.0':
-    resolution: {integrity: sha512-D+ZIULe5ETekfEw3NaYEpNIZaJfFE922n7ydwz6Q68keh9GIvUk0PJfSyrqEGeVjMbZPU8zIdxHucTTRwezZuA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.15.0/48e0721680677b127083ba0cd65059ac4a07be00}
+  '@drizztdourden08/standards@0.18.2':
+    resolution: {integrity: sha512-S3wGzT/ZxS4xILdzxqp9KhrDJEVuG4x5nE2DRqqDdUP5oPnUiqZtVM+/hGR51we3fHWe0HtomVcsDezvpSgDeg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.18.2/5dc763665bbabb0074dd1dcf561ba3cd9c853d4a}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -2916,17 +2908,7 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.1.6
 
-  '@drizztdourden08/brock-thread@0.87.1(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))':
-    dependencies:
-      '@drizztdourden08/standards': 0.15.0(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
-    transitivePeerDependencies:
-      - eslint
-      - stylelint
-      - supports-color
-      - typescript
-      - vitest
-
-  '@drizztdourden08/standards@0.15.0(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@drizztdourden08/standards@0.18.2(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
       eslint: 10.11.0(jiti@2.7.0)
@@ -2939,6 +2921,7 @@ snapshots:
       typescript: 6.0.3
       typescript-eslint: 8.71.0(eslint@10.11.0(jiti@2.7.0))(typescript@6.0.3)
       vitest: 4.1.11(@types/node@24.19.0)(vite@8.3.1(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1))
+      yaml: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
