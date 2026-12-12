@@ -1,11 +1,8 @@
 /* @layer renderer-components @kind component */
-import type { KeyboardEventHandler } from 'react';
 import { Textarea } from '../../../primitives/Textarea';
 import { useTesseraStrings } from '../../../primitives/TesseraProvider/behavior/useTesseraStrings';
 import { COMMAND_MAX_ROWS } from '../CommandInput.constants';
-import type { CommandInputRowProps } from '../CommandInput.type';
-
-type CommandTextAreaProps = Pick<CommandInputRowProps, 'command' | 'size' | 'field'> & { onKeyDown: KeyboardEventHandler<HTMLTextAreaElement> };
+import type { CommandTextAreaProps } from './CommandTextArea.type';
 
 const CommandTextArea = ({ command, size, field, onKeyDown }: CommandTextAreaProps) => {
   const { common } = useTesseraStrings();
