@@ -127,11 +127,10 @@ const Overview = overviewStory({
   description: 'A command line: Enter sends, Tab completes a known command, Up and Down walk the past commands, Escape clears.',
   points: [
     '[[Enter]] calls `onSubmit` with the trimmed text and empties the line; return false to keep it.',
-    'The line is a free text [Combobox]: `commands` lists the closest ones under it as you type.',
+    '`commands` lists close ones as you type; `multiline` swaps in a text area where [[Shift]]+[[Enter]] adds a line.',
     '[[Tab]] completes a suggestion; [[Up]] and [[Down]] pick one while the list is open, else walk the history.',
     '[[Esc]] closes the list, then clears the line; on an empty line it passes on, so a dialog can close.',
     '`history` comes from the app or is kept under `storageKey`; `actions` and the key hints sit under the line.',
-    '`multiline` makes the line a growing text area: [[Shift]]+[[Enter]] adds a line, paste keeps the lines, and suggestions are off.',
     '`commandSpecs` adds a picker: a chosen command swaps in its fields, or a [DynamicInput] for a `pattern`.',
   ],
   instead: 'A [TextInput] for text that is not a command, or a [SearchInput] to filter a list.',
