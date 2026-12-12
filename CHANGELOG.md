@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.143.0
+
+### Minor Changes
+
+- d4d5235: GroupTree takes rowSize, passed to Tree: tall or roomy for rows with two lines.
+
 ## 0.142.1
 
 ### Patch Changes
