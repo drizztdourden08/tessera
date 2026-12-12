@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.144.0
+
+### Minor Changes
+
+- b94b7b1: CommandInput takes multiline: the line grows with its text, Shift+Enter adds a line and paste keeps the lines.
+
 ## 0.143.0
 
 ### Minor Changes
