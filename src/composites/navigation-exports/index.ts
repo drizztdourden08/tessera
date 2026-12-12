@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind barrel */
-export { GroupTree, type GroupTreeProps, type TreeNode } from '../GroupTree';
+export { GroupTree, type GroupMetaPlacement, type GroupTreeProps, type TreeNode } from '../GroupTree';
 export { MillerColumns } from '../MillerColumns';
 export type { MillerColumnsProps, MillerColumnsSelection } from '../MillerColumns';
 export { Tree } from '../Tree';

@@ -192,7 +192,7 @@ interface CommandInputLineProps extends CommandInputRowProps {
 }
 
 export type {
-  CommandControl, CommandEntry, CommandFieldsSpec, CommandInputLineProps, CommandInputProps, CommandInputRowProps, CommandLineState, CommandKeyAction, CommandKeyEvent, CommandKeyHandler, CommandKeyTarget, CommandOption, CommandParam, CommandParamKind, CommandParamOptions,
+  CommandControl, CommandEntry, CommandFieldsSpec, CommandInputLineProps, CommandInputProps, CommandInputRowProps, CommandLineState, CommandKeyAction, CommandKeyEvent, CommandKeyTarget, CommandOption, CommandParam, CommandParamKind, CommandParamOptions,
   CommandPatternSpec, CommandSpec, CommandSpecControl, CommandSpecFieldsProps, CommandSpecKeyAction, CommandSpecParamProps, CommandSpecPickerProps, CommandSpecRowProps, CommandSpecState,
   CommandState, CommandSubmit, CommandValue, CommandValues, HistoryStep, HistoryWalk, SuggestKeyAction,
 };
