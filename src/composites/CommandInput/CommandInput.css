@@ -38,6 +38,12 @@
   min-inline-size: 0;
 }
 
+.textarea.command-input__field {
+  flex: 1;
+  min-inline-size: 0;
+  font-family: var(--font-mono);
+}
+
 .command-input__field .combobox__input {
   font-family: var(--font-mono);
 }

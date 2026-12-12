@@ -1,12 +1,12 @@
 /* @layer renderer-components @kind logic */
 import type { KeyboardEvent } from 'react';
 import type { ComboboxKeyState } from '../../../primitives/Combobox/Combobox.type';
-import type { CommandEntry } from '../CommandInput.type';
+import type { CommandEntry, CommandKeyTarget } from '../CommandInput.type';
 import { keyPress } from './key-press';
 import { suggestKey } from './suggest-key';
 
 const listKey = (
-  event: KeyboardEvent<HTMLInputElement>,
+  event: KeyboardEvent<CommandKeyTarget>,
   list: ComboboxKeyState<CommandEntry>,
   top: CommandEntry | undefined,
   complete: (command: string) => void,

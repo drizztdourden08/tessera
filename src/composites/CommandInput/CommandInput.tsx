@@ -11,15 +11,15 @@ import './CommandInput.css';
 const CommandInput = (props: CommandInputProps) => {
   const {
     onSubmit, history, commands, commandSpecs, maxSuggestions, storageKey, historyLimit, value, defaultValue, onValueChange,
-    sendLabel, actions, keyHints = true, size, className, 'aria-describedby': describedBy, ...field
+    sendLabel, actions, keyHints = true, multiline, size, className, 'aria-describedby': describedBy, ...field
   } = props;
   const keysId = useId();
   const controlSize = useControlSize(size);
-  const { command, specs } = useCommandLine({ onSubmit, history, commands, commandSpecs, maxSuggestions, storageKey, historyLimit, value, defaultValue, onValueChange });
+  const { command, specs } = useCommandLine({ onSubmit, history, commands, commandSpecs, maxSuggestions, storageKey, historyLimit, value, defaultValue, onValueChange, multiline });
   const described = [describedBy, keyHints ? keysId : undefined].filter(Boolean).join(' ');
   return (
     <Box className={className ? `command-input ${className}` : 'command-input'}>
-      <CommandInputLine command={command} specs={specs} commandSpecs={commandSpecs} size={controlSize} sendLabel={sendLabel} field={{ ...field, describedBy: described || undefined }} />
+      <CommandInputLine command={command} specs={specs} commandSpecs={commandSpecs} size={controlSize} sendLabel={sendLabel} field={{ ...field, multiline, describedBy: described || undefined }} />
       {(actions !== undefined || keyHints) && (
         <Box className="command-input__footer">
           {actions !== undefined && <Box className="command-input__actions">{actions}</Box>}

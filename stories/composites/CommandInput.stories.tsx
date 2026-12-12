@@ -91,6 +91,15 @@ const Suggestions = {
   ),
 } satisfies StoryLiteStoryDefinition<CommandInputArgs>;
 
+const Multiline = {
+  name: 'Several lines',
+  render: () => (
+    <Box className="command-input-story">
+      <CommandInput multiline placeholder="Shift+Enter adds a line" history={CONSOLE_HISTORY} onSubmit={() => undefined} />
+    </Box>
+  ),
+} satisfies StoryLiteStoryDefinition<CommandInputArgs>;
+
 const Console = {
   name: 'In a console',
   render: () => <ConsoleDemo />,
@@ -122,11 +131,12 @@ const Overview = overviewStory({
     '[[Tab]] completes a suggestion; [[Up]] and [[Down]] pick one while the list is open, else walk the history.',
     '[[Esc]] closes the list, then clears the line; on an empty line it passes on, so a dialog can close.',
     '`history` comes from the app or is kept under `storageKey`; `actions` and the key hints sit under the line.',
+    '`multiline` makes the line a growing text area: [[Shift]]+[[Enter]] adds a line, paste keeps the lines, and suggestions are off.',
     '`commandSpecs` adds a picker: a chosen command swaps in its fields, or a [DynamicInput] for a `pattern`.',
   ],
   instead: 'A [TextInput] for text that is not a command, or a [SearchInput] to filter a list.',
   playground: Playground,
-  variants: [Suggestions, Specs, Shapes, Console, Off],
+  variants: [Suggestions, Multiline, Specs, Shapes, Console, Off],
   states: {
     render: (props: StateProps) => <CommandInput placeholder="/players" onSubmit={() => undefined} {...props} />,
     list: [STATE.idle, { ...STATE.hover, target: 'input' }, { ...STATE.focus, target: 'input' }, STATE.disabled],
@@ -135,4 +145,4 @@ const Overview = overviewStory({
 });
 
 export default meta;
-export { Console, Off, Overview, Playground, Shapes, Specs, Suggestions };
+export { Console, Multiline, Off, Overview, Playground, Shapes, Specs, Suggestions };

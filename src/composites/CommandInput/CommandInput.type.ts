@@ -1,9 +1,11 @@
 /* @layer renderer-components @kind types */
-import type { KeyboardEventHandler, ReactNode } from 'react';
-import type { ComboboxKeyHandler } from '../../primitives/Combobox/Combobox.type';
+import type { KeyboardEvent, KeyboardEventHandler, ReactNode } from 'react';
+import type { ComboboxKeyState } from '../../primitives/Combobox/Combobox.type';
 import type { ControlSize } from '../../primitives/field-control/field-control.type';
 import type { MenuItemIcon } from '../DropdownMenu';
 import type { PatternSetup } from '../DynamicInput';
+
+type CommandKeyTarget = HTMLInputElement | HTMLTextAreaElement;
 
 type CommandSubmit = (command: string) => boolean | void;
 
@@ -71,6 +73,7 @@ interface CommandInputProps {
   sendLabel?: string;
   actions?: ReactNode;
   keyHints?: boolean;
+  multiline?: boolean;
   placeholder?: string;
   disabled?: boolean;
   invalid?: boolean;
@@ -78,7 +81,7 @@ interface CommandInputProps {
   id?: string;
   className?: string;
   'aria-describedby'?: string;
-  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
+  onKeyDown?: KeyboardEventHandler<CommandKeyTarget>;
 }
 
 interface HistoryWalk {
@@ -90,6 +93,8 @@ interface HistoryStep {
   walk: HistoryWalk;
   value: string;
 }
+
+type CommandKeyHandler = (event: KeyboardEvent<CommandKeyTarget>, list: ComboboxKeyState<CommandEntry>) => void;
 
 type CommandKeyAction = 'send' | 'older' | 'newer' | 'clear' | null;
 
@@ -105,7 +110,7 @@ interface CommandKeyEvent {
 }
 
 type CommandState = Pick<
-  CommandInputProps, 'onSubmit' | 'history' | 'commands' | 'maxSuggestions' | 'storageKey' | 'historyLimit' | 'value' | 'defaultValue' | 'onValueChange'
+  CommandInputProps, 'onSubmit' | 'history' | 'commands' | 'maxSuggestions' | 'storageKey' | 'historyLimit' | 'value' | 'defaultValue' | 'onValueChange' | 'multiline'
 >;
 
 interface CommandControl {
@@ -116,7 +121,7 @@ interface CommandControl {
   change: (value: string) => void;
   complete: (command: string | null) => void;
   send: () => void;
-  onKeyDown: ComboboxKeyHandler<CommandEntry>;
+  onKeyDown: CommandKeyHandler;
 }
 
 interface CommandSpecControl {
@@ -178,7 +183,7 @@ interface CommandInputRowProps {
   size: ControlSize;
   sendLabel?: string;
   picker?: ReactNode;
-  field: Pick<CommandInputProps, 'label' | 'placeholder' | 'disabled' | 'invalid' | 'id' | 'onKeyDown'> & { describedBy?: string };
+  field: Pick<CommandInputProps, 'label' | 'placeholder' | 'disabled' | 'invalid' | 'id' | 'onKeyDown' | 'multiline'> & { describedBy?: string };
 }
 
 interface CommandInputLineProps extends CommandInputRowProps {
@@ -187,7 +192,7 @@ interface CommandInputLineProps extends CommandInputRowProps {
 }
 
 export type {
-  CommandControl, CommandEntry, CommandFieldsSpec, CommandInputLineProps, CommandInputProps, CommandInputRowProps, CommandLineState, CommandKeyAction, CommandKeyEvent, CommandOption, CommandParam, CommandParamKind, CommandParamOptions,
+  CommandControl, CommandEntry, CommandFieldsSpec, CommandInputLineProps, CommandInputProps, CommandInputRowProps, CommandLineState, CommandKeyAction, CommandKeyEvent, CommandKeyHandler, CommandKeyTarget, CommandOption, CommandParam, CommandParamKind, CommandParamOptions,
   CommandPatternSpec, CommandSpec, CommandSpecControl, CommandSpecFieldsProps, CommandSpecKeyAction, CommandSpecParamProps, CommandSpecPickerProps, CommandSpecRowProps, CommandSpecState,
   CommandState, CommandSubmit, CommandValue, CommandValues, HistoryStep, HistoryWalk, SuggestKeyAction,
 };
