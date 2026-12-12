@@ -18,7 +18,7 @@ const childrenOf = <T,>(entry: GroupEntry<T>): readonly GroupEntry<T>[] | undefi
 const GroupTree = <T,>(props: GroupTreeProps<T>) => {
   const {
     root, getItemKey, renderItem, itemIcon, selectedKey = null, onSelect, onActivate,
-    expandToDepth = 0, expandedKeys, onExpandedChange, showCounts = true, label, emptyLabel, className,
+    expandToDepth = 0, expandedKeys, onExpandedChange, showCounts = true, rowSize, label, emptyLabel, className,
   } = props;
   const entries = useMemo(() => groupEntriesOf(root, getItemKey), [root, getItemKey]);
   const initial = useMemo(() => keysToDepth(root, expandToDepth), [root, expandToDepth]);
@@ -55,6 +55,7 @@ const GroupTree = <T,>(props: GroupTreeProps<T>) => {
       getLabel={labelOf}
       label={label ?? root.label}
       emptyLabel={emptyLabel}
+      rowSize={rowSize}
       renderLead={renderLead}
       renderLabel={renderLabel}
       renderTrail={renderTrail}

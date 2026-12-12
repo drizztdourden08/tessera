@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
+import type { TreeRowSize } from '../Tree';
 
 interface TreeNode<T> {
   key: string;
@@ -23,6 +24,7 @@ interface GroupTreeProps<T> {
   expandedKeys?: readonly string[];
   onExpandedChange?: (keys: readonly string[]) => void;
   showCounts?: boolean;
+  rowSize?: TreeRowSize;
   label?: string;
   emptyLabel?: string;
   className?: string;
