@@ -112,12 +112,14 @@ const Flat = {
   render: () => <TreeDemo expandToDepth={0} showCounts icons emptyLabel="" root={FLAT_TREE} />,
 } satisfies StoryLiteStoryDefinition<TreeArgs>;
 
+const LONG_LABELS = [
+  { label: 'Bottom of the Western Reach league ladder', meta: 'eu-west-2, 2 sessions, last played yesterday' },
+  { label: 'Top of the Northern Marches casual ladder', meta: 'us-east-1, 1 session, last played today' },
+];
+
 const LONG_TREE: TreeNode<SamplePlayer> = {
   ...ICON_TREE,
-  children: [
-    { ...ICON_TREE.children[0], label: 'Bottom of the Western Reach league ladder', meta: 'eu-west-2, 2 sessions, last played yesterday' },
-    { ...ICON_TREE.children[1], label: 'Top of the Northern Marches casual ladder', meta: 'us-east-1, 1 session, last played today' },
-  ],
+  children: ICON_TREE.children.slice(0, LONG_LABELS.length).map((child, index) => ({ ...child, ...LONG_LABELS[index] })),
 };
 
 const LongLabels = {
