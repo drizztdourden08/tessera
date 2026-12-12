@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.145.0
+
+### Minor Changes
+
+- 0c98197: GroupTree takes metaPlacement, and 'below' puts a group's meta on a second line so long labels keep the full width.
+
 ## 0.144.0
 
 ### Minor Changes
