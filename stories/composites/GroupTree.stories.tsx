@@ -112,6 +112,31 @@ const Flat = {
   render: () => <TreeDemo expandToDepth={0} showCounts icons emptyLabel="" root={FLAT_TREE} />,
 } satisfies StoryLiteStoryDefinition<TreeArgs>;
 
+const LONG_TREE: TreeNode<SamplePlayer> = {
+  ...ICON_TREE,
+  children: [
+    { ...ICON_TREE.children[0], label: 'Bottom of the Western Reach league ladder', meta: 'eu-west-2, 2 sessions, last played yesterday' },
+    { ...ICON_TREE.children[1], label: 'Top of the Northern Marches casual ladder', meta: 'us-east-1, 1 session, last played today' },
+  ],
+};
+
+const LongLabels = {
+  name: 'Meta below long labels',
+  render: () => (
+    <Box className="group-tree-story group-tree-story--narrow">
+      <GroupTree
+        root={LONG_TREE}
+        getItemKey={playerKey}
+        renderItem={renderPlayer}
+        itemIcon={playerIcon}
+        metaPlacement="below"
+        rowSize="tall"
+        label="Players by server"
+      />
+    </Box>
+  ),
+} satisfies StoryLiteStoryDefinition<TreeArgs>;
+
 const Controlled = {
   name: 'Controlled expansion',
   render: () => <ControlledDemo />,
@@ -156,10 +181,11 @@ const Overview = overviewStory({
     'Each group shows an icon and a count, and a guide line runs down each level.',
     'Arrows move, [[Right]] opens, [[Left]] closes or goes up, [[Home]] and [[End]] jump, [[Enter]] selects.',
     '`expandToDepth` opens the top levels on mount.',
+    '`metaPlacement="below"` with a taller `rowSize` puts the meta under a long label.',
     '`expandedKeys` with `onExpandedChange` lets the caller own which groups are open.',
   ],
   playground: Playground,
-  variants: [FullyExpanded, Flat, Controlled],
+  variants: [FullyExpanded, Flat, LongLabels, Controlled],
   states: {
     render: renderState,
     list: [
@@ -175,4 +201,4 @@ const Overview = overviewStory({
 });
 
 export default meta;
-export { Controlled, Flat, FullyExpanded, Overview, Playground };
+export { Controlled, Flat, FullyExpanded, LongLabels, Overview, Playground };

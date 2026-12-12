@@ -18,3 +18,23 @@
   flex: none;
   font-weight: var(--weight-normal);
 }
+
+.group-tree__stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.group-tree__title,
+.group-tree__subline {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.group-tree__subline {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-normal);
+}

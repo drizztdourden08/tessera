@@ -10,3 +10,7 @@
   font-weight: var(--weight-normal);
   text-overflow: ellipsis;
 }
+
+.group-tree-story--narrow {
+  max-inline-size: 16rem;
+}

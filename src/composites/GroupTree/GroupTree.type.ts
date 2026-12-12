@@ -12,6 +12,8 @@ interface TreeNode<T> {
   items: readonly T[];
 }
 
+type GroupMetaPlacement = 'trail' | 'below';
+
 interface GroupTreeProps<T> {
   root: TreeNode<T>;
   getItemKey: (item: T) => string;
@@ -24,6 +26,7 @@ interface GroupTreeProps<T> {
   expandedKeys?: readonly string[];
   onExpandedChange?: (keys: readonly string[]) => void;
   showCounts?: boolean;
+  metaPlacement?: GroupMetaPlacement;
   rowSize?: TreeRowSize;
   label?: string;
   emptyLabel?: string;
@@ -62,4 +65,4 @@ interface GroupCollector<T> {
   bySelection: Map<string, string[]>;
 }
 
-export type { GroupCollector, GroupEntries, GroupEntry, GroupTreeProps, TreeNode };
+export type { GroupCollector, GroupMetaPlacement, GroupEntries, GroupEntry, GroupTreeProps, TreeNode };

@@ -4,6 +4,7 @@ import { Badge } from '../../primitives/Badge';
 import { Icon } from '../../primitives/Icon';
 import { Span } from '../../primitives/text-elements';
 import { Tree } from '../Tree';
+import { GroupLabel } from './sub-components/GroupLabel';
 import { groupEntriesOf } from './behavior/group-entries-of';
 import { keysToDepth } from './behavior/keys-to-depth';
 import { selectionKey } from './behavior/selection-key';
@@ -18,7 +19,7 @@ const childrenOf = <T,>(entry: GroupEntry<T>): readonly GroupEntry<T>[] | undefi
 const GroupTree = <T,>(props: GroupTreeProps<T>) => {
   const {
     root, getItemKey, renderItem, itemIcon, selectedKey = null, onSelect, onActivate,
-    expandToDepth = 0, expandedKeys, onExpandedChange, showCounts = true, rowSize, label, emptyLabel, className,
+    expandToDepth = 0, expandedKeys, onExpandedChange, showCounts = true, metaPlacement = 'trail', rowSize, label, emptyLabel, className,
   } = props;
   const entries = useMemo(() => groupEntriesOf(root, getItemKey), [root, getItemKey]);
   const initial = useMemo(() => keysToDepth(root, expandToDepth), [root, expandToDepth]);
@@ -35,17 +36,20 @@ const GroupTree = <T,>(props: GroupTreeProps<T>) => {
     return entry.node.icon ?? <Icon name={state.expanded ? 'folder-open' : 'folder'} />;
   }, [itemIcon]);
 
-  const renderLabel = useCallback((entry: GroupEntry<T>) => (entry.kind === 'item' ? renderItem(entry.item) : entry.label), [renderItem]);
+  const renderLabel = useCallback((entry: GroupEntry<T>) => {
+    if (entry.kind === 'item') return renderItem(entry.item);
+    return metaPlacement === 'below' ? <GroupLabel label={entry.label} meta={entry.node.meta} /> : entry.label;
+  }, [renderItem, metaPlacement]);
 
   const renderTrail = useCallback((entry: GroupEntry<T>) => {
     if (entry.kind === 'item') return undefined;
     return (
       <>
-        {entry.node.meta != null && <Span tone="muted" className="group-tree__meta">{entry.node.meta}</Span>}
+        {metaPlacement === 'trail' && entry.node.meta != null && <Span tone="muted" className="group-tree__meta">{entry.node.meta}</Span>}
         {showCounts && <Badge variant="inline" color="tame" value={entry.count} className="group-tree__count" />}
       </>
     );
-  }, [showCounts]);
+  }, [showCounts, metaPlacement]);
 
   return (
     <Tree
