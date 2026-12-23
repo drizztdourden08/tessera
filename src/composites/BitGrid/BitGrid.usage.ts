@@ -33,7 +33,7 @@ const Bits = ({ value, base, flip }: { value: number; base: number; flip: (mask:
   <BitGrid label="Bits" bits={8} value={value} base={base} labelOf={(mask) => String(mask)} onToggle={flip} />
 );
 `,
-  propsHash: '0000000000000000',
+  propsHash: '6e7b5718f055e1eb',
 } satisfies ComponentUsage;
 
 export { usage };

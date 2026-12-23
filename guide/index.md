@@ -1,6 +1,6 @@
 # Tessera components
 
-One line per component. 151 of 259 have their usage written; a linked name opens its page.
+One line per component. 152 of 260 have their usage written; a linked name opens its page.
 
 ## Primitives
 
@@ -104,6 +104,7 @@ One line per component. 151 of 259 have their usage written; a linked name opens
 - [AnchorPicker](components/AnchorPicker.md): A three by three grid that picks where something is anchored: a corner, an edge or the centre. Import from `@drizztdourden08/tessera`.
 - [AngleField](components/AngleField.md): An angle in degrees, set by dragging a dial or typing a number, that snaps to 15, 22.5 or 45 degrees and wraps at a full turn. Import from `@drizztdourden08/tessera`.
 - [ArmedIconButton](components/ArmedIconButton.md): An icon button pressed twice: the first press arms it and its icon loops a short motion, the second press acts. Import from `@drizztdourden08/tessera`.
+- [BitGrid](components/BitGrid.md): The bits of one byte or one word as named cells, the highest first, where a press flips one bit. Import from `@drizztdourden08/tessera`.
 - [Breadcrumbs](components/Breadcrumbs.md): The trail of places that leads to the one the user is in, each a button, with a menu of its neighbours, a fold for the middle and a click at the end that turns it into a path box. Import from `@drizztdourden08/tessera`.
 - [Carousel](components/Carousel.md): Shows one slide at a time from a set, with dots and arrows to move between them, and can turn to the next slide by itself. Import from `@drizztdourden08/tessera`.
 - [ChatTranscript](components/ChatTranscript.md): A scrolling chat transcript: messages grouped in rows by speaker, with the tool calls of each message folded away. Import from `@drizztdourden08/tessera`.

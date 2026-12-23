@@ -227,6 +227,7 @@ Start at the first question and pick the answer that fits. Each answer leads to 
   - A long list drawn only where it is in view: [VirtualList](components/VirtualList.md). VirtualList draws only the rows in view, so a list of any length opens at once and scrolls smoothly.
   - A long grid of equal tiles drawn only where it is in view: [VirtualGrid](components/VirtualGrid.md). VirtualGrid draws only the rows of tiles in view, so a grid of any size opens at once and scrolls smoothly.
   - A block of bytes as hex pairs, picked and typed over: [HexGrid](components/HexGrid.md). HexGrid shows bytes as hex pairs, sixteen to a row, and draws only the rows in view.
+  - The bits of a byte or a word as named cells: [BitGrid](components/BitGrid.md). BitGrid shows each bit of a value as a named cell, the highest first, and a press flips it.
   - A rectangle dragged over items to pick them: [MarqueeBox](components/MarqueeBox.md). MarqueeBox draws the rectangle of a drag to pick, with the border and fill of the theme.
   - A drawing. **How is it drawn?**
     - In pixels: no component yet.
