@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.146.0
+
+### Minor Changes
+
+- d054cd2: A concealed or full screen WindowTitleBar now shows a labelled handle at the top edge that says how to show the menu.
+
 ## 0.145.0
 
 ### Minor Changes
