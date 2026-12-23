@@ -39,15 +39,7 @@ interface PendingDigit {
   high: number;
 }
 
-interface HexLook {
-  bytes: Uint8Array;
-  base?: Uint8Array;
-  tintOf?: (offset: number) => HexTint | null;
-  dimmed?: (offset: number) => boolean;
-  locked?: (offset: number) => boolean;
-  marked?: ReadonlySet<number>;
-  selected: number | null;
-}
+type HexLook = Pick<HexGridProps, 'bytes' | 'base' | 'tintOf' | 'dimmed' | 'locked' | 'marked' | 'selected'>;
 
 interface HexTypingInput {
   readOnly: boolean;
