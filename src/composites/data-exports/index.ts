@@ -15,6 +15,8 @@ export type {
   VirtualGridBind, VirtualGridCellBind, VirtualGridDensity, VirtualGridDrop, VirtualGridHandle, VirtualGridMove, VirtualGridProps, VirtualGridReorder, VirtualGridRowHeight, VirtualGridSection,
   VirtualGridSelection, VirtualGridTileProps, VirtualGridTrailing,
 } from '../VirtualGrid';
+export { HexGrid, HexLegend } from '../HexGrid';
+export type { HexGridProps, HexLegendEntry, HexLegendProps, HexTint } from '../HexGrid';
 export { DragGhost, useNativeDragGhost } from '../DragGhost';
 export type { DragGhostPoint, DragGhostProps, NativeDragGhost, NativeDragGhostInput } from '../DragGhost';
 export { DropSlot } from '../DropSlot';
