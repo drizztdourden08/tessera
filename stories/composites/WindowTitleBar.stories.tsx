@@ -19,8 +19,10 @@ import { TitleBarGroupDemo } from './_samples/TitleBarGroupDemo';
 import { TitleBarViewDemo } from './_samples/TitleBarViewDemo';
 import { TitleBarWidths } from './_samples/TitleBarWidths';
 import { TITLE_BAR_CODE } from './_samples/title-bar-code.constants';
+import { ConcealedCue } from './_samples/title-bar-concealed-story';
 import { DisabledActions } from './_samples/title-bar-disabled-story';
 import { Morph } from './_samples/title-bar-morph-story';
+import { Resizable } from './_samples/title-bar-resizable-story';
 import { TuckedRowsPlaced } from './_samples/title-bar-tucked-rows-story';
 import { ViewHiddenNarrow } from './_samples/title-bar-tucked-story';
 import { ViewAppEntries, ViewStates } from './_samples/title-bar-view-states-story';
@@ -136,31 +138,6 @@ const Concealed = {
   args: ARGS,
   argTypes: ARG_TYPES,
   render: (args) => <TitleBarDemo {...args} concealed />,
-} satisfies PlaygroundStory<TitleBarArgs>;
-
-const ConcealedCue = {
-  name: 'Concealed bar with its cue at the top edge',
-  args: ARGS,
-  argTypes: ARG_TYPES,
-  render: (args) => (
-    <Box className="story-frame window-title-bar-story__frame">
-      <WindowTitleBar title={args.title} logo={LOGO} menu={STATE_MENU} onControl={ignore} concealed />
-      <Box className="window-title-bar-story__body">
-        <Text variant="caption">The handle at the top edge says how to show the bar. It fades while the bar peeks.</Text>
-      </Box>
-    </Box>
-  ),
-} satisfies PlaygroundStory<TitleBarArgs>;
-
-const Resizable = {
-  name: 'Drag the corner to watch the items slide',
-  args: ARGS,
-  argTypes: ARG_TYPES,
-  render: (args) => (
-    <Box className="window-title-bar-story__resizable">
-      <WindowTitleBar title={args.title} logo={LOGO} menu={STATE_MENU} actions={STATE_ACTIONS} onControl={ignore} />
-    </Box>
-  ),
 } satisfies PlaygroundStory<TitleBarArgs>;
 
 const Narrow = {
