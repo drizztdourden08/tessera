@@ -1,5 +1,13 @@
 # @drizztdourden08/tessera
 
+## 0.147.0
+
+### Minor Changes
+
+- 7581d3f: BitGrid is new.
+- d1d16b6: HexGrid and HexLegend are new.
+  useUnsavedGuard is now public.
+
 ## 0.146.1
 
 ### Patch Changes
