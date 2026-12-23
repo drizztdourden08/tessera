@@ -39,6 +39,7 @@ const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow:
   return {
     peeking,
     focused,
+    returnRef,
     handlers: {
       onMouseEnter: () => {
         inside.current = true;

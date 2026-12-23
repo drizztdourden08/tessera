@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind types */
-import type { FocusEventHandler, KeyboardEventHandler, MouseEventHandler } from 'react';
+import type { FocusEventHandler, KeyboardEventHandler, MouseEventHandler, RefObject } from 'react';
 
 interface Peek {
   peeking: boolean;
   focused: boolean;
+  returnRef: RefObject<Element | null>;
   handlers: {
     onMouseEnter: MouseEventHandler<HTMLElement>;
     onMouseLeave: MouseEventHandler<HTMLElement>;

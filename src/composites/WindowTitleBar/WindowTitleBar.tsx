@@ -4,6 +4,7 @@ import { Box } from '../../primitives/Box';
 import { titleBarClass } from './behavior/title-bar-class';
 import { useOpenMenus } from './behavior/useOpenMenus';
 import { usePeek } from './behavior/usePeek';
+import { usePointerFocusBack } from './behavior/usePointerFocusBack';
 import { useTitleBarLayout } from './behavior/useTitleBarLayout';
 import { TitleBarPeekCue } from './sub-components/TitleBarPeekCue';
 import { WindowControls } from './sub-components/WindowControls';
@@ -25,11 +26,12 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
     onMenuOpenChange?.(open);
   };
   const away = concealed || fullscreen;
-  const { peeking, focused, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
+  const { peeking, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
+  const focusBack = usePointerFocusBack(barRef, returnRef, menus.anyOpen);
   const shown = (peek ?? peeking) || focused || menus.anyOpen;
 
   const bar = (
-    <Box ref={barRef} className={titleBarClass(away, shown, className)} data-app-region={away ? 'no-drag' : 'drag'} {...handlers}>
+    <Box ref={barRef} className={titleBarClass(away, shown, className)} data-app-region={away ? 'no-drag' : 'drag'} {...handlers} {...focusBack}>
       <WindowTitleBarStart
         menu={groups}
         menuLabel={menuLabel}
