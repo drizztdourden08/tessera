@@ -936,6 +936,11 @@
               "VirtualGrid"
             ]
           },
+          "a block of bytes as hex pairs, picked and typed over": {
+            "components": [
+              "HexGrid"
+            ]
+          },
           "a rectangle dragged over items to pick them": {
             "components": [
               "MarqueeBox"
@@ -12462,6 +12467,155 @@
         "@drizztdourden08/tessera/composites"
       ],
       "usage": false
+    },
+    {
+      "name": "HexGrid",
+      "tier": "composites",
+      "source": "src/composites/HexGrid/HexGrid.tsx",
+      "imports": [
+        "@drizztdourden08/tessera",
+        "@drizztdourden08/tessera/composites"
+      ],
+      "usage": true,
+      "job": "A block of bytes as hex pairs, sixteen to a row under column heads, drawn only where in view, where a byte is picked and typed over.",
+      "useWhen": [
+        "The user reads or edits a file or a block of memory byte by byte.",
+        "The bytes that changed since a saved copy have to stand out while the user edits.",
+        "Groups of bytes carry a meaning that a colour and a legend can show."
+      ],
+      "avoidWhen": [
+        {
+          "case": "Named values with a type and a unit.",
+          "use": "DataTable"
+        }
+      ],
+      "rules": [
+        "Pass bytes and, to underline what changed, base: the same bytes before the edits.",
+        "tintOf returns a tag colour for a byte or null; what a colour means belongs to the caller, so draw a HexLegend beside the grid.",
+        "selected is an offset; onSelect follows the click and the arrow keys.",
+        "Two hex digits typed on a byte call onEdit once with the new value; the grid never changes bytes itself.",
+        "locked and readOnly refuse typing; dimmed draws a byte faint; marked outlines the bytes the caller flags.",
+        "Pass label for the grid, and give HexLegend its label, entries and changedLabel; the grid holds no words of its own.",
+        "Size the grid from its parent: it fills the height of its box and scrolls inside it."
+      ],
+      "a11y": [
+        "The grid is a grid of cells with one tab stop; the arrows, Home, End and the page keys move between bytes.",
+        "A picked byte says it is selected, and a byte that refuses typing says it is read only."
+      ],
+      "tree": {
+        "path": [
+          "data",
+          "a block of bytes as hex pairs, picked and typed over"
+        ],
+        "rule": "HexGrid shows bytes as hex pairs, sixteen to a row, and draws only the rows in view."
+      },
+      "example": "import { HexGrid, HexLegend } from '@drizztdourden08/tessera';\n\ninterface BytesProps {\n  bytes: Uint8Array;\n  picked: number | null;\n  pick: (offset: number) => void;\n  edit: (offset: number, value: number) => void;\n}\n\nconst Bytes = ({ bytes, picked, pick, edit }: BytesProps) => (\n  <>\n    <HexLegend label=\"Byte colours\" entries={[{ tint: 'blue', label: 'Header' }]} changedLabel=\"Changed\" />\n    <HexGrid label=\"Bytes\" bytes={bytes} tintOf={(offset) => (offset < 16 ? 'blue' : null)} selected={picked} onSelect={pick} onEdit={edit} />\n  </>\n);\n",
+      "propsHash": "b87ed76d4d2d1984",
+      "props": {
+        "own": [
+          {
+            "name": "label",
+            "optional": false,
+            "text": "string"
+          },
+          {
+            "name": "bytes",
+            "optional": false,
+            "text": "Uint8Array"
+          },
+          {
+            "name": "base",
+            "optional": true,
+            "text": "Uint8Array"
+          },
+          {
+            "name": "tintOf",
+            "optional": true,
+            "text": "(offset: number) => HexTint | null"
+          },
+          {
+            "name": "dimmed",
+            "optional": true,
+            "text": "(offset: number) => boolean"
+          },
+          {
+            "name": "locked",
+            "optional": true,
+            "text": "(offset: number) => boolean"
+          },
+          {
+            "name": "marked",
+            "optional": true,
+            "text": "ReadonlySet<number>"
+          },
+          {
+            "name": "selected",
+            "optional": false,
+            "text": "number | null"
+          },
+          {
+            "name": "readOnly",
+            "optional": true,
+            "text": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "onSelect",
+            "optional": false,
+            "text": "(offset: number) => void"
+          },
+          {
+            "name": "onEdit",
+            "optional": false,
+            "text": "(offset: number, value: number) => void"
+          }
+        ],
+        "inherited": {
+          "count": 0,
+          "from": [],
+          "extends": []
+        }
+      },
+      "tokens": [
+        "--border-width-thick",
+        "--border-width-thin",
+        "--c-border-strong",
+        "--c-hairline",
+        "--c-primary",
+        "--c-primary-soft",
+        "--c-tag-amber",
+        "--c-tag-blue",
+        "--c-tag-cyan",
+        "--c-tag-green",
+        "--c-tag-lime",
+        "--c-tag-orange",
+        "--c-tag-pink",
+        "--c-tag-rose",
+        "--c-tag-teal",
+        "--c-tag-violet",
+        "--c-text",
+        "--c-text-dim",
+        "--c-text-faint",
+        "--c-warning",
+        "--font-mono",
+        "--opacity-muted",
+        "--size-12",
+        "--size-40",
+        "--space-md",
+        "--space-xs",
+        "--text-sm",
+        "--text-xs",
+        "--transition-fast",
+        "--weight-bold"
+      ],
+      "gallery": {
+        "title": "Composites · Lists/HexGrid",
+        "route": "#/story/composites-hexgrid--overview",
+        "file": "stories/composites/HexGrid.stories.tsx"
+      },
+      "parts": [
+        "HexLegend"
+      ]
     },
     {
       "name": "IconPicker",

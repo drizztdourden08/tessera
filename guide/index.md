@@ -1,6 +1,6 @@
 # Tessera components
 
-One line per component. 150 of 258 have their usage written; a linked name opens its page.
+One line per component. 151 of 259 have their usage written; a linked name opens its page.
 
 ## Primitives
 
@@ -152,6 +152,7 @@ One line per component. 150 of 258 have their usage written; a linked name opens
 - [GuidedTour](components/GuidedTour.md): A tour of a screen, step by step: one part stays lit with a glow while the rest dims and blurs, a bubble explains it and the mascot presents it. Import from `@drizztdourden08/tessera`.
 - `HeaderAnchorNav`: usage not written yet. Import from `@drizztdourden08/tessera`.
 - `Hero`: usage not written yet. Import from `@drizztdourden08/tessera`.
+- [HexGrid](components/HexGrid.md): A block of bytes as hex pairs, sixteen to a row under column heads, drawn only where in view, where a byte is picked and typed over. Import from `@drizztdourden08/tessera`.
 - [IconPicker](components/IconPicker.md): An icon button that opens a popover to pick one icon from a searchable grid, or to upload an SVG or PNG, and hands back one value. Import from `@drizztdourden08/tessera`.
 - [InfoScreen](components/InfoScreen.md): An informational window to read, such as About or credits: a small dialog sized to its content and centred, with the title bar, the close button and one column. Import from `@drizztdourden08/tessera`.
 - `InlineCreateForm`: usage not written yet. Import from `@drizztdourden08/tessera`.

@@ -42,7 +42,7 @@ const Bytes = ({ bytes, picked, pick, edit }: BytesProps) => (
   </>
 );
 `,
-  propsHash: '0000000000000000',
+  propsHash: 'b87ed76d4d2d1984',
 } satisfies ComponentUsage;
 
 export { usage };
