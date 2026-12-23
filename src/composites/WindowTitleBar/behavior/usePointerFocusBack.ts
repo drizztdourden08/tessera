@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useRef } from 'react';
-import type { MouseEvent, RefObject } from 'react';
+import type { KeyboardEvent, MouseEvent, RefObject } from 'react';
 import { isNode } from '../../../primitives/Portal/behavior/is-node';
 import { OPEN_TRIGGER_SELECTOR } from '../WindowTitleBar.constants';
 import { cancelHide } from './cancel-hide';
@@ -38,7 +38,8 @@ const usePointerFocusBack = (barRef: RefObject<HTMLElement | null>, returnRef: R
       const { body, activeElement } = bar.ownerDocument;
       before.current = (bar.contains(activeElement) ? returnRef.current : activeElement) ?? body;
     },
-    onKeyDownCapture: () => {
+    onKeyDownCapture: (event: KeyboardEvent<HTMLElement>) => {
+      if (event.key === 'Escape') return;
       before.current = null;
     },
     onClick: (event: MouseEvent<HTMLElement>) => {

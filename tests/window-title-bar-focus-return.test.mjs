@@ -51,7 +51,24 @@ describe('K1 WindowTitleBar gives focus back after pointer use', { tags: ['criti
     const rig = setup();
     rig.doc.activeElement = rig.game;
     rig.hook.current.onPointerDownCapture();
-    rig.hook.current.onKeyDownCapture();
+    rig.hook.current.onKeyDownCapture({ key: 'ArrowDown' });
+    rig.click();
+    expect(rig.doc.activeElement).toBe(rig.trigger);
+  });
+  it('returns focus to what held it before when Escape closes a menu opened by mouse', () => {
+    const rig = setup();
+    rig.doc.activeElement = rig.game;
+    rig.hook.current.onPointerDownCapture();
+    rig.hook.current.onKeyDownCapture({ key: 'Escape' });
+    rig.click();
+    expect(rig.doc.activeElement).toBe(rig.game);
+  });
+
+  it('keeps focus on the menu button when Escape closes a menu opened by keyboard', () => {
+    const rig = setup();
+    rig.doc.activeElement = rig.game;
+    rig.hook.current.onKeyDownCapture({ key: 'Enter' });
+    rig.hook.current.onKeyDownCapture({ key: 'Escape' });
     rig.click();
     expect(rig.doc.activeElement).toBe(rig.trigger);
   });
