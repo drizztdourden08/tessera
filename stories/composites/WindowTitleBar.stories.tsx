@@ -138,6 +138,20 @@ const Concealed = {
   render: (args) => <TitleBarDemo {...args} concealed />,
 } satisfies PlaygroundStory<TitleBarArgs>;
 
+const ConcealedCue = {
+  name: 'Concealed bar with its cue at the top edge',
+  args: ARGS,
+  argTypes: ARG_TYPES,
+  render: (args) => (
+    <Box className="story-frame window-title-bar-story__frame">
+      <WindowTitleBar title={args.title} logo={LOGO} menu={STATE_MENU} onControl={ignore} concealed />
+      <Box className="window-title-bar-story__body">
+        <Text variant="caption">The handle at the top edge says how to show the bar. It fades while the bar peeks.</Text>
+      </Box>
+    </Box>
+  ),
+} satisfies PlaygroundStory<TitleBarArgs>;
+
 const Resizable = {
   name: 'Drag the corner to watch the items slide',
   args: ARGS,
@@ -200,10 +214,10 @@ const Overview = overviewStory({
     "`bar: 'dropdown'` opens a menu of its own from `groups`; `bar: 'volume'` draws a [VolumeControl].",
     "A `bar: 'status'` action shows `status` as text with digits of one width; `pulse` adds a beating dot.",
     'Narrow windows move items into the menu, a dropdown as a sub-menu; `controls` hides buttons, `false` all.',
-    '`concealed` and full screen tuck the bar away until the pointer nears the top, focus enters it or [[Alt]] is tapped.',
+    '`concealed` and full screen tuck the bar under a top cue; hover near the top, focus it or tap [[Alt]].',
   ],
   playground: Playground,
-  variants: [AppWindow, DisabledActions, Morph, Narrow, OwnMenu, FrameRate, MarkedMenu, Resizable, FewerButtons, NoControls, SecondInstance, Maximized, Concealed, ViewHidden, ViewMoved, ViewHiddenNarrow, ViewStates, TuckedRowsPlaced, ViewAppEntries],
+  variants: [AppWindow, DisabledActions, Morph, Narrow, OwnMenu, FrameRate, MarkedMenu, Resizable, FewerButtons, NoControls, SecondInstance, Maximized, Concealed, ConcealedCue, ViewHidden, ViewMoved, ViewHiddenNarrow, ViewStates, TuckedRowsPlaced, ViewAppEntries],
   states: {
     render: renderState,
     list: [
@@ -225,5 +239,5 @@ const Overview = overviewStory({
 
 export default meta;
 export {
-  AppWindow, Concealed, DisabledActions, FewerButtons, FrameRate, MarkedMenu, Maximized, Morph, Narrow, NoControls, Overview, OwnMenu, Playground, Resizable, SecondInstance, TuckedRowsPlaced, ViewAppEntries, ViewHidden, ViewHiddenNarrow, ViewMoved, ViewStates,
+  AppWindow, Concealed, ConcealedCue, DisabledActions, FewerButtons, FrameRate, MarkedMenu, Maximized, Morph, Narrow, NoControls, Overview, OwnMenu, Playground, Resizable, SecondInstance, TuckedRowsPlaced, ViewAppEntries, ViewHidden, ViewHiddenNarrow, ViewMoved, ViewStates,
 };

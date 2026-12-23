@@ -12,6 +12,7 @@ const WINDOW_STRINGS = {
   moveWindow: 'Move window',
   moveHint: 'Drag it, or press the arrow keys',
   view: 'View',
+  peekHint: 'Hover here or tap Alt to show the menu',
 };
 
 export { WINDOW_STRINGS };

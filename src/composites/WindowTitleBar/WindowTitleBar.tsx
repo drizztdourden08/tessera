@@ -5,6 +5,7 @@ import { titleBarClass } from './behavior/title-bar-class';
 import { useOpenMenus } from './behavior/useOpenMenus';
 import { usePeek } from './behavior/usePeek';
 import { useTitleBarLayout } from './behavior/useTitleBarLayout';
+import { TitleBarPeekCue } from './sub-components/TitleBarPeekCue';
 import { WindowControls } from './sub-components/WindowControls';
 import { WindowTitleBarBrand } from './sub-components/WindowTitleBarBrand';
 import { WindowTitleBarStart } from './sub-components/WindowTitleBarStart';
@@ -25,9 +26,10 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
   };
   const away = concealed || fullscreen;
   const { peeking, focused, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
+  const shown = (peek ?? peeking) || focused || menus.anyOpen;
 
-  return (
-    <Box ref={barRef} className={titleBarClass(away, (peek ?? peeking) || focused || menus.anyOpen, className)} data-app-region={away ? 'no-drag' : 'drag'} {...handlers}>
+  const bar = (
+    <Box ref={barRef} className={titleBarClass(away, shown, className)} data-app-region={away ? 'no-drag' : 'drag'} {...handlers}>
       <WindowTitleBarStart
         menu={groups}
         menuLabel={menuLabel}
@@ -42,6 +44,13 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
       <WindowTitleBarBrand ref={brandRef} title={title} logo={logo} instance={instance} fit={brand} />
       <WindowControls controls={controls} maximized={maximized} fullscreen={fullscreen} fullscreenAway={hidden.has(FULLSCREEN_ITEM)} onControl={onControl} />
     </Box>
+  );
+
+  return (
+    <>
+      {away && <TitleBarPeekCue shown={shown} handlers={handlers} />}
+      {bar}
+    </>
   );
 };
 
