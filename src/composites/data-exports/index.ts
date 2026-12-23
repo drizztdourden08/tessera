@@ -17,6 +17,8 @@ export type {
 } from '../VirtualGrid';
 export { HexGrid, HexLegend } from '../HexGrid';
 export type { HexGridProps, HexLegendEntry, HexLegendProps, HexTint } from '../HexGrid';
+export { BitGrid } from '../BitGrid';
+export type { BitGridProps } from '../BitGrid';
 export { DragGhost, useNativeDragGhost } from '../DragGhost';
 export type { DragGhostPoint, DragGhostProps, NativeDragGhost, NativeDragGhostInput } from '../DragGhost';
 export { DropSlot } from '../DropSlot';
