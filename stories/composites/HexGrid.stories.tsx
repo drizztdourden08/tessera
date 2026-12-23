@@ -73,7 +73,7 @@ const Overview = overviewStory({
   points: [
     '`bytes`, `selected`, `onSelect` and `onEdit` drive it; only the rows in view are drawn.',
     'Two hex digits typed on a byte call `onEdit` once with the new value.',
-    '`base` underlines the changed bytes; `tintOf` colours them and [HexLegend] names the colours.',
+    '`base` underlines the changed bytes; `tintOf` colours them and `HexLegend` names the colours.',
     '`locked` and `readOnly` refuse typing; `dimmed` draws faint; `marked` outlines flagged bytes.',
   ],
   instead: '[DataTable] for named values with a type and a unit.',
