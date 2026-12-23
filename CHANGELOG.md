@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.147.1
+
+### Patch Changes
+
+- 4a1a517: WindowTitleBar: Escape on a menu opened by mouse now gives focus back to what held it before.
+
 ## 0.147.0
 
 ### Minor Changes
