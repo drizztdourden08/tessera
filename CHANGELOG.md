@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.146.1
+
+### Patch Changes
+
+- f815d02: WindowTitleBar gives focus back to what held it before a pointer used the bar or its menus.
+
 ## 0.146.0
 
 ### Minor Changes
