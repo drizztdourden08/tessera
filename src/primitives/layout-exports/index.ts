@@ -29,6 +29,8 @@ export { useEscapeStack } from '../escape-stack';
 export type { EscapeLayer, EscapeLevel, EscapeStack } from '../escape-stack';
 export { useUndo } from '../undo-stack';
 export type { UndoStack, UndoStep } from '../undo-stack';
+export { useUnsavedGuard } from '../unsaved-guard';
+export type { UnsavedGuard, UnsavedGuardOptions, UnsavedSave } from '../unsaved-guard';
 export { ToolFrame, type ToolFrameProps } from '../ToolFrame';
 export { BackdropLayer, backdropStyle } from '../BackdropLayer';
 export type { Backdrop, BackdropColor, BackdropFit, BackdropImage, BackdropLayerProps, BackdropNode } from '../BackdropLayer';
