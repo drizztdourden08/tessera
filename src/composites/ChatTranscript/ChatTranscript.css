@@ -38,6 +38,7 @@
 .chat-transcript__content {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  user-select: text;
 }
 
 .chat-transcript__tools {
@@ -58,6 +59,7 @@
 .chat-transcript__detail {
   padding-inline-start: var(--space-md);
   overflow-wrap: anywhere;
+  user-select: text;
 }
 
 @keyframes chat-row-in {
