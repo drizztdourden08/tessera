@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.147.2
+
+### Patch Changes
+
+- 40bd324: ChatTranscript message text can be selected, and the Composer send button sits centred in the box.
+
 ## 0.147.1
 
 ### Patch Changes
