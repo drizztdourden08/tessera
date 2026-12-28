@@ -74,6 +74,8 @@ const TitleBarDemo = (props: TitleBarArgs & { maximized?: boolean; noControls?: 
         fullscreen={fullscreen}
         onControl={onControl}
         concealed={concealed}
+        peekStrip={{ concealed: props.stripConcealed, fullscreen: props.stripFullscreen }}
+        peekLinger={{ concealed: props.lingerConcealed, fullscreen: props.lingerFullscreen }}
       />
       <Box className="window-title-bar-story__body">
         <Text variant="caption">{said}</Text>

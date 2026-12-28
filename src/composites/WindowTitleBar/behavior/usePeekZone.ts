@@ -7,7 +7,7 @@ import { scheduleHide } from './schedule-hide';
 import { showHint } from './show-hint';
 
 const usePeekZone = (options: PeekZoneOptions): void => {
-  const { tucked, follow, menuOpen, barRef, timer, setPeeking, hintTimer, setHinting } = options;
+  const { tucked, follow, menuOpen, barRef, timer, lingerMs, setPeeking, hintTimer, setHinting } = options;
   useEffect(() => {
     if (!tucked || !follow || menuOpen) {
       cancelHide(hintTimer);
@@ -31,11 +31,11 @@ const usePeekZone = (options: PeekZoneOptions): void => {
       if (depth >= 0 && depth <= PEEK_ZONE_PX) {
         cancelHide(timer);
         setPeeking(true);
-      } else scheduleHide(timer, setPeeking);
+      } else scheduleHide(timer, setPeeking, lingerMs);
     };
     view.addEventListener('mousemove', onMove);
     return () => view.removeEventListener('mousemove', onMove);
-  }, [tucked, follow, menuOpen, barRef, timer, setPeeking, hintTimer, setHinting]);
+  }, [tucked, follow, menuOpen, barRef, timer, lingerMs, setPeeking, hintTimer, setHinting]);
 };
 
 export { usePeekZone };

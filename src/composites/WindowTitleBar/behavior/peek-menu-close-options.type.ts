@@ -7,6 +7,7 @@ interface PeekMenuCloseOptions {
   menuOpen: boolean;
   inside: RefObject<boolean>;
   timer: HideTimer;
+  lingerMs: number;
   setPeeking: (peeking: boolean) => void;
 }
 

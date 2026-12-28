@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { titleBarClass } from '../src/composites/WindowTitleBar/behavior/title-bar-class';
 import { usePeek } from '../src/composites/WindowTitleBar/behavior/usePeek';
-import { PEEK_HIDE_MS } from '../src/composites/WindowTitleBar/WindowTitleBar.constants';
+import { PEEK_LINGER_MS } from '../src/composites/WindowTitleBar/WindowTitleBar.constants';
 import { mountHook } from './hook-harness.mjs';
 import { fakeBar } from './peek-bar-fixture.mjs';
 
@@ -37,12 +37,12 @@ describe('K1 the peek hides after a delay, not at once', { tags: ['critical'] },
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it('waits PEEK_HIDE_MS after the pointer leaves the bar', () => {
+  it('waits the concealed linger after the pointer leaves the bar', () => {
     const rig = setup();
     reveal(rig);
     rig.peek.act(() => rig.handlers().onMouseLeave());
     expect(rig.peek.current.peeking).toBe(true);
-    vi.advanceTimersByTime(PEEK_HIDE_MS - 1);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed - 1);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(true);
     vi.advanceTimersByTime(1);
@@ -55,7 +55,7 @@ describe('K1 the peek hides after a delay, not at once', { tags: ['critical'] },
     reveal(rig);
     rig.move(outside, FAR);
     expect(rig.peek.current.peeking).toBe(true);
-    vi.advanceTimersByTime(PEEK_HIDE_MS);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(false);
   });
@@ -64,7 +64,7 @@ describe('K1 the peek hides after a delay, not at once', { tags: ['critical'] },
     const rig = setup();
     reveal(rig);
     rig.move(outside, FAR);
-    vi.advanceTimersByTime(PEEK_HIDE_MS - 100);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed - 100);
     rig.move(outside, FAR + 1);
     vi.advanceTimersByTime(100);
     rig.peek.act(() => undefined);
@@ -80,9 +80,9 @@ describe('K1 the peek hide delay is cancelled', { tags: ['critical'] }, () => {
     const rig = setup();
     reveal(rig);
     rig.peek.act(() => rig.handlers().onMouseLeave());
-    vi.advanceTimersByTime(PEEK_HIDE_MS / 2);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed / 2);
     rig.peek.act(() => rig.handlers().onMouseEnter());
-    vi.advanceTimersByTime(PEEK_HIDE_MS * 2);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed * 2);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(true);
   });
@@ -92,7 +92,7 @@ describe('K1 the peek hide delay is cancelled', { tags: ['critical'] }, () => {
     reveal(rig);
     rig.peek.act(() => rig.handlers().onMouseLeave());
     rig.move(rig.bar, FAR);
-    vi.advanceTimersByTime(PEEK_HIDE_MS * 2);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed * 2);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(true);
   });
@@ -102,7 +102,7 @@ describe('K1 the peek hide delay is cancelled', { tags: ['critical'] }, () => {
     reveal(rig);
     rig.peek.act(() => rig.handlers().onMouseLeave());
     rig.move(outside, ZONE);
-    vi.advanceTimersByTime(PEEK_HIDE_MS * 2);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed * 2);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(true);
   });
@@ -134,7 +134,7 @@ describe('K1 the peek and its open menus', { tags: ['critical'] }, () => {
     rig.peek.act(() => rig.handlers().onMouseLeave());
     rig.move(outside, FAR);
     expect(vi.getTimerCount()).toBe(0);
-    vi.advanceTimersByTime(PEEK_HIDE_MS * 2);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed * 2);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(true);
   });
@@ -144,7 +144,7 @@ describe('K1 the peek and its open menus', { tags: ['critical'] }, () => {
     rig.peek.act(() => rig.handlers().onMouseLeave());
     rig.peek.rerender(() => usePeek(true, rig.ref, true, false));
     expect(vi.getTimerCount()).toBe(1);
-    vi.advanceTimersByTime(PEEK_HIDE_MS);
+    vi.advanceTimersByTime(PEEK_LINGER_MS.concealed);
     rig.peek.act(() => undefined);
     expect(rig.peek.current.peeking).toBe(false);
   });

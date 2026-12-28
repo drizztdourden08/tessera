@@ -8,6 +8,10 @@ type TitleBarArgs = {
   updateAvailable: boolean;
   pulse: boolean;
   concealed: boolean;
+  stripConcealed: boolean;
+  stripFullscreen: boolean;
+  lingerConcealed: number;
+  lingerFullscreen: number;
   fullscreenButton: boolean;
   pinButton: boolean;
   minimizeButton: boolean;

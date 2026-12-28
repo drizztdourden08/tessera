@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent, RefObject } from 'react';
 import { isHTMLElement } from '../../../primitives/dom/is-html-element';
 import { focusLeft } from '../../../primitives/dom/focus-left';
+import { PEEK_LINGER_MS } from '../WindowTitleBar.constants';
 import { cancelHide } from './cancel-hide';
 import type { HideTimer } from './hide-timer.type';
 import { scheduleHide } from './schedule-hide';
@@ -11,7 +12,7 @@ import { usePeekMenuClose } from './usePeekMenuClose';
 import { usePeekZone } from './usePeekZone';
 import type { Peek } from './usePeek.type';
 
-const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow: boolean, menuOpen = false): Peek => {
+const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow: boolean, menuOpen = false, lingerMs = PEEK_LINGER_MS.concealed): Peek => {
   const [peeking, setPeeking] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hinting, setHinting] = useState(false);
@@ -21,8 +22,8 @@ const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow:
   const inside = useRef(false);
   const handling = tucked && !menuOpen;
   useAltReveal(handling, barRef, returnRef);
-  usePeekZone({ tucked, follow, menuOpen, barRef, timer, setPeeking, hintTimer, setHinting });
-  usePeekMenuClose({ tucked, menuOpen, inside, timer, setPeeking });
+  usePeekZone({ tucked, follow, menuOpen, barRef, timer, lingerMs, setPeeking, hintTimer, setHinting });
+  usePeekMenuClose({ tucked, menuOpen, inside, timer, lingerMs, setPeeking });
   useEffect(() => () => {
     cancelHide(timer);
     cancelHide(hintTimer);
@@ -53,7 +54,7 @@ const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow:
       },
       onMouseLeave: () => {
         inside.current = false;
-        if (handling) scheduleHide(timer, setPeeking);
+        if (handling) scheduleHide(timer, setPeeking, lingerMs);
       },
       onFocus: () => setFocused(true),
       onBlur,

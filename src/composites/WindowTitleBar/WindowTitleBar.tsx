@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { Box } from '../../primitives/Box';
 import { barShown } from './behavior/bar-shown';
+import { peekMode } from './behavior/peek-mode';
 import { titleBarClass } from './behavior/title-bar-class';
 import { useOpenMenus } from './behavior/useOpenMenus';
 import { usePeek } from './behavior/usePeek';
@@ -28,7 +29,8 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
     onMenuOpenChange?.(open);
   };
   const away = concealed || fullscreen;
-  const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
+  const { strip, lingerMs } = peekMode(props);
+  const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen, lingerMs);
   const focusBack = usePointerFocusBack(barRef, returnRef, menus.anyOpen);
   const shown = barShown(peek, peeking, focused, menus.anyOpen);
 
@@ -54,7 +56,7 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
     <>
       {away && (
         <>
-          <TitleBarPeekStrip shown={hinting && !shown} />
+          {strip && <TitleBarPeekStrip shown={hinting && !shown} />}
           <TitleBarPeekCue shown={shown} handlers={handlers} />
         </>
       )}

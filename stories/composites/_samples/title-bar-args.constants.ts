@@ -11,6 +11,10 @@ const ARGS: Partial<TitleBarArgs> = {
   updateAvailable: true,
   pulse: false,
   concealed: false,
+  stripConcealed: true,
+  stripFullscreen: true,
+  lingerConcealed: 1000,
+  lingerFullscreen: 400,
   fullscreenButton: true,
   pinButton: true,
   minimizeButton: true,
@@ -32,6 +36,10 @@ const ARG_TYPES: PlaygroundArgTypes<TitleBarArgs> = {
   updateAvailable: { group: 'State', control: 'boolean', description: 'Sets the status of Check for updates, which shows the green text in the bar and the menu subtitle.' },
   pulse: { group: 'State', control: 'boolean', description: 'Sets pulse on Check for updates: a beating dot before its status text.' },
   concealed: { group: 'State', control: 'boolean' },
+  stripConcealed: { group: 'State', control: 'boolean', description: 'peekStrip.concealed' },
+  stripFullscreen: { group: 'State', control: 'boolean', description: 'peekStrip.fullscreen' },
+  lingerConcealed: { group: 'State', control: 'number', min: 0, step: 100, description: 'peekLinger.concealed, in milliseconds' },
+  lingerFullscreen: { group: 'State', control: 'number', min: 0, step: 100, description: 'peekLinger.fullscreen, in milliseconds' },
 };
 
 export { ARG_TYPES, ARGS };

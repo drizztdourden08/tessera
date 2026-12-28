@@ -1,13 +1,12 @@
 /* @layer renderer-components @kind logic */
-import { PEEK_HIDE_MS } from '../WindowTitleBar.constants';
 import type { HideTimer } from './hide-timer.type';
 
-const scheduleHide = (timer: HideTimer, setPeeking: (peeking: boolean) => void): void => {
+const scheduleHide = (timer: HideTimer, setPeeking: (peeking: boolean) => void, lingerMs: number): void => {
   if (timer.current !== undefined) return;
   timer.current = setTimeout(() => {
     timer.current = undefined;
     setPeeking(false);
-  }, PEEK_HIDE_MS);
+  }, lingerMs);
 };
 
 export { scheduleHide };

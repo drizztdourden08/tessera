@@ -16,6 +16,12 @@ type WindowControl = 'fullscreen' | 'pin' | 'minimize' | 'maximize' | 'close';
 
 type WindowControlsConfig = Partial<Record<WindowControl, boolean>>;
 
+type WindowTitleBarAwayMode = 'concealed' | 'fullscreen';
+
+type WindowTitleBarPeekStrip = Partial<Record<WindowTitleBarAwayMode, boolean>>;
+
+type WindowTitleBarPeekLinger = Partial<Record<WindowTitleBarAwayMode, number>>;
+
 type WindowTitleBarActionBar = 'button' | 'status' | 'menu' | 'dropdown' | 'volume';
 
 interface WindowTitleBarActionBase {
@@ -96,11 +102,13 @@ interface WindowTitleBarProps {
   onControl: (control: WindowControl) => void;
   concealed?: boolean;
   peek?: boolean;
+  peekStrip?: WindowTitleBarPeekStrip;
+  peekLinger?: WindowTitleBarPeekLinger;
   className?: string;
 }
 
 export type {
-  BrandFit, WindowControl, WindowControlsConfig, WindowTitleBarAction, WindowTitleBarActionBar, WindowTitleBarCommandAction,
-  WindowTitleBarDropdownAction, WindowTitleBarInstance, WindowTitleBarItemId, WindowTitleBarProps, WindowTitleBarTucked, WindowTitleBarTuckedItem, WindowTitleBarViewPlace,
+  BrandFit, WindowControl, WindowControlsConfig, WindowTitleBarAction, WindowTitleBarActionBar, WindowTitleBarAwayMode, WindowTitleBarCommandAction,
+  WindowTitleBarDropdownAction, WindowTitleBarInstance, WindowTitleBarItemId, WindowTitleBarPeekLinger, WindowTitleBarPeekStrip, WindowTitleBarProps, WindowTitleBarTucked, WindowTitleBarTuckedItem, WindowTitleBarViewPlace,
   WindowTitleBarViewPosition, WindowTitleBarVolumeAction,
 };

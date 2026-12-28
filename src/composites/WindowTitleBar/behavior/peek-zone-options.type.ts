@@ -8,6 +8,7 @@ interface PeekZoneOptions {
   menuOpen: boolean;
   barRef: RefObject<HTMLElement | null>;
   timer: HideTimer;
+  lingerMs: number;
   setPeeking: (peeking: boolean) => void;
   hintTimer: HideTimer;
   setHinting: (hinting: boolean) => void;

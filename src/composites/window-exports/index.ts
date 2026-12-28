@@ -2,8 +2,8 @@
 export { WindowHeader, type WindowHeaderActionsRow, type WindowHeaderProps } from '../WindowHeader';
 export { WindowTitleBar } from '../WindowTitleBar';
 export type {
-  WindowControl, WindowControlsConfig, WindowTitleBarAction, WindowTitleBarActionBar, WindowTitleBarCommandAction,
-  WindowTitleBarDropdownAction, WindowTitleBarInstance, WindowTitleBarItemId, WindowTitleBarProps, WindowTitleBarTucked, WindowTitleBarTuckedItem, WindowTitleBarViewPlace,
+  WindowControl, WindowControlsConfig, WindowTitleBarAction, WindowTitleBarActionBar, WindowTitleBarAwayMode, WindowTitleBarCommandAction,
+  WindowTitleBarDropdownAction, WindowTitleBarInstance, WindowTitleBarItemId, WindowTitleBarPeekLinger, WindowTitleBarPeekStrip, WindowTitleBarProps, WindowTitleBarTucked, WindowTitleBarTuckedItem, WindowTitleBarViewPlace,
   WindowTitleBarViewPosition, WindowTitleBarVolumeAction,
 } from '../WindowTitleBar';
 export {
