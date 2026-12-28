@@ -55,10 +55,9 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
   return (
     <>
       {away && (
-        <>
-          {strip && <TitleBarPeekStrip shown={hinting && !shown} />}
-          <TitleBarPeekCue shown={shown} handlers={handlers} />
-        </>
+        strip
+          ? <TitleBarPeekStrip shown={hinting && !shown} />
+          : <TitleBarPeekCue shown={shown} handlers={handlers} />
       )}
       {bar}
     </>

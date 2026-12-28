@@ -6,5 +6,6 @@
   --opacity-faint:    0.5;
   --opacity-muted:    0.6;
   --opacity-glow:     0.85;
+  --title-bar-strip-ripple-opacity: 1;
 }
 }

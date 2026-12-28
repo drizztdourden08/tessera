@@ -1,12 +1,14 @@
 /* @layer renderer-components @kind style */
 .window-title-bar__strip {
-  position: absolute;
+  position: fixed;
   z-index: var(--z-title-bar);
   inset-block-start: 0;
   inset-inline: 0;
-  height: var(--size-4);
-  border-block-end: var(--border-width-thin) solid var(--title-bar-strip-edge);
-  background: var(--c-chrome);
+  height: var(--title-bar-strip-h);
+  border-block-start: var(--border-width-thin) solid var(--title-bar-strip-shine);
+  border-block-end: var(--border-width-thick) solid var(--title-bar-strip-edge);
+  background: var(--title-bar-strip-fill);
+  box-shadow: 0 0 var(--title-bar-strip-glow-size) var(--title-bar-strip-glow);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-100%);
@@ -24,7 +26,7 @@
   position: absolute;
   inset-block-start: 100%;
   inset-inline: 0;
-  height: var(--size-24);
+  height: var(--title-bar-strip-ripple-h);
   background: radial-gradient(50% 100% at 50% 0%, var(--title-bar-strip-ripple), transparent);
   opacity: 0;
   animation: title-bar-strip-ripple var(--duration-icon-pop) var(--ease-out);
@@ -38,7 +40,7 @@
 
 @keyframes title-bar-strip-ripple {
   0% {
-    opacity: 1;
+    opacity: var(--title-bar-strip-ripple-opacity);
     transform: scaleX(0);
   }
 

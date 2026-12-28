@@ -193,7 +193,7 @@ const Overview = overviewStory({
     "`bar: 'dropdown'` opens a menu of its own from `groups`; `bar: 'volume'` draws a [VolumeControl].",
     "A `bar: 'status'` action shows `status` as text with digits of one width; `pulse` adds a beating dot.",
     'Narrow windows move items into the menu, a dropdown as a sub-menu; `controls` hides buttons, `false` all.',
-    '`concealed` and full screen tuck the bar under a top cue; hover near the top, focus it or tap [[Alt]].',
+    '`concealed` and full screen tuck the bar under a top strip; hover near the top, focus it or tap [[Alt]].',
   ],
   playground: Playground,
   variants: [AppWindow, DisabledActions, Morph, Narrow, OwnMenu, FrameRate, MarkedMenu, Resizable, FewerButtons, NoControls, SecondInstance, Maximized, Concealed, ConcealedCue, ViewHidden, ViewMoved, ViewHiddenNarrow, ViewStates, TuckedRowsPlaced, ViewAppEntries],

@@ -3,6 +3,9 @@
 @layer ds.semantic {
 :root {
   --titlebar-height: var(--size-40);
+  --title-bar-strip-h: var(--size-10);
+  --title-bar-strip-glow-size: var(--size-12);
+  --title-bar-strip-ripple-h: var(--size-64);
   --column-xs: var(--size-64);
   --column-sm: var(--size-96);
   --column-md: var(--size-160);
