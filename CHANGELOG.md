@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.152.2
+
+### Patch Changes
+
+- ad1efeb: A StatTile value with no spaces, such as a seed, now wraps inside its tile instead of running over the next one.
+
 ## 0.152.1
 
 ### Patch Changes
