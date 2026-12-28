@@ -13,7 +13,7 @@ const ConcealedCue = {
     <Box className="story-frame window-title-bar-story__frame">
       <WindowTitleBar title="Brock Demo" logo={brandLogoUri('brock')} menu={buildTitleMenu(ignore, false)} onControl={ignore} concealed />
       <Box className="window-title-bar-story__body">
-        <Text variant="caption">The handle at the top edge says how to show the bar. It fades while the bar peeks.</Text>
+        <Text variant="caption">The handle at the top edge says how to show the bar. It fades while the bar peeks. Move the pointer anywhere to see the thin strip drop at the top.</Text>
       </Box>
     </Box>
   ),

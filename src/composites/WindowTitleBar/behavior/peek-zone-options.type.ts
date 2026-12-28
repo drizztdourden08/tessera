@@ -9,6 +9,8 @@ interface PeekZoneOptions {
   barRef: RefObject<HTMLElement | null>;
   timer: HideTimer;
   setPeeking: (peeking: boolean) => void;
+  hintTimer: HideTimer;
+  setHinting: (hinting: boolean) => void;
 }
 
 export type { PeekZoneOptions };

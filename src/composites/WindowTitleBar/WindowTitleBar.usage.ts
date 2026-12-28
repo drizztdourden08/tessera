@@ -20,6 +20,8 @@ const usage = {
     'Use bar dropdown for an action with a few choices of its own; narrow windows fold it into the main menu as a sub-menu.',
     'Keep the actions few: narrow windows move them into the main menu, then shrink the brand.',
     'While concealed or full screen, a labelled handle at the top edge says how to show the bar; it fades while the bar peeks.',
+    'While concealed or full screen, a pointer move drops a thin gold-edged strip at the top, which fades when the pointer rests.',
+    'A peeked bar stays one second after the pointer leaves it; with reduced motion the strip shows without bounce or ripple.',
     'A pointer pick, click or click away gives focus back to what held it before the bar, or leaves it on the body; keyboard use keeps focus on the bar.',
     'The main menu hamburger turns into an X while its menu is open; no other menu button in Tessera does.',
     'view moves the View sub-menu to a group and position of menu; view={false} hides it, and the main menu then lists pin and full screen while the bar tucks them away.',

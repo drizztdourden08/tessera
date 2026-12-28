@@ -7,6 +7,7 @@ import { usePeek } from './behavior/usePeek';
 import { usePointerFocusBack } from './behavior/usePointerFocusBack';
 import { useTitleBarLayout } from './behavior/useTitleBarLayout';
 import { TitleBarPeekCue } from './sub-components/TitleBarPeekCue';
+import { TitleBarPeekStrip } from './sub-components/TitleBarPeekStrip';
 import { WindowControls } from './sub-components/WindowControls';
 import { WindowTitleBarBrand } from './sub-components/WindowTitleBarBrand';
 import { WindowTitleBarStart } from './sub-components/WindowTitleBarStart';
@@ -26,7 +27,7 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
     onMenuOpenChange?.(open);
   };
   const away = concealed || fullscreen;
-  const { peeking, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
+  const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
   const focusBack = usePointerFocusBack(barRef, returnRef, menus.anyOpen);
   const shown = (peek ?? peeking) || focused || menus.anyOpen;
 
@@ -50,6 +51,7 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
 
   return (
     <>
+      {away && <TitleBarPeekStrip shown={hinting && !shown} />}
       {away && <TitleBarPeekCue shown={shown} handlers={handlers} />}
       {bar}
     </>

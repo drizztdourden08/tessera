@@ -14,14 +14,19 @@ import type { Peek } from './usePeek.type';
 const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow: boolean, menuOpen = false): Peek => {
   const [peeking, setPeeking] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [hinting, setHinting] = useState(false);
   const returnRef = useRef<Element | null>(null);
   const timer: HideTimer = useRef(undefined);
+  const hintTimer: HideTimer = useRef(undefined);
   const inside = useRef(false);
   const handling = tucked && !menuOpen;
   useAltReveal(handling, barRef, returnRef);
-  usePeekZone({ tucked, follow, menuOpen, barRef, timer, setPeeking });
+  usePeekZone({ tucked, follow, menuOpen, barRef, timer, setPeeking, hintTimer, setHinting });
   usePeekMenuClose({ tucked, menuOpen, inside, timer, setPeeking });
-  useEffect(() => () => cancelHide(timer), []);
+  useEffect(() => () => {
+    cancelHide(timer);
+    cancelHide(hintTimer);
+  }, []);
 
   const onBlur = (event: FocusEvent<HTMLElement>) => {
     if (focusLeft(event)) setFocused(false);
@@ -38,6 +43,7 @@ const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow:
 
   return {
     peeking,
+    hinting,
     focused,
     returnRef,
     handlers: {

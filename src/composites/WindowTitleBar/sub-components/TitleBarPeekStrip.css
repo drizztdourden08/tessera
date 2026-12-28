@@ -1,0 +1,64 @@
+/* @layer renderer-components @kind style */
+.window-title-bar__strip {
+  position: absolute;
+  z-index: var(--z-title-bar);
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: var(--size-4);
+  border-block-end: var(--border-width-thin) solid var(--c-warning);
+  background: var(--c-chrome);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
+}
+
+.window-title-bar__strip--shown {
+  opacity: 1;
+  transform: none;
+  animation: title-bar-strip-drop var(--duration-slow) var(--ease-out);
+}
+
+.window-title-bar__strip--shown::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  height: var(--size-24);
+  background: radial-gradient(50% 100% at 50% 0%, var(--c-warning-soft), transparent);
+  opacity: 0;
+  animation: title-bar-strip-ripple var(--duration-icon-pop) var(--ease-out);
+}
+
+@keyframes title-bar-strip-drop {
+  0% { transform: translateY(-100%); }
+  70% { transform: translateY(var(--size-2)); }
+  100% { transform: none; }
+}
+
+@keyframes title-bar-strip-ripple {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-title-bar__strip {
+    transform: none;
+    transition: none;
+  }
+
+  .window-title-bar__strip--shown {
+    animation: none;
+  }
+
+  .window-title-bar__strip--shown::after {
+    content: none;
+  }
+}

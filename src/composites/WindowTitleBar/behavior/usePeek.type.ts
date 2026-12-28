@@ -3,6 +3,7 @@ import type { FocusEventHandler, KeyboardEventHandler, MouseEventHandler, RefObj
 
 interface Peek {
   peeking: boolean;
+  hinting: boolean;
   focused: boolean;
   returnRef: RefObject<Element | null>;
   handlers: {
