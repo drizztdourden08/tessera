@@ -16,7 +16,7 @@ const outside = {};
 
 const setup = (follow = true, lingerMs = undefined) => {
   const { listeners, ref } = fakeBar();
-  const peek = mountHook(() => usePeek(true, ref, follow, false, lingerMs));
+  const peek = mountHook(() => usePeek(true, ref, follow, { lingerMs }));
   const move = (clientY) => peek.act(() => listeners.mousemove?.({ target: outside, clientY }));
   const wait = (ms) => {
     vi.advanceTimersByTime(ms);

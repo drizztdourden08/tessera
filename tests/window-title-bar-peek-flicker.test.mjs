@@ -18,7 +18,7 @@ describe('K1 a bar with an open menu stays where it is', { tags: ['critical'] },
 
 const setup = (menuOpen = false) => {
   const { listeners, bar, ref } = fakeBar();
-  const peek = mountHook(() => usePeek(true, ref, true, menuOpen));
+  const peek = mountHook(() => usePeek(true, ref, true, { menuOpen }));
   const move = (target, clientY) => peek.act(() => listeners.mousemove({ target, clientY }));
   return { peek, bar, move, handlers: () => peek.current.handlers, listeners, ref };
 };
@@ -125,7 +125,7 @@ describe('K1 the peek and its open menus', { tags: ['critical'] }, () => {
     const rig = setup();
     rig.move(outside, ZONE);
     rig.peek.act(() => rig.handlers().onMouseEnter());
-    rig.peek.rerender(() => usePeek(true, rig.ref, true, true));
+    rig.peek.rerender(() => usePeek(true, rig.ref, true, { menuOpen: true }));
     return rig;
   };
 
@@ -142,7 +142,7 @@ describe('K1 the peek and its open menus', { tags: ['critical'] }, () => {
   it('starts the timer when the menu closes with the pointer outside the bar', () => {
     const rig = withMenu();
     rig.peek.act(() => rig.handlers().onMouseLeave());
-    rig.peek.rerender(() => usePeek(true, rig.ref, true, false));
+    rig.peek.rerender(() => usePeek(true, rig.ref, true, { menuOpen: false }));
     expect(vi.getTimerCount()).toBe(1);
     vi.advanceTimersByTime(PEEK_LINGER_MS.concealed);
     rig.peek.act(() => undefined);
@@ -151,7 +151,7 @@ describe('K1 the peek and its open menus', { tags: ['critical'] }, () => {
 
   it('starts no timer when the menu closes with the pointer on the bar', () => {
     const rig = withMenu();
-    rig.peek.rerender(() => usePeek(true, rig.ref, true, false));
+    rig.peek.rerender(() => usePeek(true, rig.ref, true, { menuOpen: false }));
     expect(vi.getTimerCount()).toBe(0);
     expect(rig.peek.current.peeking).toBe(true);
   });

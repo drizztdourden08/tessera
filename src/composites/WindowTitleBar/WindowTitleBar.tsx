@@ -30,7 +30,7 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
   };
   const away = concealed || fullscreen;
   const { strip, lingerMs } = peekMode(props);
-  const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen, lingerMs);
+  const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, { menuOpen: menus.anyOpen, lingerMs });
   const focusBack = usePointerFocusBack(barRef, returnRef, menus.anyOpen);
   const shown = barShown(peek, peeking, focused, menus.anyOpen);
 

@@ -10,9 +10,11 @@ import { scheduleHide } from './schedule-hide';
 import { useAltReveal } from './useAltReveal';
 import { usePeekMenuClose } from './usePeekMenuClose';
 import { usePeekZone } from './usePeekZone';
+import type { PeekOptions } from './peek-options.type';
 import type { Peek } from './usePeek.type';
 
-const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow: boolean, menuOpen = false, lingerMs = PEEK_LINGER_MS.concealed): Peek => {
+const usePeek = (tucked: boolean, barRef: RefObject<HTMLElement | null>, follow: boolean, options: PeekOptions = {}): Peek => {
+  const { menuOpen = false, lingerMs = PEEK_LINGER_MS.concealed } = options;
   const [peeking, setPeeking] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hinting, setHinting] = useState(false);
