@@ -27,6 +27,12 @@
   scrollbar-gutter: stable both-edges;
 }
 
+@media (pointer: coarse) {
+  .scroll-area--both-gutter {
+    scrollbar-gutter: auto;
+  }
+}
+
 .scroll-area[data-overflow~='x'] {
   overscroll-behavior-x: contain;
 }

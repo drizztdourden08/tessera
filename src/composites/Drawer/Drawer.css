@@ -28,8 +28,14 @@
   background: var(--c-surface);
   border: var(--border-width-thin) solid var(--c-border);
   box-shadow: var(--shadow-lg);
-  transition: transform var(--duration-normal) var(--ease-standard);
+  visibility: hidden;
+  transition: transform var(--duration-normal) var(--ease-standard), visibility var(--duration-normal) step-end;
   will-change: transform;
+}
+
+.drawer--open .drawer__panel {
+  visibility: visible;
+  transition: transform var(--duration-normal) var(--ease-standard), visibility var(--duration-normal) step-start;
 }
 
 .drawer__header {
