@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { DialogShell } from '../../DialogShell';
 import { WizardExitGuard } from '../WizardExitGuard/WizardExitGuard';
-import { useWizardExit } from '../WizardExitGuard/behavior/useWizardExit';
 import { useBusyWizard } from '../Wizard/behavior/useBusyWizard';
+import { useLeaveWizard } from '../Wizard/behavior/useLeaveWizard';
 import { WizardContent } from '../Wizard/sub-components/WizardContent';
 import type { WizardValues } from '../wizard.type';
 import { wizardDialogClass } from './behavior/dialog-class';
@@ -12,13 +12,13 @@ import './WizardDialog.css';
 const WizardDialog = <V extends WizardValues>(props: WizardDialogProps<V>) => {
   const { open, onExit, title, headerExtra, size = 'wide', className = '', id, data, busy, wizard: source, ...frame } = props;
   const wizard = useBusyWizard(source, busy);
-  const exit = useWizardExit({ dirty: wizard.dirty, busy: wizard.busy, onExit });
+  const exit = useLeaveWizard(wizard, onExit);
   const close = () => {
     if (!exit.guard.open) exit.requestExit();
   };
   return (
     <>
-      <DialogShell open={open} onClose={close} dismissable={!wizard.busy} title={title} headerExtra={headerExtra} className={wizardDialogClass(size, className)} id={id} data={data}>
+      <DialogShell open={open} onClose={close} title={title} headerExtra={headerExtra} className={wizardDialogClass(size, className)} id={id} data={data}>
         <WizardContent {...frame} wizard={wizard} onCancel={exit.requestExit} showTitle={false} />
       </DialogShell>
       <WizardExitGuard {...exit.guard} />

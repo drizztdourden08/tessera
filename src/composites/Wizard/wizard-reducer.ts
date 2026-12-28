@@ -20,6 +20,8 @@ const wizardReducer = <V extends WizardValues>(state: WizardState<V>, action: Wi
       return { ...state, busy: true, errors: {} };
     case 'finish-end':
       return { ...state, busy: false, finished: action.error === null, errors: withError(state.errors, action.id, action.error) };
+    case 'finish-abandon':
+      return { ...state, busy: false };
     case 'reset':
       return { currentId: action.currentId, visited: [action.currentId], errors: {}, values: action.values, busy: false, finished: false };
     default:

@@ -20,6 +20,7 @@ interface PatternSlotSpec {
   wrap?: boolean;
   clock?: 12 | 24;
   control?: PatternSlotControl;
+  panelOff?: boolean;
   choices?: readonly string[];
   list?: string;
   flag?: boolean;

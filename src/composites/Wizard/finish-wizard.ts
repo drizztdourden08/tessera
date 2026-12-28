@@ -13,8 +13,12 @@ const finishWizard = async <V extends WizardValues>(run: FinishRun<V>): Promise<
     dispatch({ type: 'error', id: blocked.id, error: stepProblem(blocked, state.values) });
     return;
   }
+  const controller = new AbortController();
+  if (run.slot) run.slot.current = controller;
   dispatch({ type: 'finish-start' });
-  const outcome = await settleFinish(onFinish, state.values, fallback);
+  const outcome = await settleFinish(onFinish, state.values, fallback, controller.signal);
+  if (controller.signal.aborted) return;
+  if (run.slot) run.slot.current = null;
   dispatch({ type: 'finish-end', id: view.current.id, error: outcome.success ? null : outcome.error });
   if (outcome.success) onFinished?.(outcome.id);
 };

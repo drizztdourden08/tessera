@@ -36,7 +36,7 @@ interface WizardStepDef<V extends WizardValues> {
 interface WizardOptions<V extends WizardValues> {
   steps: readonly WizardStepDef<V>[];
   initialValues: V;
-  onFinish: (values: V) => Promise<CreateOutcome>;
+  onFinish: (values: V, signal: AbortSignal) => Promise<CreateOutcome>;
   onFinished?: (id: string) => void;
 }
 
@@ -55,6 +55,7 @@ type WizardAction<V extends WizardValues> =
   | { type: 'error'; id: string; error: string | null }
   | { type: 'finish-start' }
   | { type: 'finish-end'; id: string; error: string | null }
+  | { type: 'finish-abandon' }
   | { type: 'reset'; values: V; currentId: string };
 
 interface WizardView<V extends WizardValues> {
@@ -85,6 +86,7 @@ interface WizardApi<V extends WizardValues> extends WizardView<V> {
   goBack: () => void;
   goTo: (id: string, options?: WizardGoOptions) => void;
   finish: () => Promise<void>;
+  abandon: () => void;
   reset: () => void;
 }
 

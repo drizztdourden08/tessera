@@ -66,7 +66,7 @@ const Overview = overviewStory({
   points: [
     'It takes the same step definitions and props as [Wizard], plus `open`.',
     'Close, [[Esc]] and a click on the backdrop ask first when there is unsaved input.',
-    'None of them close the dialog while the finish runs, or while `busy` is set.',
+    'They work while the finish runs or `busy` is set too, and leaving aborts the signal `onFinish` was given.',
     '`size` is `md`, `wide` (the default), `lg` or `xl`, from 640 to 1024 px.',
   ],
   instead: '[Wizard] for steps inside a screen instead of over it.',

@@ -5,6 +5,12 @@ import type { SlotPanel } from './slot-panel.type';
 const controlOf = (slot: PatternSlotSpec): PatternSlotControl =>
   slot.control ?? (slot.min !== undefined && slot.max !== undefined ? 'slider' : 'stepper');
 
+const numberPanelOf = (slot: PatternSlotSpec): SlotPanel => {
+  if (slot.panelOff === true) return 'none';
+  if (slot.type === 'number') return controlOf(slot);
+  return controlOf(slot) === 'slider' ? 'slider' : 'spin';
+};
+
 const panelOf = (slot: PatternSlotSpec): SlotPanel => {
   switch (slot.type) {
     case 'hour':
@@ -17,9 +23,8 @@ const panelOf = (slot: PatternSlotSpec): SlotPanel => {
     case 'text':
       return 'none';
     case 'decimal':
-      return controlOf(slot) === 'slider' ? 'slider' : 'spin';
     case 'number':
-      return controlOf(slot);
+      return numberPanelOf(slot);
   }
 };
 

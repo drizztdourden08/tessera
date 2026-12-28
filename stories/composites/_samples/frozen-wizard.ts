@@ -35,6 +35,7 @@ const frozenWizard = <V extends object>(
     goBack: noop,
     goTo: noop,
     finish: () => Promise.resolve(),
+    abandon: noop,
     reset: noop,
     ...extra,
   };

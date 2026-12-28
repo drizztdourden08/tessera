@@ -8,7 +8,6 @@ const withBusy = <V extends WizardValues>(wizard: WizardApi<V>, busy: boolean): 
     busy: true,
     canGoTo: () => false,
     goNext: () => undefined,
-    goBack: () => undefined,
     goTo: (id, options) => {
       if (options?.force === true) wizard.goTo(id, options);
     },

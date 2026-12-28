@@ -9,6 +9,9 @@ const caseKeys = (aliases: PatternAliases, slot: PatternSlotSpec): PatternAliase
 const allowedOf = (chars: string | ReadonlySet<string> | undefined, slot: PatternSlotSpec): ReadonlySet<string> | undefined =>
   chars === undefined ? undefined : new Set([...chars].map((char) => withCase(char, slot)));
 
+const withoutPanel = (slot: PatternSlotSpec, setup: PatternSetup): PatternSlotSpec =>
+  setup.slots?.[slot.name]?.slider === false ? { ...slot, panelOff: true } : slot;
+
 const ruledSlot = (slot: PatternSlotSpec, setup: PatternSetup): PatternSlotSpec => {
   const config = setup.slots?.[slot.name];
   const aliases = { ...setup.aliases, ...config?.aliases };
@@ -21,7 +24,7 @@ const ruledPart = (part: PatternPart, ruled: ReadonlyMap<PatternSlotSpec, Patter
   part.kind === 'slot' ? { ...part, slot: ruled.get(part.slot) ?? part.slot } : part;
 
 const applyRules = (parsed: ParsedPattern, setup: PatternSetup): ParsedPattern => {
-  const ruled = new Map(parsed.slots.map((slot) => [slot, ruledSlot(slot, setup)] as const));
+  const ruled = new Map(parsed.slots.map((slot) => [slot, withoutPanel(ruledSlot(slot, setup), setup)] as const));
   return { ...parsed, slots: [...ruled.values()], parts: parsed.parts.map((part) => ruledPart(part, ruled)) };
 };
 

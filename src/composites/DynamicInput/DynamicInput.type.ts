@@ -25,6 +25,7 @@ interface PatternSlotConfig {
   placeholder?: string;
   chars?: string | ReadonlySet<string>;
   aliases?: PatternAliases;
+  slider?: boolean;
   validate?: (value: PatternSlotValue) => PatternRuleMessage;
 }
 

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { DynamicInput, parsePattern } from '../src/composites/DynamicInput';
 import { applyRules } from '../src/composites/DynamicInput/behavior/apply-rules';
 import { checkPattern } from '../src/composites/DynamicInput/behavior/check-pattern';
+import { panelOf } from '../src/composites/DynamicInput/behavior/panel-of';
 import { separatorKey } from '../src/composites/DynamicInput/behavior/separator-key';
 import { textKind } from '../src/composites/DynamicInput/behavior/text-kind';
 
@@ -191,5 +192,21 @@ describe('K1 a partly filled text slot', { tags: ['critical'] }, () => {
     const html = render({ value: { code: 'AB1' }, slots: { code: { validate: () => 'Not that.' } } });
     expect(html).toContain('Not that.');
     expect(html).not.toContain('Enter all 6 characters.');
+  });
+});
+
+describe('K1 a number slot without its panel', { tags: ['critical'] }, () => {
+  const off = { slots: { v: { slider: false } } };
+
+  it('opens a panel unless slider is false', () => {
+    expect(panelOf(ruled('{v:number 0..10}'))).toBe('slider');
+    expect(panelOf(ruled('{v:number 0..10}', { slots: { v: { slider: true } } }))).toBe('slider');
+    expect(panelOf(ruled('{v:number 0..10}', off))).toBe('none');
+    expect(panelOf(ruled('{v:number}', off))).toBe('none');
+    expect(panelOf(ruled('{v:decimal 2 0..10}', off))).toBe('none');
+  });
+
+  it('leaves the other slot kinds their panels', () => {
+    expect(panelOf(ruled('{v:minute}', off))).toBe('time');
   });
 });
