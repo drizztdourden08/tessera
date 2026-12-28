@@ -14,7 +14,7 @@ interface StudioLayoutBar {
   level?: HeadingLevel;
 }
 
-type StudioLayoutPanel = Omit<SidePanelProps, 'side' | 'containers' | 'className'> & { content: ReactNode };
+type StudioLayoutPanel = Omit<SidePanelProps, 'side' | 'containers' | 'className'> & { content: ReactNode; contentTitle?: string | null };
 
 interface StudioLayoutProps {
   editorLabel: string;

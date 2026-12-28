@@ -7,7 +7,7 @@ const usage = {
   avoidWhen: [{ case: 'Content needs a card surface, outline or interactive state.', use: 'Card' }],
   rules: [
     'Pass title for the heading and children for the body.',
-    'The title is always shown above the body without a card surface or border.',
+    'The title is shown above the body without a card surface or border; a null title with no action draws no heading.',
     'Pass sublabel for a muted label right after the title; it shrinks first, then the title, and a clipped one shows in a Tooltip.',
     'Pass surface glass to draw the section as a translucent acrylic panel with an edge highlight and shadow; the default solid stays unframed.',
     'Pass action for a control in the header.',
