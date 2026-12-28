@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.148.0
+
+### Minor Changes
+
+- 887e9bd: A concealed WindowTitleBar now drops a thin gold-edged strip with a soft ripple when the pointer moves. The full bar stays one second after the pointer leaves.
+
 ## 0.147.3
 
 ### Patch Changes
