@@ -1,6 +1,6 @@
 # Tessera components
 
-One line per component. 152 of 260 have their usage written; a linked name opens its page.
+One line per component. 154 of 262 have their usage written; a linked name opens its page.
 
 ## Primitives
 
@@ -95,6 +95,7 @@ One line per component. 152 of 260 have their usage written; a linked name opens
 - `Tooltip`: usage not written yet. Import from `@drizztdourden08/tessera`.
 - [TypeMark](components/TypeMark.md): A small tinted tile that holds an icon in a colour, to mark the type of an item, such as a bug or a story. Import from `@drizztdourden08/tessera`.
 - `VolumeIcon`: usage not written yet. Import from `@drizztdourden08/tessera`.
+- [WebFrame](components/WebFrame.md): A web page shown in a frame that fills its box. Import from `@drizztdourden08/tessera`.
 
 ## Composites
 
@@ -167,6 +168,7 @@ One line per component. 152 of 260 have their usage written; a linked name opens
 - [ListDetail](components/ListDetail.md): An ItemList beside the editor of the picked item, that asks before a pick, New or Back throws unsaved edits away. Import from `@drizztdourden08/tessera`.
 - [ListDetailLayout](components/ListDetailLayout.md): The two panes of a list and detail screen: the list on the left and the detail of the picked item beside it, each on its own surface. Import from `@drizztdourden08/tessera`.
 - `ListItemRow`: usage not written yet. Import from `@drizztdourden08/tessera`.
+- [LivePreview](components/LivePreview.md): A live web page drawn at its own page size and scaled down to fit the width of its box. Import from `@drizztdourden08/tessera`.
 - [LoadError](components/LoadError.md): What to show when something fails to load: one plain sentence, a Retry button and the raw error behind Details. Import from `@drizztdourden08/tessera`.
 - [LogPanel](components/LogPanel.md): A running log, such as a server log or a simulation trace, in one framed box with search, filters, a line count and Copy all. Import from `@drizztdourden08/tessera`.
 - [Markdown](components/Markdown.md): Shows a Markdown text, such as the release note of a version, as formatted text drawn with Tessera parts: headings, paragraphs, lists, task lists, tables, bold, italic, strikethrough, links, inline code, code blocks, quotes and rules. Raw HTML is dropped. Import from `@drizztdourden08/tessera`.

@@ -33,7 +33,7 @@ const ReportPane = ({ url }: { url: string }) => (
   </Box>
 );
 `,
-  propsHash: '',
+  propsHash: 'b3cdd7d1d04fbe9d',
 } satisfies ComponentUsage;
 
 export { usage };

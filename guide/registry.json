@@ -921,6 +921,21 @@
               "PairedTree"
             ]
           },
+          "a web page in a frame": {
+            "question": "At what size?",
+            "answers": {
+              "at the size of its box": {
+                "components": [
+                  "WebFrame"
+                ]
+              },
+              "at its own page size, scaled to fit": {
+                "components": [
+                  "LivePreview"
+                ]
+              }
+            }
+          },
           "a headline number that does one thing": {
             "components": [
               "ActionTile"
@@ -6513,6 +6528,94 @@
         "@drizztdourden08/tessera/primitives"
       ],
       "usage": false
+    },
+    {
+      "name": "WebFrame",
+      "tier": "primitives",
+      "source": "src/primitives/WebFrame/WebFrame.tsx",
+      "imports": [
+        "@drizztdourden08/tessera",
+        "@drizztdourden08/tessera/primitives"
+      ],
+      "usage": true,
+      "job": "A web page shown in a frame that fills its box.",
+      "useWhen": [
+        "A screen shows another web page inside itself, at the size of the space it has, such as a help page or a local report.",
+        "The page inside should lay itself out for the width of the box, as a narrow window would."
+      ],
+      "avoidWhen": [
+        {
+          "case": "The page is made for one fixed size and must be seen whole in a smaller box, such as a stream overlay.",
+          "use": "LivePreview"
+        },
+        {
+          "case": "The content is a video file or a stream.",
+          "use": "Video"
+        }
+      ],
+      "rules": [
+        "Give title a short name of the page; a screen reader reads it for the frame.",
+        "Give the box a height, since the frame takes the size of its parent.",
+        "Set sandbox for a page you do not trust; without it the page runs with all its rights.",
+        "onLoad runs when the frame has loaded. A browser rarely reports a failed page, so onError is not a check that the page is healthy."
+      ],
+      "a11y": [
+        "The title is required and is the accessible name of the frame.",
+        "The page inside keeps its own focus order."
+      ],
+      "tree": {
+        "path": [
+          "data",
+          "a web page in a frame",
+          "at the size of its box"
+        ],
+        "rule": "WebFrame lays the page out at the size of the box; LivePreview draws it at its own size and scales it."
+      },
+      "example": "import { Box, WebFrame } from '@drizztdourden08/tessera';\n\nconst ReportPane = ({ url }: { url: string }) => (\n  <Box className=\"report-pane\">\n    <WebFrame src={url} title=\"Run report\" sandbox=\"allow-scripts\" />\n  </Box>\n);\n",
+      "propsHash": "b3cdd7d1d04fbe9d",
+      "props": {
+        "own": [
+          {
+            "name": "src",
+            "optional": false,
+            "text": "string"
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "text": "string"
+          },
+          {
+            "name": "onLoad",
+            "optional": true,
+            "text": "() => void"
+          },
+          {
+            "name": "onError",
+            "optional": true,
+            "text": "() => void"
+          },
+          {
+            "name": "ref",
+            "optional": true,
+            "text": "Ref<HTMLIFrameElement>"
+          }
+        ],
+        "inherited": {
+          "count": 290,
+          "from": [
+            "AriaAttributes",
+            "DOMAttributes",
+            "HTMLAttributes",
+            "IframeHTMLAttributes"
+          ],
+          "extends": [
+            "Omit<IframeHTMLAttributes<HTMLIFrameElement>, 'src' | 'title' | 'onLoad' | 'onError'>"
+          ]
+        }
+      },
+      "tokens": [],
+      "parts": []
     },
     {
       "name": "ActionBar",
@@ -14770,6 +14873,108 @@
         "@drizztdourden08/tessera/composites"
       ],
       "usage": false
+    },
+    {
+      "name": "LivePreview",
+      "tier": "composites",
+      "source": "src/composites/LivePreview/LivePreview.tsx",
+      "imports": [
+        "@drizztdourden08/tessera",
+        "@drizztdourden08/tessera/composites"
+      ],
+      "usage": true,
+      "job": "A live web page drawn at its own page size and scaled down to fit the width of its box.",
+      "useWhen": [
+        "A screen shows what a page of a fixed size looks like, such as a 1920 by 1080 stream overlay in a settings pane.",
+        "The user should see the page live while they change its settings."
+      ],
+      "avoidWhen": [
+        {
+          "case": "The page should lay itself out for the size of the box.",
+          "use": "WebFrame"
+        },
+        {
+          "case": "A still picture is enough.",
+          "use": "Image"
+        }
+      ],
+      "rules": [
+        "Pass width and height as the page size the page is made for, not the size on screen.",
+        "It takes the width of its parent and keeps the ratio of the page; it never draws the page larger than its own size.",
+        "Set checker for a page with see-through areas, so they read as empty.",
+        "A new src loads afresh and shows the loading state again. An empty src shows the error state."
+      ],
+      "a11y": [
+        "The title is required and names the frame for a screen reader.",
+        "Loading is a status with a visible label, and the error sentence is an alert."
+      ],
+      "tree": {
+        "path": [
+          "data",
+          "a web page in a frame",
+          "at its own page size, scaled to fit"
+        ],
+        "rule": "LivePreview keeps the page at one fixed size and scales it; WebFrame lays it out at the size of the box."
+      },
+      "example": "import { LivePreview } from '@drizztdourden08/tessera';\n\nconst OverlayPreview = ({ url }: { url: string }) => (\n  <LivePreview src={url} title=\"Stream overlay\" width={1920} height={1080} checker />\n);\n",
+      "propsHash": "6e372917000d2c89",
+      "props": {
+        "own": [
+          {
+            "name": "src",
+            "optional": false,
+            "text": "string"
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "text": "string"
+          },
+          {
+            "name": "width",
+            "optional": false,
+            "text": "number"
+          },
+          {
+            "name": "height",
+            "optional": false,
+            "text": "number"
+          },
+          {
+            "name": "checker",
+            "optional": true,
+            "text": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "text": "string"
+          }
+        ],
+        "inherited": {
+          "count": 0,
+          "from": [],
+          "extends": []
+        }
+      },
+      "tokens": [
+        "--c-checker-a",
+        "--c-checker-b",
+        "--c-text",
+        "--checker-size",
+        "--live-preview-h",
+        "--live-preview-ratio",
+        "--live-preview-scale",
+        "--live-preview-w",
+        "--space-xs"
+      ],
+      "gallery": {
+        "title": "Composites · Content/LivePreview",
+        "route": "#/story/composites-livepreview--overview",
+        "file": "stories/composites/LivePreview.stories.tsx"
+      },
+      "parts": []
     },
     {
       "name": "LoadError",

@@ -31,7 +31,7 @@ const OverlayPreview = ({ url }: { url: string }) => (
   <LivePreview src={url} title="Stream overlay" width={1920} height={1080} checker />
 );
 `,
-  propsHash: '',
+  propsHash: '6e372917000d2c89',
 } satisfies ComponentUsage;
 
 export { usage };
