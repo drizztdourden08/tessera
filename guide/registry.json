@@ -25489,7 +25489,11 @@
         "Keep the actions few: narrow windows move them into the main menu, then shrink the brand.",
         "While concealed or full screen, a labelled handle at the top edge says how to show the bar; it fades while the bar peeks.",
         "While concealed or full screen, a pointer move drops a thin gold-edged strip at the top, which fades when the pointer rests.",
-        "A peeked bar stays one second after the pointer leaves it; with reduced motion the strip shows without bounce or ripple.",
+        "peekStrip turns that strip off per mode, such as peekStrip={{ fullscreen: false }}; both are on by default, and the handle stays.",
+        "Override --title-bar-strip-edge and --title-bar-strip-ripple to recolour the strip.",
+        "A peeked bar stays after the pointer leaves it, 1000 ms while concealed and 400 ms in full screen; peekLinger sets either in milliseconds.",
+        "A window both concealed and full screen takes the full screen values of peekStrip and peekLinger.",
+        "With reduced motion the strip shows without bounce or ripple.",
         "A pointer pick, click or click away gives focus back to what held it before the bar, or leaves it on the body; keyboard use keeps focus on the bar.",
         "The main menu hamburger turns into an X while its menu is open; no other menu button in Tessera does.",
         "view moves the View sub-menu to a group and position of menu; view={false} hides it, and the main menu then lists pin and full screen while the bar tucks them away.",
@@ -25516,7 +25520,7 @@
         "rule": "WindowTitleBar is the one title bar of a frameless window, with the same brand, menu and controls in every app."
       },
       "example": "import { WindowTitleBar } from '@drizztdourden08/tessera';\nimport type { MenuGroup, WindowControl, WindowTitleBarAction } from '@drizztdourden08/tessera';\n\ninterface AppTitleBarProps {\n  menu: MenuGroup[];\n  grouped: boolean;\n  maximized: boolean;\n  onGroup: (grouped: boolean) => void;\n  onSearch: () => void;\n  onControl: (control: WindowControl) => void;\n}\n\nconst AppTitleBar = ({ menu, grouped, maximized, onGroup, onSearch, onControl }: AppTitleBarProps) => {\n  const actions: WindowTitleBarAction[] = [\n    { id: 'search', icon: 'search', label: 'Search', shortcut: 'Ctrl+K', tone: 'primary', onSelect: onSearch },\n    {\n      id: 'group',\n      icon: 'group',\n      label: 'Window group',\n      bar: 'dropdown',\n      tone: grouped ? 'info' : undefined,\n      effect: grouped ? 'ping' : undefined,\n      groups: [{\n        id: 'group',\n        items: [\n          { id: 'alone', kind: 'radio', label: 'No group', checked: !grouped, onSelect: () => onGroup(false) },\n          { id: 'grouped', kind: 'radio', label: 'Group with the main window', checked: grouped, onSelect: () => onGroup(true) },\n        ],\n      }],\n    },\n  ];\n  return <WindowTitleBar title=\"Brock\" menu={menu} actions={actions} maximized={maximized} onControl={onControl} />;\n};\n",
-      "propsHash": "07a64ee9a745ff49",
+      "propsHash": "c56bb635be3e26c1",
       "props": {
         "own": [
           {
@@ -25612,6 +25616,16 @@
             "text": "boolean"
           },
           {
+            "name": "peekStrip",
+            "optional": true,
+            "text": "WindowTitleBarPeekStrip"
+          },
+          {
+            "name": "peekLinger",
+            "optional": true,
+            "text": "WindowTitleBarPeekLinger"
+          },
+          {
             "name": "className",
             "optional": true,
             "text": "string",
@@ -25641,7 +25655,6 @@
         "--c-text",
         "--c-text-dim",
         "--c-warning",
-        "--c-warning-soft",
         "--duration-fast",
         "--duration-icon-pop",
         "--duration-normal",
@@ -25667,6 +25680,8 @@
         "--space-sm",
         "--space-xs",
         "--text-sm",
+        "--title-bar-strip-edge",
+        "--title-bar-strip-ripple",
         "--titlebar-height",
         "--tracking-caps",
         "--tracking-wide",

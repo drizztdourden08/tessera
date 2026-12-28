@@ -81,7 +81,7 @@ const AppTitleBar = ({ menu, grouped, maximized, onGroup, onSearch, onControl }:
   return <WindowTitleBar title="Brock" menu={menu} actions={actions} maximized={maximized} onControl={onControl} />;
 };
 `,
-  propsHash: '07a64ee9a745ff49',
+  propsHash: 'c56bb635be3e26c1',
 } satisfies ComponentUsage;
 
 export { usage };
