@@ -78,7 +78,9 @@
   font-size: var(--stat-tile-value);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-semi);
-  line-height: 1;
+  line-height: var(--leading-tight);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .stat-tile__unit {
