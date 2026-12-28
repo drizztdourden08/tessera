@@ -358,6 +358,8 @@ input, select {
     --c-focus:          var(--c-primary);
     --c-selected:       color-mix(in srgb, var(--p-primary) 12%, transparent);
     --c-volume-wave:    var(--c-primary);
+    --title-bar-strip-edge: var(--c-warning);
+    --title-bar-strip-ripple: var(--c-warning-soft);
     --c-secondary:        var(--p-secondary);
     --c-secondary-bright: color-mix(in oklab, var(--p-secondary), var(--c-lift) 22%);
     --c-secondary-dim:    color-mix(in oklab, var(--p-secondary) 18%, var(--c-bg));

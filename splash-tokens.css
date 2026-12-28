@@ -265,6 +265,8 @@
   --c-focus: #8a8a96;
   --c-selected: #8a8a961f;
   --c-volume-wave: #8a8a96;
+  --title-bar-strip-edge: #e0b341;
+  --title-bar-strip-ripple: #e0b34124;
   --c-secondary: #6e6e7a;
   --c-secondary-bright: #8c8c96;
   --c-secondary-dim: #030304;
@@ -734,6 +736,8 @@
   --c-focus: #7c4dff;
   --c-selected: #7c4dff1f;
   --c-volume-wave: #7c4dff;
+  --title-bar-strip-edge: #e9b949;
+  --title-bar-strip-ripple: #e9b94924;
   --c-secondary: #ece6ff;
   --c-secondary-bright: #f0ecff;
   --c-secondary-dim: #0f0f12;
@@ -882,6 +886,8 @@
   --c-focus: #f0862b;
   --c-selected: #f0862b1f;
   --c-volume-wave: #f0862b;
+  --title-bar-strip-edge: #e6c23a;
+  --title-bar-strip-ripple: #e6c23a24;
   --c-secondary: #b9babc;
   --c-secondary-bright: #c8c9ca;
   --c-secondary-dim: #09090a;
@@ -1030,6 +1036,8 @@
   --c-focus: #e0245e;
   --c-selected: #e0245e1f;
   --c-volume-wave: #e0245e;
+  --title-bar-strip-edge: #e9b949;
+  --title-bar-strip-ripple: #e9b94924;
   --c-secondary: #7b3fe4;
   --c-secondary-bright: #9471ee;
   --c-secondary-dim: #151026;
@@ -1182,6 +1190,8 @@
   --c-focus: #d4a537;
   --c-selected: #d4a5371f;
   --c-volume-wave: #d4a537;
+  --title-bar-strip-edge: #f0b34a;
+  --title-bar-strip-ripple: #f0b34a24;
   --c-secondary: #be4340;
   --c-secondary-bright: #d16f68;
   --c-secondary-dim: #210e0b;
@@ -1280,6 +1290,8 @@
   --c-focus: #c8a84e;
   --c-selected: #c8a84e1f;
   --c-volume-wave: #c8a84e;
+  --title-bar-strip-edge: #eb9a3a;
+  --title-bar-strip-ripple: #eb9a3a24;
   --c-secondary: #4a9966;
   --c-secondary-bright: #74af86;
   --c-secondary-dim: #010603;
