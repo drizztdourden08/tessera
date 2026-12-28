@@ -51,7 +51,7 @@ const Overview = overviewStory({
     '`checker` draws a checker ground behind see-through pages.',
     'It shows a loading label until the page loads, and an error for an empty `src`.',
   ],
-  instead: '[WebFrame] for a page that lays itself out at the size of its box.',
+  instead: '`WebFrame` for a page that lays itself out at the size of its box.',
   playground: Playground,
   variants: [NoPage],
 });
