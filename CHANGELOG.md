@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.147.3
+
+### Patch Changes
+
+- ea71270: InlineEdit and useNameEdit: the Enter that commits no longer opens the field again.
+
 ## 0.147.2
 
 ### Patch Changes
