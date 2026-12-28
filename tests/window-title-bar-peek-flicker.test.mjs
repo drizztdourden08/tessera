@@ -4,6 +4,7 @@ import { titleBarClass } from '../src/composites/WindowTitleBar/behavior/title-b
 import { usePeek } from '../src/composites/WindowTitleBar/behavior/usePeek';
 import { PEEK_HIDE_MS } from '../src/composites/WindowTitleBar/WindowTitleBar.constants';
 import { mountHook } from './hook-harness.mjs';
+import { fakeBar } from './peek-bar-fixture.mjs';
 
 vi.mock('react', async (importOriginal) => ({ ...(await importOriginal()), ...(await import('./hook-harness.mjs')).hooks }));
 
@@ -16,17 +17,7 @@ describe('K1 a bar with an open menu stays where it is', { tags: ['critical'] },
 });
 
 const setup = (menuOpen = false) => {
-  const listeners = {};
-  const view = {
-    addEventListener: (type, listener) => { listeners[type] = listener; },
-    removeEventListener: (type) => { delete listeners[type]; },
-  };
-  const bar = {
-    ownerDocument: { defaultView: view },
-    parentElement: { getBoundingClientRect: () => ({ top: 0 }) },
-    contains: (node) => node === bar,
-  };
-  const ref = { current: bar };
+  const { listeners, bar, ref } = fakeBar();
   const peek = mountHook(() => usePeek(true, ref, true, menuOpen));
   const move = (target, clientY) => peek.act(() => listeners.mousemove({ target, clientY }));
   return { peek, bar, move, handlers: () => peek.current.handlers, listeners, ref };

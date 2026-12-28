@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useRef } from 'react';
 import { Box } from '../../primitives/Box';
+import { barShown } from './behavior/bar-shown';
 import { titleBarClass } from './behavior/title-bar-class';
 import { useOpenMenus } from './behavior/useOpenMenus';
 import { usePeek } from './behavior/usePeek';
@@ -29,7 +30,7 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
   const away = concealed || fullscreen;
   const { peeking, hinting, focused, returnRef, handlers } = usePeek(away, barRef, peek === undefined, menus.anyOpen);
   const focusBack = usePointerFocusBack(barRef, returnRef, menus.anyOpen);
-  const shown = (peek ?? peeking) || focused || menus.anyOpen;
+  const shown = barShown(peek, peeking, focused, menus.anyOpen);
 
   const bar = (
     <Box ref={barRef} className={titleBarClass(away, shown, className)} data-app-region={away ? 'no-drag' : 'drag'} {...handlers} {...focusBack}>
@@ -51,8 +52,12 @@ const WindowTitleBar = (props: WindowTitleBarProps) => {
 
   return (
     <>
-      {away && <TitleBarPeekStrip shown={hinting && !shown} />}
-      {away && <TitleBarPeekCue shown={shown} handlers={handlers} />}
+      {away && (
+        <>
+          <TitleBarPeekStrip shown={hinting && !shown} />
+          <TitleBarPeekCue shown={shown} handlers={handlers} />
+        </>
+      )}
       {bar}
     </>
   );

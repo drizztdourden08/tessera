@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePeek } from '../src/composites/WindowTitleBar/behavior/usePeek';
 import { PEEK_HIDE_MS, PEEK_HINT_IDLE_MS } from '../src/composites/WindowTitleBar/WindowTitleBar.constants';
 import { mountHook } from './hook-harness.mjs';
+import { fakeBar } from './peek-bar-fixture.mjs';
 
 vi.mock('react', async (importOriginal) => ({ ...(await importOriginal()), ...(await import('./hook-harness.mjs')).hooks }));
 
@@ -13,17 +14,7 @@ const FAR = 400;
 const outside = {};
 
 const setup = (follow = true) => {
-  const listeners = {};
-  const view = {
-    addEventListener: (type, listener) => { listeners[type] = listener; },
-    removeEventListener: (type) => { delete listeners[type]; },
-  };
-  const bar = {
-    ownerDocument: { defaultView: view },
-    parentElement: { getBoundingClientRect: () => ({ top: 0 }) },
-    contains: (node) => node === bar,
-  };
-  const ref = { current: bar };
+  const { listeners, ref } = fakeBar();
   const peek = mountHook(() => usePeek(true, ref, follow));
   const move = (clientY) => peek.act(() => listeners.mousemove?.({ target: outside, clientY }));
   const wait = (ms) => {
