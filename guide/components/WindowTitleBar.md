@@ -35,10 +35,12 @@ WindowTitleBar is the one title bar of a frameless window, with the same brand, 
 - Use bar volume for a sound level: the bar draws VolumeControl, and the main menu lists a Mute or Unmute row and a slider row named by label.
 - Use bar dropdown for an action with a few choices of its own; narrow windows fold it into the main menu as a sub-menu.
 - Keep the actions few: narrow windows move them into the main menu, then shrink the brand.
-- While concealed or full screen, a labelled handle at the top edge says how to show the bar; it fades while the bar peeks.
-- While concealed or full screen, a pointer move drops a thin gold-edged strip at the top, which fades when the pointer rests.
-- PeekStrip turns that strip off per mode, such as peekStrip={{ fullscreen: false }}; both are on by default, and the handle stays.
-- Override --title-bar-strip-edge and --title-bar-strip-ripple to recolour the strip.
+- While concealed or full screen, a pointer move drops a gold strip over the top of the content, which fades when the pointer rests.
+- PeekStrip turns that strip off per mode, such as peekStrip={{ fullscreen: false }}; both are on by default.
+- Where the strip is off, a labelled handle at the top edge says how to show the bar instead; it fades while the bar peeks.
+- The strip takes no layout space: it is fixed to the top of the window, above the page.
+- Recolour the strip with --title-bar-strip-fill, -shine, -edge, -glow and -ripple.
+- Size it with --title-bar-strip-h, -glow-size and -ripple-h; --title-bar-strip-ripple-opacity sets how strong the ripple starts.
 - A peeked bar stays after the pointer leaves it, 1000 ms while concealed and 400 ms in full screen; peekLinger sets either in milliseconds.
 - A window both concealed and full screen takes the full screen values of peekStrip and peekLinger.
 - With reduced motion the strip shows without bounce or ripple.
@@ -124,4 +126,4 @@ const AppTitleBar = ({ menu, grouped, maximized, onGroup, onSearch, onControl }:
 
 ## Tokens
 
-It draws on `--border-width-thick`, `--border-width-thin`, `--c-chrome`, `--c-chrome-border`, `--c-danger`, `--c-focus`, `--c-hover`, `--c-info`, `--c-on-danger`, `--c-primary`, `--c-secondary`, `--c-success`, `--c-tertiary`, `--c-text`, `--c-text-dim`, `--c-warning`, `--duration-fast`, `--duration-icon-pop`, `--duration-normal`, `--duration-slow`, `--duration-status-breathe`, `--ease-in-out`, `--ease-out`, `--ease-standard`, `--font-mono`, `--hamburger-icon-bar`, `--hamburger-icon-h`, `--opacity-disabled`, `--opacity-glow`, `--radius-md`, `--radius-sm`, `--size-14`, `--size-2`, `--size-20`, `--size-24`, `--size-4`, `--size-48`, `--space-md`, `--space-sm`, `--space-xs`, `--text-sm`, `--title-bar-strip-edge`, `--title-bar-strip-ripple`, `--titlebar-height`, `--tracking-caps`, `--tracking-wide`, `--transition-normal`, `--weight-medium`, `--z-panel`, `--z-title-bar`.
+It draws on `--border-width-thick`, `--border-width-thin`, `--c-chrome`, `--c-chrome-border`, `--c-danger`, `--c-focus`, `--c-hover`, `--c-info`, `--c-on-danger`, `--c-primary`, `--c-secondary`, `--c-success`, `--c-tertiary`, `--c-text`, `--c-text-dim`, `--c-warning`, `--duration-fast`, `--duration-icon-pop`, `--duration-normal`, `--duration-slow`, `--duration-status-breathe`, `--ease-in-out`, `--ease-out`, `--ease-standard`, `--font-mono`, `--hamburger-icon-bar`, `--hamburger-icon-h`, `--opacity-disabled`, `--opacity-glow`, `--radius-md`, `--radius-sm`, `--size-14`, `--size-2`, `--size-20`, `--size-48`, `--space-md`, `--space-sm`, `--space-xs`, `--text-sm`, `--title-bar-strip-edge`, `--title-bar-strip-fill`, `--title-bar-strip-glow`, `--title-bar-strip-glow-size`, `--title-bar-strip-h`, `--title-bar-strip-ripple`, `--title-bar-strip-ripple-h`, `--title-bar-strip-ripple-opacity`, `--title-bar-strip-shine`, `--titlebar-height`, `--tracking-caps`, `--tracking-wide`, `--transition-normal`, `--weight-medium`, `--z-panel`, `--z-title-bar`.

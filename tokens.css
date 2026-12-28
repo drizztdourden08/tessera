@@ -358,8 +358,11 @@ input, select {
     --c-focus:          var(--c-primary);
     --c-selected:       color-mix(in srgb, var(--p-primary) 12%, transparent);
     --c-volume-wave:    var(--c-primary);
-    --title-bar-strip-edge: var(--c-warning);
-    --title-bar-strip-ripple: var(--c-warning-soft);
+    --title-bar-strip-fill: var(--c-warning);
+    --title-bar-strip-shine: color-mix(in oklab, var(--c-warning), var(--p-pure-white) 60%);
+    --title-bar-strip-edge: color-mix(in oklab, var(--c-warning) 45%, var(--p-pure-black));
+    --title-bar-strip-glow: color-mix(in srgb, var(--c-warning) 70%, transparent);
+    --title-bar-strip-ripple: color-mix(in srgb, var(--c-warning) 80%, transparent);
     --c-secondary:        var(--p-secondary);
     --c-secondary-bright: color-mix(in oklab, var(--p-secondary), var(--c-lift) 22%);
     --c-secondary-dim:    color-mix(in oklab, var(--p-secondary) 18%, var(--c-bg));
@@ -427,6 +430,9 @@ input, select {
 @layer ds.semantic {
 :root {
   --titlebar-height: var(--size-40);
+  --title-bar-strip-h: var(--size-10);
+  --title-bar-strip-glow-size: var(--size-12);
+  --title-bar-strip-ripple-h: var(--size-64);
   --column-xs: var(--size-64);
   --column-sm: var(--size-96);
   --column-md: var(--size-160);
@@ -700,6 +706,7 @@ input, select {
   --opacity-faint:    0.5;
   --opacity-muted:    0.6;
   --opacity-glow:     0.85;
+  --title-bar-strip-ripple-opacity: 1;
 }
 }
 
