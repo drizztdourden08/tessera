@@ -1,5 +1,12 @@
 # @drizztdourden08/tessera
 
+## 0.152.0
+
+### Minor Changes
+
+- cc51098: The title bar peek strip is now easy to see: it is taller, gold with a light and a dark edge and a glow, and its ripple is much stronger. It lies over the top of the window and takes no layout space. The labelled handle now shows only in a mode where the strip is turned off. New tokens set the strip's colours, height, glow and ripple, and --title-bar-strip-edge is now the dark lower edge.
+- ba9f2ed: StudioLayout side panels no longer draw a Contents heading under their title. To upgrade, pass `contentTitle: 'Contents'` in `start` or `end` if you want it back, or any other heading. A `PanelContainer` with a null title and no action draws no heading. StudioLayout also leaves room for the fold buttons, so they no longer cover the first toolbar label or the end panel title.
+
 ## 0.151.0
 
 ### Minor Changes
