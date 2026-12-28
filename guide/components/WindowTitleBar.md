@@ -36,6 +36,8 @@ WindowTitleBar is the one title bar of a frameless window, with the same brand, 
 - Use bar dropdown for an action with a few choices of its own; narrow windows fold it into the main menu as a sub-menu.
 - Keep the actions few: narrow windows move them into the main menu, then shrink the brand.
 - While concealed or full screen, a labelled handle at the top edge says how to show the bar; it fades while the bar peeks.
+- While concealed or full screen, a pointer move drops a thin gold-edged strip at the top, which fades when the pointer rests.
+- A peeked bar stays one second after the pointer leaves it; with reduced motion the strip shows without bounce or ripple.
 - A pointer pick, click or click away gives focus back to what held it before the bar, or leaves it on the body; keyboard use keeps focus on the bar.
 - The main menu hamburger turns into an X while its menu is open; no other menu button in Tessera does.
 - View moves the View sub-menu to a group and position of menu; view={false} hides it, and the main menu then lists pin and full screen while the bar tucks them away.
@@ -116,4 +118,4 @@ const AppTitleBar = ({ menu, grouped, maximized, onGroup, onSearch, onControl }:
 
 ## Tokens
 
-It draws on `--border-width-thick`, `--border-width-thin`, `--c-chrome`, `--c-chrome-border`, `--c-danger`, `--c-focus`, `--c-hover`, `--c-info`, `--c-on-danger`, `--c-primary`, `--c-secondary`, `--c-success`, `--c-tertiary`, `--c-text`, `--c-text-dim`, `--c-warning`, `--duration-fast`, `--duration-normal`, `--duration-slow`, `--duration-status-breathe`, `--ease-in-out`, `--ease-out`, `--ease-standard`, `--font-mono`, `--hamburger-icon-bar`, `--hamburger-icon-h`, `--opacity-disabled`, `--opacity-glow`, `--radius-md`, `--radius-sm`, `--size-14`, `--size-20`, `--size-48`, `--space-md`, `--space-sm`, `--space-xs`, `--text-sm`, `--titlebar-height`, `--tracking-caps`, `--tracking-wide`, `--transition-normal`, `--weight-medium`, `--z-panel`, `--z-title-bar`.
+It draws on `--border-width-thick`, `--border-width-thin`, `--c-chrome`, `--c-chrome-border`, `--c-danger`, `--c-focus`, `--c-hover`, `--c-info`, `--c-on-danger`, `--c-primary`, `--c-secondary`, `--c-success`, `--c-tertiary`, `--c-text`, `--c-text-dim`, `--c-warning`, `--c-warning-soft`, `--duration-fast`, `--duration-icon-pop`, `--duration-normal`, `--duration-slow`, `--duration-status-breathe`, `--ease-in-out`, `--ease-out`, `--ease-standard`, `--font-mono`, `--hamburger-icon-bar`, `--hamburger-icon-h`, `--opacity-disabled`, `--opacity-glow`, `--radius-md`, `--radius-sm`, `--size-14`, `--size-2`, `--size-20`, `--size-24`, `--size-4`, `--size-48`, `--space-md`, `--space-sm`, `--space-xs`, `--text-sm`, `--titlebar-height`, `--tracking-caps`, `--tracking-wide`, `--transition-normal`, `--weight-medium`, `--z-panel`, `--z-title-bar`.
