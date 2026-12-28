@@ -34,6 +34,8 @@ StudioLayout draws every studio screen the same way: a raised bar, two SidePanel
 - Pass toolbar as ToolGroups groups, { id, label, content }, for the tools on the top edge of the editor.
 - Pass compactToolbar to keep that toolbar to one row of small controls with the group names hidden, when every row of height counts.
 - Pass start and end as { title, content } with any SidePanel prop, such as storageKey, width, actions, rail or defaultCollapsed; every panel resizes and folds by drag.
+- A panel draws only its own title; pass contentTitle in start or end to add a heading above the content, when it says something the title does not.
+- While a panel folds, the layout leaves room for its fold button at the start of the editor toolbar and of the end panel title.
 - Pass bar as { title, caption, status, groups, idleHint } for the raised top bar; its HintLine shows the hint of the control under the pointer.
 - Put status and error lines in bar.notices, under the hint line, and a full width line, such as where an installed item came from, in banner.
 - Give the buttons in the bar and the toolbar a hint, { label, description }: the layout is one HintScope.
@@ -86,4 +88,4 @@ const SpriteStudio = ({ name, list, sheet, facts }: { name: string; list: ReactN
 
 ## Tokens
 
-It draws on `--collapse-toggle-d`, `--size-384`, `--space-2xs`, `--space-md`, `--space-sm`, `--space-xs`.
+It draws on `--collapse-toggle-d`, `--pane-toggle-clearance`, `--size-384`, `--space-2xs`, `--space-md`, `--space-sm`, `--space-xs`.

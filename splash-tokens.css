@@ -402,6 +402,7 @@
   --collapse-toggle-d: 24px;
   --collapse-toggle-hit: 28px;
   --pane-edge-overhang: calc(24px / 2);
+  --pane-toggle-clearance: calc(24px + calc(24px / 2));
   --side-panel-rail-slim-w: calc(24px / 2);
   --search-results-head-h: calc(52 * 1px);
   --dock-grip-h: calc(18 * 1px);
