@@ -22434,6 +22434,7 @@
         "--c-text",
         "--c-text-muted",
         "--c-warning",
+        "--leading-tight",
         "--radius-md",
         "--space-2xs",
         "--space-lg",
