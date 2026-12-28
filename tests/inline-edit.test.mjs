@@ -7,7 +7,7 @@ import { guardCellControl } from '../src/primitives/dom/guard-cell-control';
 import { nameEditKey } from '../src/primitives/field-control/name-edit-key';
 
 const noop = () => undefined;
-const press = (key, held = {}) => ({ key, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, nativeEvent: { isComposing: false }, stopPropagation: noop, ...held });
+const press = (key, held = {}) => ({ key, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, nativeEvent: { isComposing: false }, stopPropagation: noop, preventDefault: noop, ...held });
 
 const probe = (input) => {
   const seen = { commits: [], done: [], state: undefined };
@@ -49,6 +49,14 @@ describe('K1 InlineEdit commit and cancel', { tags: ['critical'] }, () => {
     seen.state.onKeyDown(press('Enter'));
     expect(seen.commits).toEqual(['old']);
     expect(seen.done).toEqual([true]);
+  });
+
+  it('stops the default of the Enter that commits, so the key does not open the field again', () => {
+    const seen = probe({});
+    const preventDefault = vi.fn();
+    seen.state.onKeyDown(press('Enter', { preventDefault }));
+    expect(seen.commits).toEqual(['old']);
+    expect(preventDefault).toHaveBeenCalledTimes(1);
   });
 
   it('commits on blur without taking focus back', () => {

@@ -20,6 +20,7 @@ const useNameEdit = (options: NameEditOptions): NameEdit => {
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const action = nameEditKey(event.key, event.nativeEvent.isComposing, multiline, event.ctrlKey || event.metaKey);
     if (action === 'keep' && ready) {
+      event.preventDefault();
       endedByKey.current = true;
       onKeep(next);
     } else if (action === 'undo' && onUndo) {
