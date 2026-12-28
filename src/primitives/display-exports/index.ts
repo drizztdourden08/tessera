@@ -25,6 +25,7 @@ export { StatRow } from '../StatRow';
 export type { StatRowAlign, StatRowProps } from '../StatRow';
 export { Image, isPixelArt, usePixelArt } from '../Image';
 export type { ImageBackdrop, ImageFit, ImagePixelated, ImagePlaceholderProps, ImageProps, ImageSize, PixelArt } from '../Image';
+export { WebFrame, type WebFrameProps } from '../WebFrame';
 export { Canvas } from '../Canvas';
 export type { CanvasProps } from '../Canvas';
 export { Svg, SvgLine, SvgCircle, SvgRect, SvgPath, SvgText, SvgPolygon, SvgGroup, SvgClipPath } from '../Svg';

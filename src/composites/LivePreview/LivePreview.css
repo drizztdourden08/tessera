@@ -1,0 +1,39 @@
+/* @layer renderer-components @kind style */
+.live-preview {
+  position: relative;
+  overflow: hidden;
+  inline-size: 100%;
+  max-inline-size: var(--live-preview-w);
+  aspect-ratio: var(--live-preview-ratio);
+}
+
+.live-preview--checker {
+  background: repeating-conic-gradient(var(--c-checker-b) 0% 25%, var(--c-checker-a) 0% 50%) 0 0 / var(--checker-size) var(--checker-size);
+}
+
+.live-preview__page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--live-preview-w);
+  height: var(--live-preview-h);
+  transform: scale(var(--live-preview-scale));
+  transform-origin: top left;
+}
+
+.live-preview__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  color: var(--c-text);
+  pointer-events: none;
+}
+
+.live-preview__error {
+  position: absolute;
+  inset: 0;
+}

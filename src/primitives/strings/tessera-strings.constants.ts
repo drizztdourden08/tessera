@@ -17,6 +17,7 @@ import { FILTER_STRINGS } from './filters-strings.constants';
 import { INLINE_EDIT_STRINGS } from './inline-edit-strings.constants';
 import { ITEM_STRINGS } from './items-strings.constants';
 import { KANBAN_BOARD_STRINGS } from './kanban-board-strings.constants';
+import { LIVE_PREVIEW_STRINGS } from './live-preview-strings.constants';
 import { LIST_STRINGS } from './lists-strings.constants';
 import { MARKDOWN_EDITOR_STRINGS } from './markdown-editor-strings.constants';
 import { MEDIA_GRID_STRINGS } from './media-grid-strings.constants';
@@ -55,6 +56,7 @@ const TESSERA_STRINGS = {
   fields: FIELD_STRINGS,
   password: PASSWORD_STRINGS,
   video: VIDEO_STRINGS,
+  livePreview: LIVE_PREVIEW_STRINGS,
   colorPicker: COLOR_PICKER_STRINGS,
   documentTabs: DOCUMENT_TABS_STRINGS,
   toolbar: TOOLBAR_STRINGS,

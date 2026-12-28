@@ -1,0 +1,8 @@
+/* @layer renderer-components @kind style */
+.web-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: none;
+  color-scheme: normal;
+}

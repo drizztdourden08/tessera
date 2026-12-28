@@ -72,6 +72,7 @@ export { Markdown, type MarkdownHeadingOffset, type MarkdownImageHandler, type M
 export { Rating, type RatingProps, type RatingSize } from '../Rating';
 export { Carousel, type CarouselProps, type CarouselSlide } from '../Carousel';
 export { MediaGrid, type MediaGridItem, type MediaGridProps } from '../MediaGrid';
+export { LivePreview, type LivePreviewProps } from '../LivePreview';
 export { MediaViewer, type MediaViewerItem, type MediaViewerKind, type MediaViewerProps } from '../MediaViewer';
 export { TrackTable, type TrackAlign, type TrackColumn, type TrackDrop, type TrackHideBelow, type TrackRowTone, type TrackTableProps } from '../TrackTable';
 export { RowGrid, type RowGridColumn, type RowGridDensity, type RowGridProps } from '../RowGrid';
