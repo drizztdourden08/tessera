@@ -409,6 +409,7 @@
   --widget-titlebar-h: calc(30 * 1px);
   --widget-title-compact-font: 10px;
   --widget-options-w: 256px;
+  --widget-options-w-max: 320px;
   --widget-options-slider-w: 128px;
   --hero-h: calc(408 * 1px);
   --hero-h-min: 288px;

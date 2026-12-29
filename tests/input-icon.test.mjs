@@ -9,6 +9,26 @@ describe('K1 InputIcon data', { tags: ['critical'] }, () => {
   });
 });
 
+const PADS = ['xbox', 'playstation', 'switch', 'gamecube', 'snes', 'generic'];
+
+const armsOf = (family) => ['dpad-up', 'dpad-right', 'dpad-down', 'dpad-left'].map((name) => ({ family, name }));
+
+const bodyOf = (source) => inputIconData(source).body;
+
+describe('K1 the gold d-pad arm', { tags: ['critical'] }, () => {
+  it('changes only the arm, on every pad and direction', () => {
+    for (const source of PADS.flatMap(armsOf)) {
+      const [own, gold] = [bodyOf(source), bodyOf({ ...source, arm: 'gold' })];
+      expect(gold).toContain('fill="#F2B022"');
+      expect(gold.replace('#F2B022', '')).toBe(own.replace(/(accent" fill=")#[0-9A-F]{6}/i, '$1'));
+    }
+  });
+
+  it('leaves every other glyph as it is', () => {
+    expect(inputIconData({ family: 'gamecube', name: 'b', arm: 'gold' })).toBe(inputIconData({ family: 'gamecube', name: 'b' }));
+  });
+});
+
 describe('K1 the list of accepted names', { tags: ['critical'] }, () => {
   it('checks a name against its own family only', () => {
     expect(isInputIconName('xbox', 'lb')).toBe(true);

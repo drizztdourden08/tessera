@@ -1,7 +1,7 @@
 /* @layer stories @kind story */
 import type { StoryLiteMeta, StoryLiteStoryDefinition } from '@storylite/storylite';
 import type { PlaygroundArgTypes, PlaygroundStory } from '../_template/controls/playground.type';
-import { Box, Flex, INPUT_ICON_FAMILIES, INPUT_ICON_NAMES, InputIcon } from '../../src/primitives';
+import { Box, Flex, INPUT_ICON_ARMS, INPUT_ICON_FAMILIES, INPUT_ICON_NAMES, InputIcon } from '../../src/primitives';
 import type { InputIconFamily, InputIconSource } from '../../src/primitives';
 import { Demonstrator } from '../_template/Demonstrator';
 import { overviewStory } from '../_template/overview-story';
@@ -22,6 +22,10 @@ const SIZED: readonly InputIconSource[] = [
   { family: 'snes', name: 'dpad-right' }, { family: 'snes', name: 'a' }, { family: 'keyboard', name: 'space-icon' },
 ];
 
+const PADS = ['xbox', 'playstation', 'switch', 'gamecube', 'snes', 'generic'] as const;
+
+const DPAD_NAMES = ['dpad-up', 'dpad-right', 'dpad-down', 'dpad-left'] as const;
+
 const keyOf = (source: InputIconSource): string => `${source.family}/${source.name}`;
 
 const sourceOf = (family: InputIconFamily, name: string): InputIconSource => ({ family, name }) as InputIconSource;
@@ -38,6 +42,7 @@ const ARG_TYPES: PlaygroundArgTypes<InputIconArgs> = {
   label: { group: 'Content', control: 'text', description: 'Accessible name. Leave empty for a decorative glyph.' },
   size: { group: 'Appearance', control: 'number', min: 8, description: 'Width and height in pixels, as for Icon.' },
   tone: { group: 'Appearance', control: 'select', options: INPUT_ICON_TONES, description: 'color keeps the pack highlight colours. theme paints them in the primary colour, and a Status tone such as success, danger or info paints them in the colour of that tone, each with a thin gap around them.' },
+  arm: { group: 'Appearance', control: 'select', options: INPUT_ICON_ARMS, description: 'The pressed arm of a d-pad direction: accent keeps the red of the pack, gold draws it in gold. Other glyphs ignore it.' },
   ink: { group: 'Appearance', control: 'select', options: ['text', 'primary', 'secondary', 'muted'], description: 'The text colour around it. The glyph draws in currentColor.' },
   effect: { group: 'Motion', control: 'select', options: ['none', 'twinkle', 'glint', 'ping', 'burst', 'dot', 'comet', 'shimmer'], description: 'A pop that lands on a drawn point of the glyph, as for Icon.' },
 };
@@ -49,7 +54,7 @@ const meta = {
 
 const Playground = {
   name: 'Playground',
-  args: { family: 'xbox', name: 'a', size: 48, tone: 'color', ink: 'text', label: '', effect: 'none' },
+  args: { family: 'xbox', name: 'a', size: 48, tone: 'color', arm: 'accent', ink: 'text', label: '', effect: 'none' },
   argTypes: ARG_TYPES,
   render: (args) => (
     <Box className={args.ink === 'text' ? undefined : `icon-demo--${args.ink}`}>
@@ -57,6 +62,7 @@ const Playground = {
         {...sourceOf(args.family, args.name)}
         size={args.size}
         tone={args.tone}
+        arm={args.arm}
         label={args.label || undefined}
         effect={args.effect === 'none' ? undefined : args.effect}
       />
@@ -87,6 +93,17 @@ const Tones = {
   ),
 } satisfies StoryLiteStoryDefinition<InputIconArgs>;
 
+const GoldArms = {
+  name: 'A pressed d-pad arm in gold',
+  render: () => (
+    <Demonstrator
+      rows={PADS.map((family) => ({ key: family, label: INPUT_ICON_TITLES[family] }))}
+      columns={DPAD_NAMES.map((name) => ({ key: name, label: name }))}
+      cell={(family, name) => <InputIcon family={family} name={name} arm="gold" size={40} label={`${family} ${name}`} />}
+    />
+  ),
+} satisfies StoryLiteStoryDefinition<InputIconArgs>;
+
 const Sizes = {
   name: 'Sizes',
   render: () => (
@@ -106,6 +123,7 @@ const CODE = `import { INPUT_ICON_NAMES, InputIcon, gamepadInputIcon, isInputIco
 <InputIcon family="xbox" name="a" />
 <InputIcon family="playstation" name="l2" size={24} />
 <InputIcon family="switch" name="dpad-up" tone="theme" />
+<InputIcon family="gamecube" name="dpad-up" arm="gold" />
 <InputIcon family="generic" name="joystick-highlight" tone="danger" />
 <InputIcon family="keyboard" name="space-icon" label="Space" />
 
@@ -123,15 +141,15 @@ const Overview = overviewStory({
   points: [
     '`family` picks the controller, such as `xbox`, `playstation`, `switch` or `keyboard`; `name` picks the glyph.',
     'A name the family lacks draws a question mark key and warns in development.',
-    '`tone` paints highlights such as a pressed d-pad arm: `color`, `theme` or a Status tone.',
+    '`tone` paints highlights: `color`, `theme` or a Status tone; `arm="gold"` makes a d-pad arm gold.',
     '`gamepadInputIcon(family, id)` turns an SDL button id or a `KeyboardEvent.code` into a glyph.',
     'It takes the same `size`, `rotate`, `flip`, `label` and `effect` as [Icon].',
     'Glyphs are Kenney Input Prompts (CC0) and SNES art by drizztdourden_; the README lists the credits.',
   ],
   playground: Playground,
-  variants: [EveryIcon, Tones, Sizes],
+  variants: [EveryIcon, Tones, GoldArms, Sizes],
   code: CODE,
 });
 
 export default meta;
-export { EveryIcon, Overview, Playground, Sizes, Tones };
+export { EveryIcon, GoldArms, Overview, Playground, Sizes, Tones };

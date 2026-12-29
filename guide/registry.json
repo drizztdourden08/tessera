@@ -25395,6 +25395,7 @@
         "--widget-frame-opacity",
         "--widget-options-slider-w",
         "--widget-options-w",
+        "--widget-options-w-max",
         "--widget-title-compact-font",
         "--widget-titlebar-h",
         "--z-base",

@@ -8,7 +8,7 @@ import type { InputIconProps } from './InputIcon.type';
 import './InputIcon.css';
 
 const InputIcon = (props: InputIconProps) => {
-  const { family, name, tone = 'color', className, ...look } = props;
+  const { family, name, tone = 'color', arm, className, ...look } = props;
   const known = isInputIconName(family, name);
   if (!known) warnUnknownInputIcon(family, name);
   const icon = inputIconData(known ? props : INPUT_ICON_FALLBACK);

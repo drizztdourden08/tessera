@@ -11,8 +11,11 @@ export type {
   IconFlip, IconName, IconPath, IconPathCircle, IconProps, IconRotation, IconSet, PixelGrid,
 } from '../Icon';
 export {
-  GAMEPAD_INPUT_ICONS, INPUT_ICON_FAMILIES, INPUT_ICON_NAMES, INPUT_ICONS, InputIcon, gamepadInputIcon, inputIconData, isInputIconName,
+  GAMEPAD_INPUT_ICONS, INPUT_ICON_ARMS, INPUT_ICON_FAMILIES, INPUT_ICON_NAMES, INPUT_ICONS, InputIcon, gamepadInputIcon, inputIconData,
+  isInputIconName,
 } from '../InputIcon';
-export type { InputIconFamily, InputIconName, InputIconProps, InputIconSource, InputIconTone } from '../InputIcon';
+export type {
+  InputIconArm, InputIconFamily, InputIconName, InputIconPicture, InputIconProps, InputIconSource, InputIconTone,
+} from '../InputIcon';
 export { EmojiIcon } from '../EmojiIcon';
 export type { EmojiIconProps, EmojiIconSize } from '../EmojiIcon';
