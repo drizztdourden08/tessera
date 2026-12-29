@@ -5,6 +5,8 @@ const CAP_WIDTHS = ['normal', 'wide'] as const;
 
 const SHORTCUT_STATES = ['idle', 'lit', 'pressed'] as const;
 
+const SHORTCUT_PRESSED_LOOKS = ['edge', 'filled'] as const;
+
 const SHORTCUT_SIZES = ['xs', 'md'] as const;
 
 const LETTER_KEYS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -44,4 +46,7 @@ const KEY_SPECS = {
   right: { symbol: 'right' },
 } as const;
 
-export { CAP_WIDTHS, CHARACTER_KEYS, FUNCTION_KEY_COUNT, KEY_SPECS, LETTER_KEYS, SHORTCUT_LEGENDS, SHORTCUT_SIZES, SHORTCUT_STATES };
+export {
+  CAP_WIDTHS, CHARACTER_KEYS, FUNCTION_KEY_COUNT, KEY_SPECS, LETTER_KEYS, SHORTCUT_LEGENDS, SHORTCUT_PRESSED_LOOKS, SHORTCUT_SIZES,
+  SHORTCUT_STATES,
+};

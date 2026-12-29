@@ -5,7 +5,7 @@ import { cssVars } from '../behavior/css-vars';
 import type { KeyboardKeyProps } from './KeyboardKey.type';
 
 const KeyboardKey = (props: KeyboardKeyProps) => {
-  const { placed, state } = props;
+  const { placed, state, pressedLook } = props;
   const { id, key, x, y, w, h } = placed;
   return (
     <Box
@@ -14,7 +14,7 @@ const KeyboardKey = (props: KeyboardKeyProps) => {
       className="keyboard-key"
       style={cssVars({ '--key-x': x, '--key-y': y, '--key-w': w, '--key-h': h })}
     >
-      <Shortcut keys={key} state={state} fill className="keyboard-key__cap" />
+      <Shortcut keys={key} state={state} pressedLook={pressedLook} fill className="keyboard-key__cap" />
     </Box>
   );
 };

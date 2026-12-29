@@ -23,8 +23,8 @@ export {
   CONTROLLER_SILHOUETTE_PATHS, CONTROLLER_SILHOUETTE_VARIANTS, CONTROLLER_SILHOUETTE_VIEW_BOX, ControllerSilhouette,
 } from '../ControllerSilhouette';
 export type { ControllerSilhouetteProps, ControllerSilhouetteVariant } from '../ControllerSilhouette';
-export { KeyboardLayout, KEYBOARD_SIZES } from '../KeyboardLayout';
-export type { KeyboardLayoutProps, KeyboardSize, KeyboardTarget, KeyRect, KeyRects } from '../KeyboardLayout';
+export { KeyboardLayout, KEYBOARD_SIZES, keyboardGeometry } from '../KeyboardLayout';
+export type { KeyboardGeometry, KeyboardLayoutProps, KeyboardSize, KeyboardTarget, KeyRect, KeyRects, PlacedKey } from '../KeyboardLayout';
 export { ShortcutTour, type ShortcutTourProps } from '../ShortcutTour';
 export { SectionTimeline } from '../SectionTimeline';
 export type { SectionTimelineDriver, SectionTimelineGroup, SectionTimelineLink, SectionTimelineProps, SectionTimelineState } from '../SectionTimeline';

@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind constants */
+import { GAMECUBE_SHAPE } from './gamecube-shape.constants';
 import { mirrorHalf } from './mirror-half';
 import { NINTENDO_SHAPE } from './nintendo-shape.constants';
 import { OFFSET_SHAPE } from './offset-shape.constants';
@@ -11,6 +12,7 @@ const CONTROLLER_SILHOUETTE_PATHS: Readonly<Record<ControllerSilhouetteVariant, 
   offset: outlinePath(mirrorHalf(OFFSET_SHAPE)),
   symmetric: outlinePath(mirrorHalf(SYMMETRIC_SHAPE)),
   nintendo: outlinePath(mirrorHalf(NINTENDO_SHAPE)),
+  gamecube: outlinePath(mirrorHalf(GAMECUBE_SHAPE)),
   pad: outlinePath(mirrorHalf(PAD_SHAPE)),
 };
 

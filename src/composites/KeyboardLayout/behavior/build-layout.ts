@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind util */
+import { keyCode } from './key-code';
 import type { ShortcutKey } from '../../../primitives/Shortcut';
 import type { KeyRow, KeySlot, PlacedKey } from '../KeyboardLayout.type';
 
@@ -18,7 +19,7 @@ const placeRow = (row: KeyRow): PlacedKey[] => {
   const placed: PlacedKey[] = [];
   slots.reduce((x, slot) => {
     const { w = 1, h = 1, gap = 0 } = slot;
-    placed.push({ id: slot.id, key: keyOf(slot), names: namesOf(slot), zone, x: x + gap, y, w, h });
+    placed.push({ id: slot.id, code: keyCode(slot.id), key: keyOf(slot), names: namesOf(slot), zone, x: x + gap, y, w, h });
     return x + gap + w;
   }, start);
   return placed;

@@ -1,8 +1,12 @@
 /* @layer stories @kind story */
 import type { StoryLiteMeta, StoryLiteStoryDefinition } from '@storylite/storylite';
 import type { PlaygroundArgTypes, PlaygroundStory } from '../_template/controls/playground.type';
-import { Box, CAP_WIDTHS, SHORTCUT_LEGENDS, SHORTCUT_SIZES, SHORTCUT_STATES, Shortcut, Text } from '../../src/primitives';
-import type { CapWidth, MouseButton, ShortcutKey, ShortcutLegend, ShortcutSize, ShortcutState } from '../../src/primitives';
+import {
+  Box, CAP_WIDTHS, SHORTCUT_LEGENDS, SHORTCUT_PRESSED_LOOKS, SHORTCUT_SIZES, SHORTCUT_STATES, Shortcut, Text,
+} from '../../src/primitives';
+import type {
+  CapWidth, MouseButton, ShortcutKey, ShortcutLegend, ShortcutPressedLook, ShortcutSize, ShortcutState,
+} from '../../src/primitives';
 import { axis } from '../_template/axis';
 import { Demonstrator } from '../_template/Demonstrator';
 import { overviewStory } from '../_template/overview-story';
@@ -22,6 +26,7 @@ type ShortcutArgs = {
   width: CapWidth | 'natural';
   animate: boolean;
   state: ShortcutState | 'none';
+  pressedLook: ShortcutPressedLook;
   fill: boolean;
   size: ShortcutSize;
 };
@@ -34,6 +39,7 @@ const ARG_TYPES: PlaygroundArgTypes<ShortcutArgs> = {
   width: { group: 'Layout', control: 'select', options: ['natural', ...CAP_WIDTHS], description: 'The cap width. Natural keeps each key at its own width.' },
   fill: { group: 'Layout', control: 'boolean', description: 'Stretches the caps to fill their box, shown here in a fixed box.' },
   state: { group: 'State', control: 'select', options: ['none', ...SHORTCUT_STATES], description: 'Idle, lit in the primary colour, or pressed down.' },
+  pressedLook: { group: 'Appearance', control: 'select', options: [...SHORTCUT_PRESSED_LOOKS], description: 'How a pressed key looks: a coloured rim, or the whole cap in the primary colour.' },
   animate: { group: 'Motion', control: 'boolean', description: 'Presses and releases in a loop. It wins over state while it runs.' },
 };
 
@@ -51,7 +57,7 @@ const rowsStory = (name: string, rows: readonly ShortcutRow[]) => ({
 
 const Playground = {
   name: 'Playground',
-  args: { keys: ['ctrl', 'shift'], mouse: 'left', legend: 'label', width: 'natural', animate: false, state: 'none', fill: false, size: 'md' },
+  args: { keys: ['ctrl', 'shift'], mouse: 'left', legend: 'label', width: 'natural', animate: false, state: 'none', pressedLook: 'edge', fill: false, size: 'md' },
   argTypes: ARG_TYPES,
   render: (args) => {
     const look = {
@@ -59,6 +65,7 @@ const Playground = {
       width: args.width === 'natural' ? undefined : args.width,
       animate: args.animate || undefined,
       state: args.state === 'none' ? undefined : args.state,
+      pressedLook: args.pressedLook,
       fill: args.fill || undefined,
       size: args.size,
     };
@@ -133,6 +140,17 @@ const Drag = {
   ),
 } satisfies StoryLiteStoryDefinition<ShortcutArgs>;
 
+const PressedLooks = {
+  name: 'Pressed looks',
+  render: () => (
+    <Demonstrator
+      rows={axis(Object.keys(SIZE_SAMPLES))}
+      columns={axis(SHORTCUT_PRESSED_LOOKS)}
+      cell={(sample, look) => <Shortcut keys={SIZE_SAMPLES[sample] ?? []} state="pressed" pressedLook={look} />}
+    />
+  ),
+} satisfies StoryLiteStoryDefinition<ShortcutArgs>;
+
 const Filled = {
   name: 'Filling a box',
   render: () => <ShortcutFillDemo />,
@@ -161,11 +179,13 @@ const Overview = overviewStory({
     '`legend` picks what a key shows: its label, its symbol or its plain arrow.',
     '`size="md"` suits text and lists; `xs` suits compact panels.',
     '`state` holds idle, lit or pressed; `animate` presses and releases in a loop and wins over `state`.',
+    '`pressedLook="filled"` paints the whole cap of a pressed key.',
     'Screen readers hear the key names, and selecting the text around it leaves the keycaps out.',
   ],
   playground: Playground,
   variants: [
-    Legends, CapWidths, PrintableKeys, Arrows, Combinations, MouseButtons, KeysAndMouse, Drag, Animated, Sizes, Filled, InSentence,
+    Legends, CapWidths, PrintableKeys, Arrows, Combinations, MouseButtons, KeysAndMouse, Drag, Animated, Sizes, PressedLooks,
+    Filled, InSentence,
   ],
   states: {
     render: renderState,
@@ -176,5 +196,5 @@ const Overview = overviewStory({
 export default meta;
 export {
   Animated, Arrows, CapWidths, Combinations, Drag, Filled, InSentence, KeysAndMouse, Legends, MouseButtons, Overview,
-  Playground, PrintableKeys, Sizes,
+  Playground, PressedLooks, PrintableKeys, Sizes,
 };

@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind types */
 import type { ComponentPropsWithRef } from 'react';
 import type {
-  CAP_WIDTHS, CHARACTER_KEYS, KEY_SPECS, LETTER_KEYS, SHORTCUT_LEGENDS, SHORTCUT_SIZES, SHORTCUT_STATES,
+  CAP_WIDTHS, CHARACTER_KEYS, KEY_SPECS, LETTER_KEYS, SHORTCUT_LEGENDS, SHORTCUT_PRESSED_LOOKS, SHORTCUT_SIZES,
+  SHORTCUT_STATES,
 } from './Shortcut.constants';
 import type { KEY_SYMBOLS } from './sub-components/Keycap.constants';
 import type { MOUSE_SPECS } from './sub-components/MouseCap.constants';
@@ -34,6 +35,8 @@ type CapWidth = (typeof CAP_WIDTHS)[number];
 
 type ShortcutState = (typeof SHORTCUT_STATES)[number];
 
+type ShortcutPressedLook = (typeof SHORTCUT_PRESSED_LOOKS)[number];
+
 type ShortcutSize = (typeof SHORTCUT_SIZES)[number];
 
 type KeySymbolName = keyof typeof KEY_SYMBOLS;
@@ -59,6 +62,7 @@ interface ShortcutBaseProps extends Omit<ComponentPropsWithRef<'kbd'>, 'children
   width?: CapWidth;
   animate?: boolean;
   state?: ShortcutState;
+  pressedLook?: ShortcutPressedLook;
   fill?: boolean;
   size?: ShortcutSize;
 }
@@ -66,6 +70,7 @@ interface ShortcutBaseProps extends Omit<ComponentPropsWithRef<'kbd'>, 'children
 interface ShortcutClassParams {
   animate: boolean;
   state: ShortcutState | undefined;
+  pressedLook: ShortcutPressedLook;
   fill: boolean;
   size: ShortcutSize;
   className: string | undefined;
@@ -91,5 +96,5 @@ interface ShortcutRow {
 
 export type {
   CapWidth, FunctionKey, KeyFace, KeyName, KeySpec, KeysStrings, LabelledShortcut, MouseButton, PrintableKey, ShortcutClassParams, ShortcutKey,
-  ShortcutKeys, ShortcutLegend, ShortcutProps, ShortcutRow, ShortcutSize, ShortcutSpec, ShortcutState,
+  ShortcutKeys, ShortcutLegend, ShortcutPressedLook, ShortcutProps, ShortcutRow, ShortcutSize, ShortcutSpec, ShortcutState,
 };

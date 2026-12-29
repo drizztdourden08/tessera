@@ -48,6 +48,7 @@ const variantStory = (variant: ControllerSilhouetteVariant, name: string) => ({
 const Offset = variantStory('offset', 'Offset sticks, an Xbox shape');
 const Symmetric = variantStory('symmetric', 'Sticks side by side, a PlayStation shape');
 const Nintendo = variantStory('nintendo', 'A broad offset body, a Switch Pro shape');
+const GameCube = variantStory('gamecube', 'Two long grips and two short ones, the GameCube shape');
 const Pad = variantStory('pad', 'A pad with no sticks or triggers, an SNES shape');
 
 const Overlay = {
@@ -77,7 +78,7 @@ const Overview = overviewStory({
   component: 'ControllerSilhouette',
   description: 'The outline of a controller, one stroked line with no fill. The app draws its own marks on top.',
   points: [
-    '`variant` picks the outline: `offset`, `symmetric`, `nintendo`, or `pad` with no sticks or triggers.',
+    '`variant` picks the outline: `offset`, `symmetric`, `nintendo`, `gamecube`, or `pad` with no sticks or triggers.',
     'Only the outer edge is drawn, shoulders included. Nothing marks a button, stick or trigger.',
     '`children` render inside the SVG, on top of the outline, in viewBox units.',
     'The viewBox is fixed at `0 0 400 260` for every variant, so app coordinates stay valid.',
@@ -85,9 +86,9 @@ const Overview = overviewStory({
     'It grows with its container. The drawing is hidden from screen readers and `label` names it.',
   ],
   playground: Playground,
-  variants: [Offset, Symmetric, Nintendo, Pad, Overlay, Sizes],
+  variants: [Offset, Symmetric, Nintendo, GameCube, Pad, Overlay, Sizes],
   code: CODE,
 });
 
 export default meta;
-export { Nintendo, Offset, Overlay, Overview, Pad, Playground, Sizes, Symmetric };
+export { GameCube, Nintendo, Offset, Overlay, Overview, Pad, Playground, Sizes, Symmetric };

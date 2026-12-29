@@ -69,6 +69,14 @@
   --shortcut-sink: var(--border-width-thick);
 }
 
+.shortcut--filled {
+  --shortcut-ink: var(--c-on-primary);
+}
+
+.shortcut--filled .shortcut__cap {
+  background: var(--c-primary);
+}
+
 .shortcut--fill {
   display: flex;
   inline-size: 100%;

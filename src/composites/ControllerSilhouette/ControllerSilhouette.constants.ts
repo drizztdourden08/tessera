@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind data */
-const CONTROLLER_SILHOUETTE_VARIANTS = ['offset', 'symmetric', 'nintendo', 'pad'] as const;
+const CONTROLLER_SILHOUETTE_VARIANTS = ['offset', 'symmetric', 'nintendo', 'gamecube', 'pad'] as const;
 
 const VIEW_W = 400;
 const VIEW_H = 260;

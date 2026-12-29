@@ -10,13 +10,15 @@ import type { ShortcutKey, ShortcutProps } from './Shortcut.type';
 import './Shortcut.css';
 
 const Shortcut = (props: ShortcutProps) => {
-  const { keys = [], mouse, legend = 'label', width, animate = false, state, fill = false, size = 'md', className, ...rest } = props;
+  const {
+    keys = [], mouse, legend = 'label', width, animate = false, state, pressedLook = 'edge', fill = false, size = 'md', className, ...rest
+  } = props;
   const { keys: names } = useTesseraStrings();
   const list: readonly ShortcutKey[] = typeof keys === 'string' ? [keys] : keys;
   const caps: ReactNode[] = list.map((key) => <Keycap face={keyFace(key, legend, names, width)} />);
   if (mouse) caps.push(<MouseCap button={mouse} />);
   return (
-    <kbd className={shortcutClass({ animate, state, fill, size, className })} {...rest}>
+    <kbd className={shortcutClass({ animate, state, pressedLook, fill, size, className })} {...rest}>
       {caps.map((cap, index) => (
         <Fragment key={index}>
           {index > 0 ? <span className="shortcut__joiner">+</span> : null}

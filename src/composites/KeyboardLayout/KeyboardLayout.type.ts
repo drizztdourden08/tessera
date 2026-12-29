@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { HTMLAttributes } from 'react';
-import type { ShortcutKey } from '../../primitives/Shortcut';
+import type { ShortcutKey, ShortcutPressedLook } from '../../primitives/Shortcut';
 import type { KEYBOARD_SIZES } from './KeyboardLayout.constants';
 
 type KeyboardSize = (typeof KEYBOARD_SIZES)[number];
@@ -37,6 +37,7 @@ interface KeyRow {
 
 interface PlacedKey {
   id: KeyboardTarget;
+  code: string;
   key: ShortcutKey;
   names: readonly string[];
   zone: KeyZone;
@@ -64,6 +65,7 @@ type KeyRects = ReadonlyMap<string, KeyRect>;
 interface KeyboardLayoutProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   highlight?: readonly KeyboardTarget[];
   pressed?: readonly KeyboardTarget[];
+  pressedLook?: ShortcutPressedLook;
   size?: KeyboardSize;
   onKeyRects?: (rects: KeyRects) => void;
 }

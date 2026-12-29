@@ -12,7 +12,7 @@ import type { KeyboardLayoutProps } from './KeyboardLayout.type';
 import './KeyboardLayout.css';
 
 const KeyboardLayout = (props: KeyboardLayoutProps) => {
-  const { highlight = [], pressed = [], size = 'full', onKeyRects, className, style, ...rest } = props;
+  const { highlight = [], pressed = [], pressedLook, size = 'full', onKeyRects, className, style, ...rest } = props;
   const geometry = useMemo(() => keyboardGeometry(size), [size]);
   const { panels } = useTesseraStrings();
   const lit = targetSet(highlight);
@@ -29,7 +29,9 @@ const KeyboardLayout = (props: KeyboardLayoutProps) => {
       style={{ ...style, ...frame }}
       {...rest}
     >
-      {geometry.keys.map((key) => <KeyboardKey key={key.id} placed={key} state={keyState(key, lit, down)} />)}
+      {geometry.keys.map((key) => (
+        <KeyboardKey key={key.id} placed={key} state={keyState(key, lit, down)} pressedLook={pressedLook} />
+      ))}
     </Box>
   );
 };
