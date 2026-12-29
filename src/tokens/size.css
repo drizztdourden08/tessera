@@ -88,6 +88,7 @@
   --widget-titlebar-h: calc(30 * var(--size-1));
   --widget-title-compact-font: var(--size-10);
   --widget-options-w: var(--size-256);
+  --widget-options-w-max: var(--size-320);
   --widget-options-slider-w: var(--size-128);
   --hero-h: calc(408 * var(--size-1));
   --hero-h-min: var(--size-288);

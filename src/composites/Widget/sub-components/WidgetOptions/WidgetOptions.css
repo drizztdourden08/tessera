@@ -1,6 +1,8 @@
 /* @layer renderer-components @kind style */
 .widget-options .control-menu__panel {
-  inline-size: var(--widget-options-w);
+  inline-size: max-content;
+  min-inline-size: min(var(--widget-options-w), 100vw - 2 * var(--space-xs));
+  max-inline-size: min(var(--widget-options-w-max), 100vw - 2 * var(--space-xs));
 }
 
 .widget-options__title {
