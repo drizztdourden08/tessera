@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.154.0
+
+### Minor Changes
+
+- 8540ec1: Select and Combobox keep the name of an option whole when its description is long. The description sits beside the name in a wide list and under it, on two lines at most, in a narrow one. A cut description shows whole in a tooltip.
+
 ## 0.153.0
 
 ### Minor Changes
