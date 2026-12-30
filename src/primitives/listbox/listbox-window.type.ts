@@ -16,6 +16,7 @@ interface UseListboxWindowParams<T> {
   blocks: readonly ListboxBlock<T>[];
   activeIndex: number;
   query: string;
+  helpUnder: boolean;
 }
 
 interface WindowReadInput {

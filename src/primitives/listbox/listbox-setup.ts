@@ -13,12 +13,14 @@ const listboxSetup = <T, F extends FieldOf<T>>(source: SetupSource<T, F>, emptyT
   const readers = itemReaders(source);
   const limits = selectionLimits(source.min, source.max);
   const custom = source.itemComponent !== undefined;
+  const columns = custom ? [] : source.columns ?? defaultColumns(source.items, readers.labelOf);
   return {
     ...readers,
     ...valueBinding(source, readers.keyOf, limits.max > 1),
     ...limits,
     items: source.items,
-    columns: custom ? [] : source.columns ?? defaultColumns(source.items, readers.labelOf),
+    columns,
+    described: source.columns === undefined && columns.length > 1,
     categories: source.categories ?? {},
     itemComponent: source.itemComponent,
     valueComponent: source.valueComponent,

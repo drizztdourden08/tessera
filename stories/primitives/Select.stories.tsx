@@ -11,6 +11,7 @@ import { SELECT_CODE } from './_samples/picker-emoji';
 import { PICKER_ARG_TYPES, pickerSizes, pickerStates, pickerVariant } from './_samples/picker-story';
 import { FitSelect } from './_samples/width-demos';
 import { LongGroups, LongList } from './_samples/select-long';
+import { DescribedOptions } from './_samples/select-described';
 import { LongLabelInGrid } from './_samples/select-grid';
 import { SelectPlayground } from './_samples/select-playground';
 import { TagsCount, TagsFit, TagsOverflow } from './_samples/select-tags';
@@ -74,6 +75,7 @@ const VARIANTS: readonly Story[] = [
   pickerVariant('Tags that overflow into a count', TagsOverflow),
   pickerVariant('Narrow trigger, count only', TagsCount),
   pickerVariant('Long label in a two column Grid', LongLabelInGrid),
+  pickerVariant('Options with a description', DescribedOptions),
   pickerVariant('Optional, min 0', Optional),
   pickerVariant('Return one property', OneProperty),
   pickerVariant('Async and dynamic list', AsyncList),

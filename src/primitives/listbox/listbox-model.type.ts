@@ -8,6 +8,7 @@ import type {
 interface ListboxSetup<T, V> extends ValueBinding<T, V> {
   items: readonly T[];
   columns: readonly ListboxColumn<T>[];
+  described: boolean;
   keyOf: (item: T) => string;
   labelOf: (item: T) => string;
   disabledOf: (item: T) => boolean;

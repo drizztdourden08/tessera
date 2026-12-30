@@ -37,7 +37,9 @@ const useSelect = <T, V>(setup: ListboxSetup<T, V>, look: SelectLookProps, onAct
   useFocusOnOpen(drop.open && searchable, searchRef);
   useActiveChange(model, setup.valueOf, onActiveChange);
 
-  const view = { model, columns: setup.columns, itemComponent: setup.itemComponent, renderItem: setup.renderItem, multi, highlight: searchable, onPick: pick };
+  const view = {
+    model, columns: setup.columns, described: setup.described, itemComponent: setup.itemComponent, renderItem: setup.renderItem, multi, highlight: searchable, onPick: pick,
+  };
   return { ...box, view, search, setSearch, searchRef, onKeyDown };
 };
 

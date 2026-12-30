@@ -11,6 +11,7 @@ import type { RowRange } from '../../data/row-window';
 interface ListboxView<T> {
   model: ListboxModel<T>;
   columns: readonly ListboxColumn<T>[];
+  described?: boolean;
   itemComponent?: ComponentType<ListboxItemProps<T>>;
   renderItem?: (context: ItemContext<T>) => ReactNode;
   multi: boolean;

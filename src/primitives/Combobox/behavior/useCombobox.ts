@@ -63,7 +63,9 @@ const useCombobox = <T, V>(setup: ListboxSetup<T, V>, look: ComboboxLookProps<T>
     },
     focusChange: setFocused,
     valueLook: setup,
-    view: { model, columns: setup.columns, itemComponent: setup.itemComponent, multi, highlight: look.highlight !== false, onPick: pick },
+    view: {
+      model, columns: setup.columns, described: setup.described, itemComponent: setup.itemComponent, multi, highlight: look.highlight !== false, onPick: pick,
+    },
     showValue: showsFullValue(setup, displays, focused || words.text !== null),
   };
 };

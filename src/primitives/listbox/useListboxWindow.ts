@@ -8,7 +8,7 @@ import { scrollIntoList } from './scroll-into-list';
 import type { ListboxWindow, UseListboxWindowParams } from './listbox-window.type';
 
 const useListboxWindow = <T>(params: UseListboxWindowParams<T>): ListboxWindow => {
-  const { enabled, scrollerRef, listRef, blocks, activeIndex, query } = params;
+  const { enabled, scrollerRef, listRef, blocks, activeIndex, query, helpUnder } = params;
   const [slices, setSlices] = useState<ListboxWindow>(FIRST_WINDOW);
   const shape = blocks.map((block) => block.entries.length).join(' ');
 
@@ -24,7 +24,7 @@ const useListboxWindow = <T>(params: UseListboxWindowParams<T>): ListboxWindow =
 
   useLayoutEffect(() => {
     if (enabled) measure();
-  }, [enabled, measure, shape, query]);
+  }, [enabled, measure, shape, query, helpUnder]);
 
   useLayoutEffect(() => {
     const list = listRef.current;

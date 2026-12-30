@@ -22,6 +22,8 @@ const WIDTH_TRACKS: Readonly<Record<ColumnWidth, string>> = {
 
 const MARK_TRACK = 'auto';
 
+const TOUCH_POINTER = 'touch';
+
 const PAGE_STEP = 10;
 
 const TYPEAHEAD_PAUSE_MS = 600;
@@ -59,6 +61,7 @@ export {
   MIN_DROP_WIDTH,
   PAGE_STEP,
   ROOM_FOR_DROP_DOWN,
+  TOUCH_POINTER,
   TYPEAHEAD_PAUSE_MS,
   VIEW_MARGIN,
   WIDTH_TRACKS,
