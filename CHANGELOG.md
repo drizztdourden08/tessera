@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.154.1
+
+### Patch Changes
+
+- 3a20f68: The GameCube X and Y pictures curve round A like the buttons of the real pad, and carry the turn towards A. Their letters sit in the middle of the new shapes.
+
 ## 0.154.0
 
 ### Minor Changes
