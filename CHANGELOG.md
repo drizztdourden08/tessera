@@ -1,5 +1,16 @@
 # @drizztdourden08/tessera
 
+## 0.153.0
+
+### Minor Changes
+
+- 6cc2234: `InputIcon` draws the GameCube `b`, `x` and `y` buttons in the shapes of the real pad: a small B, an upright X and a lying Y, all at the scale of A. `ControllerSilhouette` has a `gamecube` variant. `keyboardGeometry` is exported and gives the place and the `KeyboardEvent.code` of every key of `KeyboardLayout`. `Shortcut` and `KeyboardLayout` take `pressedLook="filled"` to paint the whole cap of a pressed key.
+- e78c13e: InputIcon and inputIconData take `arm`. The value gold draws the pressed arm of a d-pad direction in gold on every pad; accent, the default, keeps the red of the pack. INPUT_ICON_ARMS lists both values.
+
+### Patch Changes
+
+- 47f3352: The WidgetOptions panel grows from 256 up to 320 px to fit its longest row, so the Placement label stays on one line beside the pop in button.
+
 ## 0.152.3
 
 ### Patch Changes
