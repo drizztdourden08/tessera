@@ -1,5 +1,11 @@
 # @drizztdourden08/tessera
 
+## 0.154.2
+
+### Patch Changes
+
+- 52f27ee: FloatingSwitch keeps a long label on one line and ends it in dots. Short labels beside it stay whole.
+
 ## 0.154.1
 
 ### Patch Changes
