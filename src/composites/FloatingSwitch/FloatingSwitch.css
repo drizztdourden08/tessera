@@ -2,7 +2,11 @@
 .floating-switch {
   position: relative;
   isolation: isolate;
-  display: inline-flex;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  box-sizing: border-box;
+  max-inline-size: 100%;
   gap: var(--space-2xs);
   padding: var(--space-2xs);
   background: var(--c-layer);
@@ -37,6 +41,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
+  min-inline-size: 0;
   padding: var(--space-xs) var(--space-lg);
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-pill);
@@ -45,6 +50,7 @@
   font-family: inherit;
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
+  white-space: nowrap;
   cursor: pointer;
   transition: color var(--duration-slow) var(--ease-standard);
 }
@@ -56,6 +62,7 @@
 
 .floating-switch__icon {
   display: grid;
+  flex: none;
   place-items: center;
   font-size: var(--text-lg);
   color: var(--c-primary);
@@ -63,6 +70,10 @@
 }
 
 .floating-switch__label {
+  min-inline-size: 0;
+  overflow: clip;
+  overflow-clip-margin: var(--blur-glow);
+  text-overflow: ellipsis;
   transition: text-shadow var(--duration-slow) var(--ease-standard);
 }
 
